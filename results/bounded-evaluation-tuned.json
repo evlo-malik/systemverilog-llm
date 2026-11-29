@@ -1,0 +1,299 @@
+{
+  "complete": true,
+  "mode": "generated",
+  "source_file": "evaluation-tuned.json",
+  "source_sha256": "5b55c113ce1c4fcd7a9955c84b714e78f11c2fa661f0597f6e141006ab6c47f7",
+  "dataset_revision": "fe2158ac0ea3733e8696a2bd2a31025bab8ec60f",
+  "yosys_version": "Yosys 0.68+post (git sha1 c12172fbae8af5e20f6fb52e3d4e92d56ed587b6, Release, AppleClang clang++ 21.0.0.21000101)",
+  "rising_edges": 12,
+  "assumptions": "Arbitrary defined initial registers. Reset high at the first edge. Defined data inputs vary freely. Reset may vary freely after the first edge. Check every output at edges 1 through 12. Single positive-edge clock.",
+  "reserved_port_exclusions": {
+    "arbiter_0006": "reference uses a reserved SystemVerilog keyword as a bare port: ['release']",
+    "handshake_0010": "reference uses a reserved SystemVerilog keyword as a bare port: ['release']",
+    "protocol_controller_0006": "reference uses a reserved SystemVerilog keyword as a bare port: ['release']",
+    "rate_limiter_0006": "reference uses a reserved SystemVerilog keyword as a bare port: ['use']"
+  },
+  "cases": [
+    {
+      "family_id": "arbiter_0010",
+      "category": "arbiter",
+      "reference_sha256": "6204de66d435925cc434d83fdc7befb6239ab98eeed82b169095ad59adf5f4df",
+      "output_bit_order_msb_first": [
+        "grant0",
+        "grant1"
+      ],
+      "source_sha256": "99552b6b47c13b67edcf7189ad7b9339d221352cd8e2b6c6ed00e089c2a1fee9",
+      "result": {
+        "status": "counterexample",
+        "yosys_verdict": "SAT proof finished - model found: FAIL!",
+        "first_different_edge_in_witness": 3,
+        "gold_output": "00",
+        "dut_output": "01",
+        "wavejson": {
+          "signal": [
+            {
+              "name": "rst",
+              "wave": "410........10."
+            },
+            {
+              "name": "req1",
+              "wave": "4010.........."
+            },
+            {
+              "name": "req0",
+              "wave": "40............"
+            },
+            {
+              "name": "gold_output",
+              "wave": "4=.==.........",
+              "data": [
+                "",
+                "00",
+                "01",
+                "00"
+              ]
+            },
+            {
+              "name": "equal_output",
+              "wave": "41..0.......1."
+            },
+            {
+              "name": "dut_output",
+              "wave": "4=.=........=.",
+              "data": [
+                "",
+                "00",
+                "01",
+                "00"
+              ]
+            },
+            {
+              "name": "done",
+              "wave": "4101.........."
+            },
+            {
+              "name": "clk",
+              "wave": "40............"
+            },
+            {
+              "name": "u_gold.state",
+              "wave": "=4444444444444",
+              "data": [
+                "00",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                ""
+              ]
+            },
+            {
+              "name": "u_dut.state",
+              "wave": "=4444444444444",
+              "data": [
+                "00",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                ""
+              ]
+            }
+          ],
+          "config": {
+            "hscale": 0.5
+          }
+        }
+      }
+    },
+    {
+      "family_id": "counter_0006",
+      "category": "counter",
+      "reference_sha256": "ed4c31dca888c155e8609a888364340d491cd2cf1ef9b302d1c160f34d674e59",
+      "output_bit_order_msb_first": [
+        "count",
+        "terminal"
+      ],
+      "source_sha256": "8addbe1659edd58601752cc5dfe64ddd38181fb0fdcc7e15ca8d5d92930e5034",
+      "result": {
+        "status": "proved_bounded",
+        "yosys_verdict": "SAT proof finished - no model found: SUCCESS!"
+      }
+    },
+    {
+      "family_id": "fifo_0008",
+      "category": "fifo_control",
+      "reference_sha256": "3947a4e0653a09000af67d81e1a0fa9e918ff42404866a0fd5d0695099cf1a72",
+      "output_bit_order_msb_first": [
+        "dout",
+        "valid",
+        "ready"
+      ],
+      "source_sha256": "d70b01b9f96d3d30da82e760cf1a8eb6723a2c35401134d63a7914d60b92152c",
+      "result": {
+        "status": "proved_bounded",
+        "yosys_verdict": "SAT proof finished - no model found: SUCCESS!"
+      }
+    },
+    {
+      "family_id": "handshake_0009",
+      "category": "handshake",
+      "reference_sha256": "b08b2b96d68fc1bd46d92923f67b4baaf932ba7b0919f3c627afd1a622f7deae",
+      "output_bit_order_msb_first": [
+        "valid",
+        "cancelled",
+        "done"
+      ],
+      "source_sha256": "8e7f18a1a1ac768bd85b36c07d0c3c4034ae78d016a7783e8e8eb1183b8817f3",
+      "result": {
+        "status": "proved_bounded",
+        "yosys_verdict": "SAT proof finished - no model found: SUCCESS!"
+      }
+    },
+    {
+      "family_id": "interrupt_0007",
+      "category": "interrupt_control",
+      "reference_sha256": "d2d1745aa2f38df914bc1500652a8417b9b1f4da63eee4c6525ae288047eb02b",
+      "output_bit_order_msb_first": [
+        "pending",
+        "held_masked",
+        "servicing"
+      ],
+      "source_sha256": "15cc42b742ca6649aaf9578ddbf0bb55e57dc2e5d8d6f0e17d8e6d9445dedafd",
+      "result": {
+        "status": "proved_bounded",
+        "yosys_verdict": "SAT proof finished - no model found: SUCCESS!"
+      }
+    },
+    {
+      "family_id": "mode_controller_0006",
+      "category": "mode_controller",
+      "reference_sha256": "8347f51e2fbe2aa6032c5b7df7cb812da8f21beb1310c6f52eef42db365ff169",
+      "output_bit_order_msb_first": [
+        "locked",
+        "ready",
+        "active"
+      ],
+      "source_sha256": "4e558532eba0686b674f781bc42b041fc06a2439a93c9b355a3eb57235f39632",
+      "result": {
+        "status": "proved_bounded",
+        "yosys_verdict": "SAT proof finished - no model found: SUCCESS!"
+      }
+    },
+    {
+      "family_id": "protocol_controller_0010",
+      "category": "protocol_controller",
+      "reference_sha256": "b5ef1c70fdf582a4b0350239dcc3000db3133ace1d62a47ef1af6cad73684674",
+      "output_bit_order_msb_first": [
+        "running",
+        "draining",
+        "stopped"
+      ],
+      "source_sha256": "b54a4b36247fdc3948fe98cb0183614e6beca4d900062df919f9f24ddee06196",
+      "result": {
+        "status": "proved_bounded",
+        "yosys_verdict": "SAT proof finished - no model found: SUCCESS!"
+      }
+    },
+    {
+      "family_id": "pulse_event_0007",
+      "category": "pulse_event",
+      "reference_sha256": "9acdcd475bad5dbbc04a129c6203c4fdca9c4a8522d17cb777824c4e8b1f04a3",
+      "output_bit_order_msb_first": [
+        "armed",
+        "pulse",
+        "cooldown1",
+        "cooldown2"
+      ],
+      "source_sha256": "c9cff110a63c3690522cdfcbb0e6fa25421ca4d931ed0749196c93b955bd3b2d",
+      "result": {
+        "status": "proved_bounded",
+        "yosys_verdict": "SAT proof finished - no model found: SUCCESS!"
+      }
+    },
+    {
+      "family_id": "rate_limiter_0010",
+      "category": "rate_limiter",
+      "reference_sha256": "da01cb73fa9ead8a671b43375b86c43a12075c941177e64028d6ebf2280d5e03",
+      "output_bit_order_msb_first": [
+        "clean",
+        "strike1",
+        "strike2",
+        "blocked"
+      ],
+      "source_sha256": "a6dab8f74711226d9c9309b825f06888f77feec5766ebd07256efbb9c5931080",
+      "result": {
+        "status": "rejected",
+        "detail": "expected one complete module"
+      }
+    },
+    {
+      "family_id": "saturating_arithmetic_0006",
+      "category": "saturating_arithmetic",
+      "reference_sha256": "1d8e75a24cc3d1033188502f0f049296cd211508a001fa6f948747a6132efd44",
+      "output_bit_order_msb_first": [
+        "low",
+        "nominal",
+        "high"
+      ],
+      "source_sha256": "0e9c85af285d81147e85c7274b48d40706d207e5ff54649d500459497e55a6e1",
+      "result": {
+        "status": "synthesis_error",
+        "returncode": 1,
+        "detail": "cs to FFs).\nCreating register for signal `\\dut.\\state' using process `\\dut.$proc$dut.sv:25$8'.\n  created $dff cell `$procdff$51' with positive edge clock.\n\n3.10. Executing PROC_MEMWR pass (convert process memory writes to cells).\n\n3.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).\nFound and cleaned up 1 empty switch in `\\dut.$proc$dut.sv:32$9'.\nRemoving empty process `dut.$proc$dut.sv:32$9'.\nFound and cleaned up 1 empty switch in `\\dut.$proc$dut.sv:25$8'.\nRemoving empty process `dut.$proc$dut.sv:25$8'.\nFound and cleaned up 1 empty switch in `\\dut.$proc$dut.sv:16$1'.\nRemoving empty process `dut.$proc$dut.sv:16$1'.\nCleaned up 3 empty switches.\n\n3.12. Executing OPT_EXPR pass (perform const folding).\nOptimizing module dut.\n<suppressed ~8 debug messages>\n\n4. Executing CHECK pass (checking for obvious problems).\nChecking module dut...\nWarning: multiple conflicting drivers for dut.$procmux$31_Y [1]:\n    port Q[1] of cell $auto$proc_dlatch.cc:547:proc_dlatch$50 ($dlatch)\n    port Y[1] of cell $procmux$31 ($pmux)\nWarning: multiple conflicting drivers for dut.$procmux$31_Y [0]:\n    port Q[0] of cell $auto$proc_dlatch.cc:547:proc_dlatch$50 ($dlatch)\n    port Y[0] of cell $procmux$31 ($pmux)\nFound and reported 2 problems.\nERROR: Found 2 problems in 'check -assert'.\n"
+      }
+    },
+    {
+      "family_id": "sequence_detector_0008",
+      "category": "sequence_detector",
+      "reference_sha256": "3b8252103998eb4eb0a90fcfafafb364a65918b238c675b87b1b2966a3a3906d",
+      "output_bit_order_msb_first": [
+        "progress1",
+        "progress2",
+        "progress3",
+        "match"
+      ],
+      "source_sha256": "fab4dcd4050d6960c5d368240884de78b5457eb8230327caa390636a96551894",
+      "result": {
+        "status": "rejected",
+        "detail": "expected one complete module"
+      }
+    },
+    {
+      "family_id": "timer_0007",
+      "category": "timer_watchdog",
+      "reference_sha256": "6aea379eac4810ea9e52dab25f30d2443d61640d9fce2f95609f5a8065e16376",
+      "output_bit_order_msb_first": [
+        "remaining",
+        "expired"
+      ],
+      "source_sha256": "5d763442ca4ec51645bcba8e6607f695f25561aa5642a28f73ae69773a4b759f",
+      "result": {
+        "status": "proved_bounded",
+        "yosys_verdict": "SAT proof finished - no model found: SUCCESS!"
+      }
+    }
+  ],
+  "result_counts": {
+    "counterexample": 1,
+    "proved_bounded": 8,
+    "rejected": 2,
+    "synthesis_error": 1
+  }
+}

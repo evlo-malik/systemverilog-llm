@@ -1,0 +1,201 @@
+{
+  "complete": true,
+  "mode": "generated",
+  "source_file": "evaluation-base.json",
+  "source_sha256": "d781eb0ef16cb10a9db484ff523f75a0f3913b606fac7644e30fc102cec85371",
+  "dataset_revision": "fe2158ac0ea3733e8696a2bd2a31025bab8ec60f",
+  "yosys_version": "Yosys 0.68+post (git sha1 c12172fbae8af5e20f6fb52e3d4e92d56ed587b6, Release, AppleClang clang++ 21.0.0.21000101)",
+  "rising_edges": 12,
+  "assumptions": "Arbitrary defined initial registers. Reset high at the first edge. Defined data inputs vary freely. Reset may vary freely after the first edge. Check every output at edges 1 through 12. Single positive-edge clock.",
+  "reserved_port_exclusions": {
+    "arbiter_0006": "reference uses a reserved SystemVerilog keyword as a bare port: ['release']",
+    "handshake_0010": "reference uses a reserved SystemVerilog keyword as a bare port: ['release']",
+    "protocol_controller_0006": "reference uses a reserved SystemVerilog keyword as a bare port: ['release']",
+    "rate_limiter_0006": "reference uses a reserved SystemVerilog keyword as a bare port: ['use']"
+  },
+  "cases": [
+    {
+      "family_id": "arbiter_0010",
+      "category": "arbiter",
+      "reference_sha256": "6204de66d435925cc434d83fdc7befb6239ab98eeed82b169095ad59adf5f4df",
+      "output_bit_order_msb_first": [
+        "grant0",
+        "grant1"
+      ],
+      "source_sha256": "b09c92dfc547061155fe388bd754092543065840778416acc0b84c01b6fab542",
+      "result": {
+        "status": "unsupported",
+        "detail": "unsupported state or formal cell $adff"
+      }
+    },
+    {
+      "family_id": "counter_0006",
+      "category": "counter",
+      "reference_sha256": "ed4c31dca888c155e8609a888364340d491cd2cf1ef9b302d1c160f34d674e59",
+      "output_bit_order_msb_first": [
+        "count",
+        "terminal"
+      ],
+      "source_sha256": "31f924ad35ccee676f6dfc435a5093254422072e27ca2c14cb620a5447018c1e",
+      "result": {
+        "status": "unsupported",
+        "detail": "unsupported state or formal cell $adff"
+      }
+    },
+    {
+      "family_id": "fifo_0008",
+      "category": "fifo_control",
+      "reference_sha256": "3947a4e0653a09000af67d81e1a0fa9e918ff42404866a0fd5d0695099cf1a72",
+      "output_bit_order_msb_first": [
+        "dout",
+        "valid",
+        "ready"
+      ],
+      "source_sha256": "f090db86f25dd7a250fb48e8dce924593df5b1d7c74bca9a85a507d828cccb3b",
+      "result": {
+        "status": "unsupported",
+        "detail": "unsupported state or formal cell $adff"
+      }
+    },
+    {
+      "family_id": "handshake_0009",
+      "category": "handshake",
+      "reference_sha256": "b08b2b96d68fc1bd46d92923f67b4baaf932ba7b0919f3c627afd1a622f7deae",
+      "output_bit_order_msb_first": [
+        "valid",
+        "cancelled",
+        "done"
+      ],
+      "source_sha256": "ceedcd98762b3e8684e3ce626d56207373b598c56bfce9ea7e13a86f3a591891",
+      "result": {
+        "status": "unsupported",
+        "detail": "unsupported state or formal cell $adff"
+      }
+    },
+    {
+      "family_id": "interrupt_0007",
+      "category": "interrupt_control",
+      "reference_sha256": "d2d1745aa2f38df914bc1500652a8417b9b1f4da63eee4c6525ae288047eb02b",
+      "output_bit_order_msb_first": [
+        "pending",
+        "held_masked",
+        "servicing"
+      ],
+      "source_sha256": "df19ca55c54d2a16c579de1605e46ee147535b99fa1f9d9a627cdb5c5df79b0a",
+      "result": {
+        "status": "unsupported",
+        "detail": "unsupported state or formal cell $adff"
+      }
+    },
+    {
+      "family_id": "mode_controller_0006",
+      "category": "mode_controller",
+      "reference_sha256": "8347f51e2fbe2aa6032c5b7df7cb812da8f21beb1310c6f52eef42db365ff169",
+      "output_bit_order_msb_first": [
+        "locked",
+        "ready",
+        "active"
+      ],
+      "source_sha256": "65fe65b16951c00632e7f27703d6d257970dc5f4dc0d263bea0f3b1f91e220ed",
+      "result": {
+        "status": "unsupported",
+        "detail": "unsupported state or formal cell $adff"
+      }
+    },
+    {
+      "family_id": "protocol_controller_0010",
+      "category": "protocol_controller",
+      "reference_sha256": "b5ef1c70fdf582a4b0350239dcc3000db3133ace1d62a47ef1af6cad73684674",
+      "output_bit_order_msb_first": [
+        "running",
+        "draining",
+        "stopped"
+      ],
+      "source_sha256": "5c2741172e8798c9c30398c05fc89267add53bdd3a0bd0edad342aafacd88255",
+      "result": {
+        "status": "unsupported",
+        "detail": "unsupported state or formal cell $adff"
+      }
+    },
+    {
+      "family_id": "pulse_event_0007",
+      "category": "pulse_event",
+      "reference_sha256": "9acdcd475bad5dbbc04a129c6203c4fdca9c4a8522d17cb777824c4e8b1f04a3",
+      "output_bit_order_msb_first": [
+        "armed",
+        "pulse",
+        "cooldown1",
+        "cooldown2"
+      ],
+      "source_sha256": "caa12452eb1058861ad381e5f12529ceb252b596a50c127beda6caccf3b2f20d",
+      "result": {
+        "status": "unsupported",
+        "detail": "unsupported state or formal cell $adff"
+      }
+    },
+    {
+      "family_id": "rate_limiter_0010",
+      "category": "rate_limiter",
+      "reference_sha256": "da01cb73fa9ead8a671b43375b86c43a12075c941177e64028d6ebf2280d5e03",
+      "output_bit_order_msb_first": [
+        "clean",
+        "strike1",
+        "strike2",
+        "blocked"
+      ],
+      "source_sha256": "7f5181a69491404933d2ff80360ce6d700cc33442c0725eddc6b816e681780dd",
+      "result": {
+        "status": "unsupported",
+        "detail": "unsupported state or formal cell $adff"
+      }
+    },
+    {
+      "family_id": "saturating_arithmetic_0006",
+      "category": "saturating_arithmetic",
+      "reference_sha256": "1d8e75a24cc3d1033188502f0f049296cd211508a001fa6f948747a6132efd44",
+      "output_bit_order_msb_first": [
+        "low",
+        "nominal",
+        "high"
+      ],
+      "source_sha256": "9161e84f518ec673819956de5bc67f61e8a6b69e21d32f90e8b1e33b625a45a3",
+      "result": {
+        "status": "unsupported",
+        "detail": "unsupported state or formal cell $adff"
+      }
+    },
+    {
+      "family_id": "sequence_detector_0008",
+      "category": "sequence_detector",
+      "reference_sha256": "3b8252103998eb4eb0a90fcfafafb364a65918b238c675b87b1b2966a3a3906d",
+      "output_bit_order_msb_first": [
+        "progress1",
+        "progress2",
+        "progress3",
+        "match"
+      ],
+      "source_sha256": "ebb9c6eca57b7d40915e66dc3cdb4933550a57d5b50e3fccbed3ae8a7f4b8bf4",
+      "result": {
+        "status": "unsupported",
+        "detail": "unsupported state or formal cell $adff"
+      }
+    },
+    {
+      "family_id": "timer_0007",
+      "category": "timer_watchdog",
+      "reference_sha256": "6aea379eac4810ea9e52dab25f30d2443d61640d9fce2f95609f5a8065e16376",
+      "output_bit_order_msb_first": [
+        "remaining",
+        "expired"
+      ],
+      "source_sha256": "3258b2e0e5de218a94896def6779f9b91e37a44310d183a79cbcdc4684ad0219",
+      "result": {
+        "status": "unsupported",
+        "detail": "unsupported state or formal cell $adff"
+      }
+    }
+  ],
+  "result_counts": {
+    "unsupported": 12
+  }
+}
