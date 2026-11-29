@@ -20,6 +20,10 @@ For a 724-token shared prefix, the following measurements cover four development
 
 Dense reuse cut median first-token latency by 74% on this repeated-prefix workload. Three-bit storage reduced retained bytes by a factor of 5.08 compared with dense storage. All four 16-token continuations matched native greedy generation under each policy. Those short continuations mostly reproduce supplied interfaces. Scoring the subsequent implementation bodies showed that compression raised the mean negative log likelihood in nats per token, with equal weight per design. Decode throughput changed little because the runtime reconstructs the prefix before ordinary attention. These timings come from one machine and one workload. [Per-request timing and quality data](results/prefix.json)
 
+In the four-session replay, the 64 MiB dense cache hit on 2 of 12 requests and spent 50.09 seconds cumulatively reaching the first token. Under the same budget, three-bit storage hit on all eight revisits and needed 25.85 seconds. With a 128 MiB dense budget, the access order repeatedly evicted the next session's prefix. It hit on zero requests. The uncached replay took 54.87 seconds. This single trace includes the cost of populating, compressing and evicting entries. [Raw working-set sweep](results/working-set.json)
+
+![Cumulative first-token latency and cache hits at four memory budgets](results/working-set.png)
+
 ## Model and task
 
 The base checkpoint is Qwen2.5-Coder-7B-Instruct in the MLX Community 4-bit conversion, with group size 64. Its original parameters stay frozen. MLX-LM trains rank-eight low-rank adapters on the query and value projections in the final four transformer blocks. The training configuration uses one pass over 72 examples, one example per update, and masks prompt tokens in the loss. The split has another 24 development families and 24 test families. The public model and data revisions and SHA-256 checks are in [prepare.py](prepare.py). [Qwen technical report](https://arxiv.org/abs/2409.12186) · [4-bit checkpoint](https://huggingface.co/mlx-community/Qwen2.5-Coder-7B-Instruct-4bit/tree/019cc73c45c770444708a6dd8690c66243cc5c80) · [MLX-LM](https://github.com/ml-explore/mlx-lm)
@@ -69,3 +73,5 @@ Each batch row contains an optional ID, a chat history in the messages field, an
 ```json
 {"id":"counter","messages":[{"role":"user","content":"Write a four-bit saturating up-counter in SystemVerilog."}],"max_tokens":256}
 ```
+
+To rerender the working-set figure, run `python plot_working_set.py` in an environment with Matplotlib installed.

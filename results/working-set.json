@@ -1,0 +1,3451 @@
+{
+  "completed_utc": "2026-11-29T06:42:24.124182+00:00",
+  "device": "Apple M4 Pro",
+  "runtime_versions": {
+    "mlx": "0.32.5",
+    "mlx-lm": "0.32.2",
+    "transformers": "5.24.1"
+  },
+  "model_weights_sha256": "56a3d94706833f753e6c6b47ea57af8ef638cd8cc1d74eca1142ba640b26060e",
+  "adapter_weights_sha256": "d274a9403713f5c96fda83e5e537e7f9398a88573cb1f83aa38b1cbb40dbcd3a",
+  "prefill_chunk_tokens": 256,
+  "max_new_tokens": 1,
+  "warmup_requests_per_codec": 2,
+  "condition_order_seed": 43,
+  "trace": {
+    "dataset": "aditigupta/EquivSVA",
+    "dataset_revision": "fe2158ac0ea3733e8696a2bd2a31025bab8ec60f",
+    "split_sha256": {
+      "train": "b862e5c0759c978a3c376c293fb2af76b43fbd3f2ed4fcdf88e997dfa91cd0ea",
+      "dev": "b552b055dd71018d439f7822a205c06a6ff53d1fc66c3891180aa0e2995649b0"
+    },
+    "seed": 42,
+    "sessions": {
+      "buffer_flow": {
+        "training_examples": [
+          "fifo_0010",
+          "handshake_0001"
+        ],
+        "categories": [
+          "fifo_control",
+          "handshake"
+        ],
+        "prefix_tokens": 1177,
+        "prefix_sha256": "5fb2a09d7bd6443ee1ac06c137b615bcfb9d64964eb32b8f98d3c09a5da498aa"
+      },
+      "bounded_counting": {
+        "training_examples": [
+          "counter_0002",
+          "saturating_arithmetic_0002"
+        ],
+        "categories": [
+          "counter",
+          "saturating_arithmetic"
+        ],
+        "prefix_tokens": 977,
+        "prefix_sha256": "6ecbcc9e3c3d4cbdbe281bca5e9bfc75a5a796cd71a7c5d160ae80d86b280066"
+      },
+      "event_signaling": {
+        "training_examples": [
+          "interrupt_0010",
+          "pulse_event_0010"
+        ],
+        "categories": [
+          "interrupt_control",
+          "pulse_event"
+        ],
+        "prefix_tokens": 1723,
+        "prefix_sha256": "4eda4b9f5dbd433fd31203e36183edfd23f2ea55d1c56acad6e4350fe9574c85"
+      },
+      "controller_modes": {
+        "training_examples": [
+          "protocol_controller_0001",
+          "mode_controller_0001"
+        ],
+        "categories": [
+          "protocol_controller",
+          "mode_controller"
+        ],
+        "prefix_tokens": 1816,
+        "prefix_sha256": "2efc23e63822d28a44e68ce742058bd53239df7aabd59478459bd7d926fe9c76"
+      }
+    },
+    "requests": [
+      {
+        "topic": "bounded_counting",
+        "case": "counter_0009",
+        "prompt_tokens": 1235,
+        "prompt_sha256": "4629409132bced70cef3578c6382551e0ab5e571e0a7d9359cabd6a499b424f7"
+      },
+      {
+        "topic": "controller_modes",
+        "case": "protocol_controller_0008",
+        "prompt_tokens": 2412,
+        "prompt_sha256": "f4017d4410e191bb110f2b5e0fb4a3d91ba63672bc1d69833ebc5c724e615920"
+      },
+      {
+        "topic": "bounded_counting",
+        "case": "saturating_arithmetic_0007",
+        "prompt_tokens": 1207,
+        "prompt_sha256": "e9d38aa3d1f631f8b9fa763413f69f152ed637062c76cedafb45bfe6c3b3a4e1"
+      },
+      {
+        "topic": "event_signaling",
+        "case": "interrupt_0006",
+        "prompt_tokens": 1999,
+        "prompt_sha256": "ee035207c2b2ffb1912b06f89efcec95a2a2ed4820914be834787c00394742b3"
+      },
+      {
+        "topic": "buffer_flow",
+        "case": "fifo_0006",
+        "prompt_tokens": 1475,
+        "prompt_sha256": "1f1989a42e9e632ac2f5ca5826609ae58d826a4e87cfe3bf3c25156884498623"
+      },
+      {
+        "topic": "controller_modes",
+        "case": "mode_controller_0009",
+        "prompt_tokens": 2139,
+        "prompt_sha256": "2491408ed135b08be0c87926f8e318b7b1a50ba942afbe4e50ce0111df3169ca"
+      },
+      {
+        "topic": "bounded_counting",
+        "case": "counter_0007",
+        "prompt_tokens": 1203,
+        "prompt_sha256": "ec03ce6681d2c99a613d9b29f46a79354b06f516e472bb94a564d73318064105"
+      },
+      {
+        "topic": "event_signaling",
+        "case": "pulse_event_0006",
+        "prompt_tokens": 2005,
+        "prompt_sha256": "babd4463e23d43af06faa0d8d97ac152fd71dbc91ce9b9a35f8110d3d062d783"
+      },
+      {
+        "topic": "controller_modes",
+        "case": "mode_controller_0008",
+        "prompt_tokens": 2104,
+        "prompt_sha256": "d6946a90da0dff1c62d0bef5563ae968b9006b63a68d77a155ed3f5afcbff82b"
+      },
+      {
+        "topic": "buffer_flow",
+        "case": "handshake_0006",
+        "prompt_tokens": 1444,
+        "prompt_sha256": "3fe4942cd66dfca6c55792da10c6f2fcf6cb70cf672e7fffc2d6577e33cb4302"
+      },
+      {
+        "topic": "event_signaling",
+        "case": "interrupt_0009",
+        "prompt_tokens": 2079,
+        "prompt_sha256": "5f9dab25a4f88412fbc3f1c99f307c6ec3f8e519e91eabf3b9a09a9484e21a96"
+      },
+      {
+        "topic": "buffer_flow",
+        "case": "fifo_0007",
+        "prompt_tokens": 1485,
+        "prompt_sha256": "d9852cc57dcfd1f46fd757d579e8275d3db8c88601afc0dc824673243e3677b0"
+      }
+    ]
+  },
+  "conditions": [
+    {
+      "codec": "rotated3",
+      "budget_mib": 128,
+      "summary": {
+        "requests": 12,
+        "hits": 8,
+        "hit_fraction": 0.6666666666666666,
+        "prompt_tokens": 20787,
+        "reused_tokens": 11386,
+        "reused_fraction_of_all_prompt_tokens": 0.5477461875210468,
+        "admissions": 4,
+        "rejections": 0,
+        "evictions": 0,
+        "peak_retained_bytes_including_table": 63827228,
+        "total_ttft_s": 25.42422633478418,
+        "mean_ttft_ms": 2118.685527898682,
+        "median_ttft_ms": 926.4211666304618,
+        "max_ttft_ms": 6324.151082895696,
+        "cold_total_ttft_over_condition_total_ttft": 2.158339390389272,
+        "first_emitted_ids_matching_cold": 12
+      },
+      "samples": [
+        {
+          "sequence": 0,
+          "topic": "bounded_counting",
+          "case": "counter_0009",
+          "prompt_tokens": 1235,
+          "requested_prefix_tokens": 977,
+          "reused_tokens": 0,
+          "hit": false,
+          "first_emitted_ids": [
+            4352
+          ],
+          "tokenizer_s": 0.0014318330213427544,
+          "engine_ttft_s": 3.1815729583613575,
+          "ttft_s": 3.1830047913827,
+          "request_wall_s": 3.18306399974972,
+          "admitted": true,
+          "admission_rejected": false,
+          "evicted": [],
+          "retained_bytes_by_session": {
+            "bounded_counting": 10942400
+          },
+          "retained_lru_to_mru": [
+            "bounded_counting"
+          ],
+          "payload_bytes": 10942400,
+          "codec_table_bytes": 65628
+        },
+        {
+          "sequence": 1,
+          "topic": "controller_modes",
+          "case": "protocol_controller_0008",
+          "prompt_tokens": 2412,
+          "requested_prefix_tokens": 1816,
+          "reused_tokens": 0,
+          "hit": false,
+          "first_emitted_ids": [
+            4352
+          ],
+          "tokenizer_s": 0.0020515830256044865,
+          "engine_ttft_s": 6.322099499870092,
+          "ttft_s": 6.324151082895696,
+          "request_wall_s": 6.32422479102388,
+          "admitted": true,
+          "admission_rejected": false,
+          "evicted": [],
+          "retained_bytes_by_session": {
+            "bounded_counting": 10942400,
+            "controller_modes": 20339200
+          },
+          "retained_lru_to_mru": [
+            "bounded_counting",
+            "controller_modes"
+          ],
+          "payload_bytes": 31281600,
+          "codec_table_bytes": 65628
+        },
+        {
+          "sequence": 2,
+          "topic": "bounded_counting",
+          "case": "saturating_arithmetic_0007",
+          "prompt_tokens": 1207,
+          "requested_prefix_tokens": 977,
+          "reused_tokens": 977,
+          "hit": true,
+          "first_emitted_ids": [
+            4352
+          ],
+          "tokenizer_s": 0.0015203752554953098,
+          "engine_ttft_s": 0.6891867080703378,
+          "ttft_s": 0.6907070833258331,
+          "request_wall_s": 0.6907682912424207,
+          "admitted": false,
+          "admission_rejected": false,
+          "evicted": [],
+          "retained_bytes_by_session": {
+            "controller_modes": 20339200,
+            "bounded_counting": 10942400
+          },
+          "retained_lru_to_mru": [
+            "controller_modes",
+            "bounded_counting"
+          ],
+          "payload_bytes": 31281600,
+          "codec_table_bytes": 65628
+        },
+        {
+          "sequence": 3,
+          "topic": "event_signaling",
+          "case": "interrupt_0006",
+          "prompt_tokens": 1999,
+          "requested_prefix_tokens": 1723,
+          "reused_tokens": 0,
+          "hit": false,
+          "first_emitted_ids": [
+            4352
+          ],
+          "tokenizer_s": 0.001675332896411419,
+          "engine_ttft_s": 5.3292339579202235,
+          "ttft_s": 5.330909290816635,
+          "request_wall_s": 5.331009291112423,
+          "admitted": true,
+          "admission_rejected": false,
+          "evicted": [],
+          "retained_bytes_by_session": {
+            "controller_modes": 20339200,
+            "bounded_counting": 10942400,
+            "event_signaling": 19297600
+          },
+          "retained_lru_to_mru": [
+            "controller_modes",
+            "bounded_counting",
+            "event_signaling"
+          ],
+          "payload_bytes": 50579200,
+          "codec_table_bytes": 65628
+        },
+        {
+          "sequence": 4,
+          "topic": "buffer_flow",
+          "case": "fifo_0006",
+          "prompt_tokens": 1475,
+          "requested_prefix_tokens": 1177,
+          "reused_tokens": 0,
+          "hit": false,
+          "first_emitted_ids": [
+            4352
+          ],
+          "tokenizer_s": 0.003190374933183193,
+          "engine_ttft_s": 3.955944957677275,
+          "ttft_s": 3.959135332610458,
+          "request_wall_s": 3.95921800006181,
+          "admitted": true,
+          "admission_rejected": false,
+          "evicted": [],
+          "retained_bytes_by_session": {
+            "controller_modes": 20339200,
+            "bounded_counting": 10942400,
+            "event_signaling": 19297600,
+            "buffer_flow": 13182400
+          },
+          "retained_lru_to_mru": [
+            "controller_modes",
+            "bounded_counting",
+            "event_signaling",
+            "buffer_flow"
+          ],
+          "payload_bytes": 63761600,
+          "codec_table_bytes": 65628
+        },
+        {
+          "sequence": 5,
+          "topic": "controller_modes",
+          "case": "mode_controller_0009",
+          "prompt_tokens": 2139,
+          "requested_prefix_tokens": 1816,
+          "reused_tokens": 1816,
+          "hit": true,
+          "first_emitted_ids": [
+            4352
+          ],
+          "tokenizer_s": 0.002000166568905115,
+          "engine_ttft_s": 0.9656090838834643,
+          "ttft_s": 0.9676092504523695,
+          "request_wall_s": 0.9676642497070134,
+          "admitted": false,
+          "admission_rejected": false,
+          "evicted": [],
+          "retained_bytes_by_session": {
+            "bounded_counting": 10942400,
+            "event_signaling": 19297600,
+            "buffer_flow": 13182400,
+            "controller_modes": 20339200
+          },
+          "retained_lru_to_mru": [
+            "bounded_counting",
+            "event_signaling",
+            "buffer_flow",
+            "controller_modes"
+          ],
+          "payload_bytes": 63761600,
+          "codec_table_bytes": 65628
+        },
+        {
+          "sequence": 6,
+          "topic": "bounded_counting",
+          "case": "counter_0007",
+          "prompt_tokens": 1203,
+          "requested_prefix_tokens": 977,
+          "reused_tokens": 977,
+          "hit": true,
+          "first_emitted_ids": [
+            4352
+          ],
+          "tokenizer_s": 0.001164375338703394,
+          "engine_ttft_s": 0.6967477090656757,
+          "ttft_s": 0.6979120844043791,
+          "request_wall_s": 0.6979802921414375,
+          "admitted": false,
+          "admission_rejected": false,
+          "evicted": [],
+          "retained_bytes_by_session": {
+            "event_signaling": 19297600,
+            "buffer_flow": 13182400,
+            "controller_modes": 20339200,
+            "bounded_counting": 10942400
+          },
+          "retained_lru_to_mru": [
+            "event_signaling",
+            "buffer_flow",
+            "controller_modes",
+            "bounded_counting"
+          ],
+          "payload_bytes": 63761600,
+          "codec_table_bytes": 65628
+        },
+        {
+          "sequence": 7,
+          "topic": "event_signaling",
+          "case": "pulse_event_0006",
+          "prompt_tokens": 2005,
+          "requested_prefix_tokens": 1723,
+          "reused_tokens": 1723,
+          "hit": true,
+          "first_emitted_ids": [
+            4352
+          ],
+          "tokenizer_s": 0.0017462088726460934,
+          "engine_ttft_s": 0.805359875317663,
+          "ttft_s": 0.807106084190309,
+          "request_wall_s": 0.8071655840612948,
+          "admitted": false,
+          "admission_rejected": false,
+          "evicted": [],
+          "retained_bytes_by_session": {
+            "buffer_flow": 13182400,
+            "controller_modes": 20339200,
+            "bounded_counting": 10942400,
+            "event_signaling": 19297600
+          },
+          "retained_lru_to_mru": [
+            "buffer_flow",
+            "controller_modes",
+            "bounded_counting",
+            "event_signaling"
+          ],
+          "payload_bytes": 63761600,
+          "codec_table_bytes": 65628
+        },
+        {
+          "sequence": 8,
+          "topic": "controller_modes",
+          "case": "mode_controller_0008",
+          "prompt_tokens": 2104,
+          "requested_prefix_tokens": 1816,
+          "reused_tokens": 1816,
+          "hit": true,
+          "first_emitted_ids": [
+            4352
+          ],
+          "tokenizer_s": 0.0018697921186685562,
+          "engine_ttft_s": 0.7963446672074497,
+          "ttft_s": 0.7982144593261182,
+          "request_wall_s": 0.7982672080397606,
+          "admitted": false,
+          "admission_rejected": false,
+          "evicted": [],
+          "retained_bytes_by_session": {
+            "buffer_flow": 13182400,
+            "bounded_counting": 10942400,
+            "event_signaling": 19297600,
+            "controller_modes": 20339200
+          },
+          "retained_lru_to_mru": [
+            "buffer_flow",
+            "bounded_counting",
+            "event_signaling",
+            "controller_modes"
+          ],
+          "payload_bytes": 63761600,
+          "codec_table_bytes": 65628
+        },
+        {
+          "sequence": 9,
+          "topic": "buffer_flow",
+          "case": "handshake_0006",
+          "prompt_tokens": 1444,
+          "requested_prefix_tokens": 1177,
+          "reused_tokens": 1177,
+          "hit": true,
+          "first_emitted_ids": [
+            4352
+          ],
+          "tokenizer_s": 0.0014457502402365208,
+          "engine_ttft_s": 0.7399878748692572,
+          "ttft_s": 0.7414336251094937,
+          "request_wall_s": 0.741497749928385,
+          "admitted": false,
+          "admission_rejected": false,
+          "evicted": [],
+          "retained_bytes_by_session": {
+            "bounded_counting": 10942400,
+            "event_signaling": 19297600,
+            "controller_modes": 20339200,
+            "buffer_flow": 13182400
+          },
+          "retained_lru_to_mru": [
+            "bounded_counting",
+            "event_signaling",
+            "controller_modes",
+            "buffer_flow"
+          ],
+          "payload_bytes": 63761600,
+          "codec_table_bytes": 65628
+        },
+        {
+          "sequence": 10,
+          "topic": "event_signaling",
+          "case": "interrupt_0009",
+          "prompt_tokens": 2079,
+          "requested_prefix_tokens": 1723,
+          "reused_tokens": 1723,
+          "hit": true,
+          "first_emitted_ids": [
+            4352
+          ],
+          "tokenizer_s": 0.0018287920393049717,
+          "engine_ttft_s": 1.0369813754223287,
+          "ttft_s": 1.0388101674616337,
+          "request_wall_s": 1.0388759579509497,
+          "admitted": false,
+          "admission_rejected": false,
+          "evicted": [],
+          "retained_bytes_by_session": {
+            "bounded_counting": 10942400,
+            "controller_modes": 20339200,
+            "buffer_flow": 13182400,
+            "event_signaling": 19297600
+          },
+          "retained_lru_to_mru": [
+            "bounded_counting",
+            "controller_modes",
+            "buffer_flow",
+            "event_signaling"
+          ],
+          "payload_bytes": 63761600,
+          "codec_table_bytes": 65628
+        },
+        {
+          "sequence": 11,
+          "topic": "buffer_flow",
+          "case": "fifo_0007",
+          "prompt_tokens": 1485,
+          "requested_prefix_tokens": 1177,
+          "reused_tokens": 1177,
+          "hit": true,
+          "first_emitted_ids": [
+            4352
+          ],
+          "tokenizer_s": 0.0015958747826516628,
+          "engine_ttft_s": 0.8836372080259025,
+          "ttft_s": 0.8852330828085542,
+          "request_wall_s": 0.885300874710083,
+          "admitted": false,
+          "admission_rejected": false,
+          "evicted": [],
+          "retained_bytes_by_session": {
+            "bounded_counting": 10942400,
+            "controller_modes": 20339200,
+            "event_signaling": 19297600,
+            "buffer_flow": 13182400
+          },
+          "retained_lru_to_mru": [
+            "bounded_counting",
+            "controller_modes",
+            "event_signaling",
+            "buffer_flow"
+          ],
+          "payload_bytes": 63761600,
+          "codec_table_bytes": 65628
+        }
+      ]
+    },
+    {
+      "codec": "rotated3",
+      "budget_mib": 256,
+      "summary": {
+        "requests": 12,
+        "hits": 8,
+        "hit_fraction": 0.6666666666666666,
+        "prompt_tokens": 20787,
+        "reused_tokens": 11386,
+        "reused_fraction_of_all_prompt_tokens": 0.5477461875210468,
+        "admissions": 4,
+        "rejections": 0,
+        "evictions": 0,
+        "peak_retained_bytes_including_table": 63827228,
+        "total_ttft_s": 26.10483179287985,
+        "mean_ttft_ms": 2175.4026494066543,
+        "median_ttft_ms": 940.9585208632052,
+        "max_ttft_ms": 6468.199334107339,
+        "cold_total_ttft_over_condition_total_ttft": 2.1020671423557684,
+        "first_emitted_ids_matching_cold": 12
+      },
+      "samples": [
+        {
+          "sequence": 0,
+          "topic": "bounded_counting",
+          "case": "counter_0009",
+          "prompt_tokens": 1235,
+          "requested_prefix_tokens": 977,
+          "reused_tokens": 0,
+          "hit": false,
+          "first_emitted_ids": [
+            4352
+          ],
+          "tokenizer_s": 0.0018390840850770473,
+          "engine_ttft_s": 3.2526856251060963,
+          "ttft_s": 3.2545247091911733,
+          "request_wall_s": 3.2545884591527283,
+          "admitted": true,
+          "admission_rejected": false,
+          "evicted": [],
+          "retained_bytes_by_session": {
+            "bounded_counting": 10942400
+          },
+          "retained_lru_to_mru": [
+            "bounded_counting"
+          ],
+          "payload_bytes": 10942400,
+          "codec_table_bytes": 65628
+        },
+        {
+          "sequence": 1,
+          "topic": "controller_modes",
+          "case": "protocol_controller_0008",
+          "prompt_tokens": 2412,
+          "requested_prefix_tokens": 1816,
+          "reused_tokens": 0,
+          "hit": false,
+          "first_emitted_ids": [
+            4352
+          ],
+          "tokenizer_s": 0.001974416896700859,
+          "engine_ttft_s": 6.4662249172106385,
+          "ttft_s": 6.468199334107339,
+          "request_wall_s": 6.468268082942814,
+          "admitted": true,
+          "admission_rejected": false,
+          "evicted": [],
+          "retained_bytes_by_session": {
+            "bounded_counting": 10942400,
+            "controller_modes": 20339200
+          },
+          "retained_lru_to_mru": [
+            "bounded_counting",
+            "controller_modes"
+          ],
+          "payload_bytes": 31281600,
+          "codec_table_bytes": 65628
+        },
+        {
+          "sequence": 2,
+          "topic": "bounded_counting",
+          "case": "saturating_arithmetic_0007",
+          "prompt_tokens": 1207,
+          "requested_prefix_tokens": 977,
+          "reused_tokens": 977,
+          "hit": true,
+          "first_emitted_ids": [
+            4352
+          ],
+          "tokenizer_s": 0.0011298749595880508,
+          "engine_ttft_s": 0.6816682079806924,
+          "ttft_s": 0.6827980829402804,
+          "request_wall_s": 0.6828587502241135,
+          "admitted": false,
+          "admission_rejected": false,
+          "evicted": [],
+          "retained_bytes_by_session": {
+            "controller_modes": 20339200,
+            "bounded_counting": 10942400
+          },
+          "retained_lru_to_mru": [
+            "controller_modes",
+            "bounded_counting"
+          ],
+          "payload_bytes": 31281600,
+          "codec_table_bytes": 65628
+        },
+        {
+          "sequence": 3,
+          "topic": "event_signaling",
+          "case": "interrupt_0006",
+          "prompt_tokens": 1999,
+          "requested_prefix_tokens": 1723,
+          "reused_tokens": 0,
+          "hit": false,
+          "first_emitted_ids": [
+            4352
+          ],
+          "tokenizer_s": 0.0017329170368611813,
+          "engine_ttft_s": 5.429785291198641,
+          "ttft_s": 5.431518208235502,
+          "request_wall_s": 5.431583208031952,
+          "admitted": true,
+          "admission_rejected": false,
+          "evicted": [],
+          "retained_bytes_by_session": {
+            "controller_modes": 20339200,
+            "bounded_counting": 10942400,
+            "event_signaling": 19297600
+          },
+          "retained_lru_to_mru": [
+            "controller_modes",
+            "bounded_counting",
+            "event_signaling"
+          ],
+          "payload_bytes": 50579200,
+          "codec_table_bytes": 65628
+        },
+        {
+          "sequence": 4,
+          "topic": "buffer_flow",
+          "case": "fifo_0006",
+          "prompt_tokens": 1475,
+          "requested_prefix_tokens": 1177,
+          "reused_tokens": 0,
+          "hit": false,
+          "first_emitted_ids": [
+            4352
+          ],
+          "tokenizer_s": 0.0013302499428391457,
+          "engine_ttft_s": 4.042677000164986,
+          "ttft_s": 4.044007250107825,
+          "request_wall_s": 4.044067416805774,
+          "admitted": true,
+          "admission_rejected": false,
+          "evicted": [],
+          "retained_bytes_by_session": {
+            "controller_modes": 20339200,
+            "bounded_counting": 10942400,
+            "event_signaling": 19297600,
+            "buffer_flow": 13182400
+          },
+          "retained_lru_to_mru": [
+            "controller_modes",
+            "bounded_counting",
+            "event_signaling",
+            "buffer_flow"
+          ],
+          "payload_bytes": 63761600,
+          "codec_table_bytes": 65628
+        },
+        {
+          "sequence": 5,
+          "topic": "controller_modes",
+          "case": "mode_controller_0009",
+          "prompt_tokens": 2139,
+          "requested_prefix_tokens": 1816,
+          "reused_tokens": 1816,
+          "hit": true,
+          "first_emitted_ids": [
+            4352
+          ],
+          "tokenizer_s": 0.0017672497779130936,
+          "engine_ttft_s": 0.9992995830252767,
+          "ttft_s": 1.0010668328031898,
+          "request_wall_s": 1.001124958973378,
+          "admitted": false,
+          "admission_rejected": false,
+          "evicted": [],
+          "retained_bytes_by_session": {
+            "bounded_counting": 10942400,
+            "event_signaling": 19297600,
+            "buffer_flow": 13182400,
+            "controller_modes": 20339200
+          },
+          "retained_lru_to_mru": [
+            "bounded_counting",
+            "event_signaling",
+            "buffer_flow",
+            "controller_modes"
+          ],
+          "payload_bytes": 63761600,
+          "codec_table_bytes": 65628
+        },
+        {
+          "sequence": 6,
+          "topic": "bounded_counting",
+          "case": "counter_0007",
+          "prompt_tokens": 1203,
+          "requested_prefix_tokens": 977,
+          "reused_tokens": 977,
+          "hit": true,
+          "first_emitted_ids": [
+            4352
+          ],
+          "tokenizer_s": 0.0011172080412507057,
+          "engine_ttft_s": 0.7215498327277601,
+          "ttft_s": 0.7226670407690108,
+          "request_wall_s": 0.7227306663990021,
+          "admitted": false,
+          "admission_rejected": false,
+          "evicted": [],
+          "retained_bytes_by_session": {
+            "event_signaling": 19297600,
+            "buffer_flow": 13182400,
+            "controller_modes": 20339200,
+            "bounded_counting": 10942400
+          },
+          "retained_lru_to_mru": [
+            "event_signaling",
+            "buffer_flow",
+            "controller_modes",
+            "bounded_counting"
+          ],
+          "payload_bytes": 63761600,
+          "codec_table_bytes": 65628
+        },
+        {
+          "sequence": 7,
+          "topic": "event_signaling",
+          "case": "pulse_event_0006",
+          "prompt_tokens": 2005,
+          "requested_prefix_tokens": 1723,
+          "reused_tokens": 1723,
+          "hit": true,
+          "first_emitted_ids": [
+            4352
+          ],
+          "tokenizer_s": 0.0017264997586607933,
+          "engine_ttft_s": 0.868697333149612,
+          "ttft_s": 0.8704238329082727,
+          "request_wall_s": 0.8706014999188483,
+          "admitted": false,
+          "admission_rejected": false,
+          "evicted": [],
+          "retained_bytes_by_session": {
+            "buffer_flow": 13182400,
+            "controller_modes": 20339200,
+            "bounded_counting": 10942400,
+            "event_signaling": 19297600
+          },
+          "retained_lru_to_mru": [
+            "buffer_flow",
+            "controller_modes",
+            "bounded_counting",
+            "event_signaling"
+          ],
+          "payload_bytes": 63761600,
+          "codec_table_bytes": 65628
+        },
+        {
+          "sequence": 8,
+          "topic": "controller_modes",
+          "case": "mode_controller_0008",
+          "prompt_tokens": 2104,
+          "requested_prefix_tokens": 1816,
+          "reused_tokens": 1816,
+          "hit": true,
+          "first_emitted_ids": [
+            4352
+          ],
+          "tokenizer_s": 0.002232917118817568,
+          "engine_ttft_s": 0.8627722919918597,
+          "ttft_s": 0.8650052091106772,
+          "request_wall_s": 0.8650669171474874,
+          "admitted": false,
+          "admission_rejected": false,
+          "evicted": [],
+          "retained_bytes_by_session": {
+            "buffer_flow": 13182400,
+            "bounded_counting": 10942400,
+            "event_signaling": 19297600,
+            "controller_modes": 20339200
+          },
+          "retained_lru_to_mru": [
+            "buffer_flow",
+            "bounded_counting",
+            "event_signaling",
+            "controller_modes"
+          ],
+          "payload_bytes": 63761600,
+          "codec_table_bytes": 65628
+        },
+        {
+          "sequence": 9,
+          "topic": "buffer_flow",
+          "case": "handshake_0006",
+          "prompt_tokens": 1444,
+          "requested_prefix_tokens": 1177,
+          "reused_tokens": 1177,
+          "hit": true,
+          "first_emitted_ids": [
+            4352
+          ],
+          "tokenizer_s": 0.0015101251192390919,
+          "engine_ttft_s": 0.7977386666461825,
+          "ttft_s": 0.7992487917654216,
+          "request_wall_s": 0.7993198749609292,
+          "admitted": false,
+          "admission_rejected": false,
+          "evicted": [],
+          "retained_bytes_by_session": {
+            "bounded_counting": 10942400,
+            "event_signaling": 19297600,
+            "controller_modes": 20339200,
+            "buffer_flow": 13182400
+          },
+          "retained_lru_to_mru": [
+            "bounded_counting",
+            "event_signaling",
+            "controller_modes",
+            "buffer_flow"
+          ],
+          "payload_bytes": 63761600,
+          "codec_table_bytes": 65628
+        },
+        {
+          "sequence": 10,
+          "topic": "event_signaling",
+          "case": "interrupt_0009",
+          "prompt_tokens": 2079,
+          "requested_prefix_tokens": 1723,
+          "reused_tokens": 1723,
+          "hit": true,
+          "first_emitted_ids": [
+            4352
+          ],
+          "tokenizer_s": 0.0027265422977507114,
+          "engine_ttft_s": 1.081795749720186,
+          "ttft_s": 1.0845222920179367,
+          "request_wall_s": 1.0845787092112005,
+          "admitted": false,
+          "admission_rejected": false,
+          "evicted": [],
+          "retained_bytes_by_session": {
+            "bounded_counting": 10942400,
+            "controller_modes": 20339200,
+            "buffer_flow": 13182400,
+            "event_signaling": 19297600
+          },
+          "retained_lru_to_mru": [
+            "bounded_counting",
+            "controller_modes",
+            "buffer_flow",
+            "event_signaling"
+          ],
+          "payload_bytes": 63761600,
+          "codec_table_bytes": 65628
+        },
+        {
+          "sequence": 11,
+          "topic": "buffer_flow",
+          "case": "fifo_0007",
+          "prompt_tokens": 1485,
+          "requested_prefix_tokens": 1177,
+          "reused_tokens": 1177,
+          "hit": true,
+          "first_emitted_ids": [
+            4352
+          ],
+          "tokenizer_s": 0.0013420418836176395,
+          "engine_ttft_s": 0.879508167039603,
+          "ttft_s": 0.8808502089232206,
+          "request_wall_s": 0.8809137917123735,
+          "admitted": false,
+          "admission_rejected": false,
+          "evicted": [],
+          "retained_bytes_by_session": {
+            "bounded_counting": 10942400,
+            "controller_modes": 20339200,
+            "event_signaling": 19297600,
+            "buffer_flow": 13182400
+          },
+          "retained_lru_to_mru": [
+            "bounded_counting",
+            "controller_modes",
+            "event_signaling",
+            "buffer_flow"
+          ],
+          "payload_bytes": 63761600,
+          "codec_table_bytes": 65628
+        }
+      ]
+    },
+    {
+      "codec": "dense",
+      "budget_mib": 256,
+      "summary": {
+        "requests": 12,
+        "hits": 3,
+        "hit_fraction": 0.25,
+        "prompt_tokens": 20787,
+        "reused_tokens": 3970,
+        "reused_fraction_of_all_prompt_tokens": 0.19098475008418722,
+        "admissions": 9,
+        "rejections": 0,
+        "evictions": 7,
+        "peak_retained_bytes_including_table": 258965504,
+        "total_ttft_s": 45.24551378842443,
+        "mean_ttft_ms": 3770.4594823687025,
+        "median_ttft_ms": 3909.219207474962,
+        "max_ttft_ms": 6376.106416806579,
+        "cold_total_ttft_over_condition_total_ttft": 1.2128077365888128,
+        "first_emitted_ids_matching_cold": 12
+      },
+      "samples": [
+        {
+          "sequence": 0,
+          "topic": "bounded_counting",
+          "case": "counter_0009",
+          "prompt_tokens": 1235,
+          "requested_prefix_tokens": 977,
+          "reused_tokens": 0,
+          "hit": false,
+          "first_emitted_ids": [
+            4352
+          ],
+          "tokenizer_s": 0.0012416248209774494,
+          "engine_ttft_s": 3.326123499777168,
+          "ttft_s": 3.3273651245981455,
+          "request_wall_s": 3.327439291868359,
+          "admitted": true,
+          "admission_rejected": false,
+          "evicted": [],
+          "retained_bytes_by_session": {
+            "bounded_counting": 56025088
+          },
+          "retained_lru_to_mru": [
+            "bounded_counting"
+          ],
+          "payload_bytes": 56025088,
+          "codec_table_bytes": 0
+        },
+        {
+          "sequence": 1,
+          "topic": "controller_modes",
+          "case": "protocol_controller_0008",
+          "prompt_tokens": 2412,
+          "requested_prefix_tokens": 1816,
+          "reused_tokens": 0,
+          "hit": false,
+          "first_emitted_ids": [
+            4352
+          ],
+          "tokenizer_s": 0.0019888747483491898,
+          "engine_ttft_s": 6.3741175420582294,
+          "ttft_s": 6.376106416806579,
+          "request_wall_s": 6.376176207792014,
+          "admitted": true,
+          "admission_rejected": false,
+          "evicted": [],
+          "retained_bytes_by_session": {
+            "bounded_counting": 56025088,
+            "controller_modes": 104136704
+          },
+          "retained_lru_to_mru": [
+            "bounded_counting",
+            "controller_modes"
+          ],
+          "payload_bytes": 160161792,
+          "codec_table_bytes": 0
+        },
+        {
+          "sequence": 2,
+          "topic": "bounded_counting",
+          "case": "saturating_arithmetic_0007",
+          "prompt_tokens": 1207,
+          "requested_prefix_tokens": 977,
+          "reused_tokens": 977,
+          "hit": true,
+          "first_emitted_ids": [
+            4352
+          ],
+          "tokenizer_s": 0.0012059593573212624,
+          "engine_ttft_s": 0.7097239159047604,
+          "ttft_s": 0.7109298752620816,
+          "request_wall_s": 0.7109891669824719,
+          "admitted": false,
+          "admission_rejected": false,
+          "evicted": [],
+          "retained_bytes_by_session": {
+            "controller_modes": 104136704,
+            "bounded_counting": 56025088
+          },
+          "retained_lru_to_mru": [
+            "controller_modes",
+            "bounded_counting"
+          ],
+          "payload_bytes": 160161792,
+          "codec_table_bytes": 0
+        },
+        {
+          "sequence": 3,
+          "topic": "event_signaling",
+          "case": "interrupt_0006",
+          "prompt_tokens": 1999,
+          "requested_prefix_tokens": 1723,
+          "reused_tokens": 0,
+          "hit": false,
+          "first_emitted_ids": [
+            4352
+          ],
+          "tokenizer_s": 0.0017869160510599613,
+          "engine_ttft_s": 5.3510652501136065,
+          "ttft_s": 5.352852166164666,
+          "request_wall_s": 5.35292329126969,
+          "admitted": true,
+          "admission_rejected": false,
+          "evicted": [],
+          "retained_bytes_by_session": {
+            "controller_modes": 104136704,
+            "bounded_counting": 56025088,
+            "event_signaling": 98803712
+          },
+          "retained_lru_to_mru": [
+            "controller_modes",
+            "bounded_counting",
+            "event_signaling"
+          ],
+          "payload_bytes": 258965504,
+          "codec_table_bytes": 0
+        },
+        {
+          "sequence": 4,
+          "topic": "buffer_flow",
+          "case": "fifo_0006",
+          "prompt_tokens": 1475,
+          "requested_prefix_tokens": 1177,
+          "reused_tokens": 0,
+          "hit": false,
+          "first_emitted_ids": [
+            4352
+          ],
+          "tokenizer_s": 0.0013468749821186066,
+          "engine_ttft_s": 3.839073833078146,
+          "ttft_s": 3.8404207080602646,
+          "request_wall_s": 3.840486291795969,
+          "admitted": true,
+          "admission_rejected": false,
+          "evicted": [
+            "controller_modes"
+          ],
+          "retained_bytes_by_session": {
+            "bounded_counting": 56025088,
+            "event_signaling": 98803712,
+            "buffer_flow": 67493888
+          },
+          "retained_lru_to_mru": [
+            "bounded_counting",
+            "event_signaling",
+            "buffer_flow"
+          ],
+          "payload_bytes": 222322688,
+          "codec_table_bytes": 0
+        },
+        {
+          "sequence": 5,
+          "topic": "controller_modes",
+          "case": "mode_controller_0009",
+          "prompt_tokens": 2139,
+          "requested_prefix_tokens": 1816,
+          "reused_tokens": 0,
+          "hit": false,
+          "first_emitted_ids": [
+            4352
+          ],
+          "tokenizer_s": 0.001794958021491766,
+          "engine_ttft_s": 5.607563583180308,
+          "ttft_s": 5.6093585412018,
+          "request_wall_s": 5.6094220001250505,
+          "admitted": true,
+          "admission_rejected": false,
+          "evicted": [
+            "bounded_counting",
+            "event_signaling"
+          ],
+          "retained_bytes_by_session": {
+            "buffer_flow": 67493888,
+            "controller_modes": 104136704
+          },
+          "retained_lru_to_mru": [
+            "buffer_flow",
+            "controller_modes"
+          ],
+          "payload_bytes": 171630592,
+          "codec_table_bytes": 0
+        },
+        {
+          "sequence": 6,
+          "topic": "bounded_counting",
+          "case": "counter_0007",
+          "prompt_tokens": 1203,
+          "requested_prefix_tokens": 977,
+          "reused_tokens": 0,
+          "hit": false,
+          "first_emitted_ids": [
+            4352
+          ],
+          "tokenizer_s": 0.001175125129520893,
+          "engine_ttft_s": 3.236397625412792,
+          "ttft_s": 3.237572750542313,
+          "request_wall_s": 3.2376465420238674,
+          "admitted": true,
+          "admission_rejected": false,
+          "evicted": [],
+          "retained_bytes_by_session": {
+            "buffer_flow": 67493888,
+            "controller_modes": 104136704,
+            "bounded_counting": 56025088
+          },
+          "retained_lru_to_mru": [
+            "buffer_flow",
+            "controller_modes",
+            "bounded_counting"
+          ],
+          "payload_bytes": 227655680,
+          "codec_table_bytes": 0
+        },
+        {
+          "sequence": 7,
+          "topic": "event_signaling",
+          "case": "pulse_event_0006",
+          "prompt_tokens": 2005,
+          "requested_prefix_tokens": 1723,
+          "reused_tokens": 0,
+          "hit": false,
+          "first_emitted_ids": [
+            4352
+          ],
+          "tokenizer_s": 0.0017933333292603493,
+          "engine_ttft_s": 5.436753916088492,
+          "ttft_s": 5.438547249417752,
+          "request_wall_s": 5.438629292417318,
+          "admitted": true,
+          "admission_rejected": false,
+          "evicted": [
+            "buffer_flow"
+          ],
+          "retained_bytes_by_session": {
+            "controller_modes": 104136704,
+            "bounded_counting": 56025088,
+            "event_signaling": 98803712
+          },
+          "retained_lru_to_mru": [
+            "controller_modes",
+            "bounded_counting",
+            "event_signaling"
+          ],
+          "payload_bytes": 258965504,
+          "codec_table_bytes": 0
+        },
+        {
+          "sequence": 8,
+          "topic": "controller_modes",
+          "case": "mode_controller_0008",
+          "prompt_tokens": 2104,
+          "requested_prefix_tokens": 1816,
+          "reused_tokens": 1816,
+          "hit": true,
+          "first_emitted_ids": [
+            4352
+          ],
+          "tokenizer_s": 0.0017450419254601002,
+          "engine_ttft_s": 0.7856831662356853,
+          "ttft_s": 0.7874282081611454,
+          "request_wall_s": 0.7874859590083361,
+          "admitted": false,
+          "admission_rejected": false,
+          "evicted": [],
+          "retained_bytes_by_session": {
+            "bounded_counting": 56025088,
+            "event_signaling": 98803712,
+            "controller_modes": 104136704
+          },
+          "retained_lru_to_mru": [
+            "bounded_counting",
+            "event_signaling",
+            "controller_modes"
+          ],
+          "payload_bytes": 258965504,
+          "codec_table_bytes": 0
+        },
+        {
+          "sequence": 9,
+          "topic": "buffer_flow",
+          "case": "handshake_0006",
+          "prompt_tokens": 1444,
+          "requested_prefix_tokens": 1177,
+          "reused_tokens": 0,
+          "hit": false,
+          "first_emitted_ids": [
+            4352
+          ],
+          "tokenizer_s": 0.0013466659002006054,
+          "engine_ttft_s": 3.9766710409894586,
+          "ttft_s": 3.978017706889659,
+          "request_wall_s": 3.9780922080390155,
+          "admitted": true,
+          "admission_rejected": false,
+          "evicted": [
+            "bounded_counting",
+            "event_signaling"
+          ],
+          "retained_bytes_by_session": {
+            "controller_modes": 104136704,
+            "buffer_flow": 67493888
+          },
+          "retained_lru_to_mru": [
+            "controller_modes",
+            "buffer_flow"
+          ],
+          "payload_bytes": 171630592,
+          "codec_table_bytes": 0
+        },
+        {
+          "sequence": 10,
+          "topic": "event_signaling",
+          "case": "interrupt_0009",
+          "prompt_tokens": 2079,
+          "requested_prefix_tokens": 1723,
+          "reused_tokens": 0,
+          "hit": false,
+          "first_emitted_ids": [
+            4352
+          ],
+          "tokenizer_s": 0.0017708339728415012,
+          "engine_ttft_s": 5.712408499792218,
+          "ttft_s": 5.71417933376506,
+          "request_wall_s": 5.714246958959848,
+          "admitted": true,
+          "admission_rejected": false,
+          "evicted": [
+            "controller_modes"
+          ],
+          "retained_bytes_by_session": {
+            "buffer_flow": 67493888,
+            "event_signaling": 98803712
+          },
+          "retained_lru_to_mru": [
+            "buffer_flow",
+            "event_signaling"
+          ],
+          "payload_bytes": 166297600,
+          "codec_table_bytes": 0
+        },
+        {
+          "sequence": 11,
+          "topic": "buffer_flow",
+          "case": "fifo_0007",
+          "prompt_tokens": 1485,
+          "requested_prefix_tokens": 1177,
+          "reused_tokens": 1177,
+          "hit": true,
+          "first_emitted_ids": [
+            4352
+          ],
+          "tokenizer_s": 0.001356249675154686,
+          "engine_ttft_s": 0.8713794578798115,
+          "ttft_s": 0.8727357075549662,
+          "request_wall_s": 0.8728014579974115,
+          "admitted": false,
+          "admission_rejected": false,
+          "evicted": [],
+          "retained_bytes_by_session": {
+            "event_signaling": 98803712,
+            "buffer_flow": 67493888
+          },
+          "retained_lru_to_mru": [
+            "event_signaling",
+            "buffer_flow"
+          ],
+          "payload_bytes": 166297600,
+          "codec_table_bytes": 0
+        }
+      ]
+    },
+    {
+      "codec": "rotated3",
+      "budget_mib": 32,
+      "summary": {
+        "requests": 12,
+        "hits": 2,
+        "hit_fraction": 0.16666666666666666,
+        "prompt_tokens": 20787,
+        "reused_tokens": 2154,
+        "reused_fraction_of_all_prompt_tokens": 0.10362245634290662,
+        "admissions": 10,
+        "rejections": 0,
+        "evictions": 8,
+        "peak_retained_bytes_including_table": 32545628,
+        "total_ttft_s": 50.715113962534815,
+        "mean_ttft_ms": 4226.259496877901,
+        "median_ttft_ms": 4684.311542194337,
+        "max_ttft_ms": 6620.616001076996,
+        "cold_total_ttft_over_condition_total_ttft": 1.0820070168643328,
+        "first_emitted_ids_matching_cold": 12
+      },
+      "samples": [
+        {
+          "sequence": 0,
+          "topic": "bounded_counting",
+          "case": "counter_0009",
+          "prompt_tokens": 1235,
+          "requested_prefix_tokens": 977,
+          "reused_tokens": 0,
+          "hit": false,
+          "first_emitted_ids": [
+            4352
+          ],
+          "tokenizer_s": 0.0015787919983267784,
+          "engine_ttft_s": 3.3152763340622187,
+          "ttft_s": 3.3168551260605454,
+          "request_wall_s": 3.3169185002334416,
+          "admitted": true,
+          "admission_rejected": false,
+          "evicted": [],
+          "retained_bytes_by_session": {
+            "bounded_counting": 10942400
+          },
+          "retained_lru_to_mru": [
+            "bounded_counting"
+          ],
+          "payload_bytes": 10942400,
+          "codec_table_bytes": 65628
+        },
+        {
+          "sequence": 1,
+          "topic": "controller_modes",
+          "case": "protocol_controller_0008",
+          "prompt_tokens": 2412,
+          "requested_prefix_tokens": 1816,
+          "reused_tokens": 0,
+          "hit": false,
+          "first_emitted_ids": [
+            4352
+          ],
+          "tokenizer_s": 0.001965167000889778,
+          "engine_ttft_s": 6.6186508340761065,
+          "ttft_s": 6.620616001076996,
+          "request_wall_s": 6.620704083237797,
+          "admitted": true,
+          "admission_rejected": false,
+          "evicted": [],
+          "retained_bytes_by_session": {
+            "bounded_counting": 10942400,
+            "controller_modes": 20339200
+          },
+          "retained_lru_to_mru": [
+            "bounded_counting",
+            "controller_modes"
+          ],
+          "payload_bytes": 31281600,
+          "codec_table_bytes": 65628
+        },
+        {
+          "sequence": 2,
+          "topic": "bounded_counting",
+          "case": "saturating_arithmetic_0007",
+          "prompt_tokens": 1207,
+          "requested_prefix_tokens": 977,
+          "reused_tokens": 977,
+          "hit": true,
+          "first_emitted_ids": [
+            4352
+          ],
+          "tokenizer_s": 0.0011357921175658703,
+          "engine_ttft_s": 0.681621375028044,
+          "ttft_s": 0.6827571671456099,
+          "request_wall_s": 0.6828162921592593,
+          "admitted": false,
+          "admission_rejected": false,
+          "evicted": [],
+          "retained_bytes_by_session": {
+            "controller_modes": 20339200,
+            "bounded_counting": 10942400
+          },
+          "retained_lru_to_mru": [
+            "controller_modes",
+            "bounded_counting"
+          ],
+          "payload_bytes": 31281600,
+          "codec_table_bytes": 65628
+        },
+        {
+          "sequence": 3,
+          "topic": "event_signaling",
+          "case": "interrupt_0006",
+          "prompt_tokens": 1999,
+          "requested_prefix_tokens": 1723,
+          "reused_tokens": 0,
+          "hit": false,
+          "first_emitted_ids": [
+            4352
+          ],
+          "tokenizer_s": 0.0016889581456780434,
+          "engine_ttft_s": 5.372438916936517,
+          "ttft_s": 5.374127875082195,
+          "request_wall_s": 5.374191458337009,
+          "admitted": true,
+          "admission_rejected": false,
+          "evicted": [
+            "controller_modes"
+          ],
+          "retained_bytes_by_session": {
+            "bounded_counting": 10942400,
+            "event_signaling": 19297600
+          },
+          "retained_lru_to_mru": [
+            "bounded_counting",
+            "event_signaling"
+          ],
+          "payload_bytes": 30240000,
+          "codec_table_bytes": 65628
+        },
+        {
+          "sequence": 4,
+          "topic": "buffer_flow",
+          "case": "fifo_0006",
+          "prompt_tokens": 1475,
+          "requested_prefix_tokens": 1177,
+          "reused_tokens": 0,
+          "hit": false,
+          "first_emitted_ids": [
+            4352
+          ],
+          "tokenizer_s": 0.001394249964505434,
+          "engine_ttft_s": 4.04043437493965,
+          "ttft_s": 4.041828624904156,
+          "request_wall_s": 4.041900250129402,
+          "admitted": true,
+          "admission_rejected": false,
+          "evicted": [
+            "bounded_counting"
+          ],
+          "retained_bytes_by_session": {
+            "event_signaling": 19297600,
+            "buffer_flow": 13182400
+          },
+          "retained_lru_to_mru": [
+            "event_signaling",
+            "buffer_flow"
+          ],
+          "payload_bytes": 32480000,
+          "codec_table_bytes": 65628
+        },
+        {
+          "sequence": 5,
+          "topic": "controller_modes",
+          "case": "mode_controller_0009",
+          "prompt_tokens": 2139,
+          "requested_prefix_tokens": 1816,
+          "reused_tokens": 0,
+          "hit": false,
+          "first_emitted_ids": [
+            4352
+          ],
+          "tokenizer_s": 0.0018494580872356892,
+          "engine_ttft_s": 5.784907625056803,
+          "ttft_s": 5.786757083144039,
+          "request_wall_s": 5.786842999979854,
+          "admitted": true,
+          "admission_rejected": false,
+          "evicted": [
+            "buffer_flow",
+            "event_signaling"
+          ],
+          "retained_bytes_by_session": {
+            "controller_modes": 20339200
+          },
+          "retained_lru_to_mru": [
+            "controller_modes"
+          ],
+          "payload_bytes": 20339200,
+          "codec_table_bytes": 65628
+        },
+        {
+          "sequence": 6,
+          "topic": "bounded_counting",
+          "case": "counter_0007",
+          "prompt_tokens": 1203,
+          "requested_prefix_tokens": 977,
+          "reused_tokens": 0,
+          "hit": false,
+          "first_emitted_ids": [
+            4352
+          ],
+          "tokenizer_s": 0.001131374854594469,
+          "engine_ttft_s": 3.3365320418961346,
+          "ttft_s": 3.337663416750729,
+          "request_wall_s": 3.3377271657809615,
+          "admitted": true,
+          "admission_rejected": false,
+          "evicted": [],
+          "retained_bytes_by_session": {
+            "controller_modes": 20339200,
+            "bounded_counting": 10942400
+          },
+          "retained_lru_to_mru": [
+            "controller_modes",
+            "bounded_counting"
+          ],
+          "payload_bytes": 31281600,
+          "codec_table_bytes": 65628
+        },
+        {
+          "sequence": 7,
+          "topic": "event_signaling",
+          "case": "pulse_event_0006",
+          "prompt_tokens": 2005,
+          "requested_prefix_tokens": 1723,
+          "reused_tokens": 0,
+          "hit": false,
+          "first_emitted_ids": [
+            4352
+          ],
+          "tokenizer_s": 0.0017415843904018402,
+          "engine_ttft_s": 5.325052875094116,
+          "ttft_s": 5.326794459484518,
+          "request_wall_s": 5.326876625418663,
+          "admitted": true,
+          "admission_rejected": false,
+          "evicted": [
+            "controller_modes"
+          ],
+          "retained_bytes_by_session": {
+            "bounded_counting": 10942400,
+            "event_signaling": 19297600
+          },
+          "retained_lru_to_mru": [
+            "bounded_counting",
+            "event_signaling"
+          ],
+          "payload_bytes": 30240000,
+          "codec_table_bytes": 65628
+        },
+        {
+          "sequence": 8,
+          "topic": "controller_modes",
+          "case": "mode_controller_0008",
+          "prompt_tokens": 2104,
+          "requested_prefix_tokens": 1816,
+          "reused_tokens": 0,
+          "hit": false,
+          "first_emitted_ids": [
+            4352
+          ],
+          "tokenizer_s": 0.0020090420730412006,
+          "engine_ttft_s": 5.665796332992613,
+          "ttft_s": 5.6678053750656545,
+          "request_wall_s": 5.667917917016894,
+          "admitted": true,
+          "admission_rejected": false,
+          "evicted": [
+            "bounded_counting",
+            "event_signaling"
+          ],
+          "retained_bytes_by_session": {
+            "controller_modes": 20339200
+          },
+          "retained_lru_to_mru": [
+            "controller_modes"
+          ],
+          "payload_bytes": 20339200,
+          "codec_table_bytes": 65628
+        },
+        {
+          "sequence": 9,
+          "topic": "buffer_flow",
+          "case": "handshake_0006",
+          "prompt_tokens": 1444,
+          "requested_prefix_tokens": 1177,
+          "reused_tokens": 0,
+          "hit": false,
+          "first_emitted_ids": [
+            4352
+          ],
+          "tokenizer_s": 0.001607957761734724,
+          "engine_ttft_s": 4.005670584272593,
+          "ttft_s": 4.007278542034328,
+          "request_wall_s": 4.0073789157904685,
+          "admitted": true,
+          "admission_rejected": false,
+          "evicted": [
+            "controller_modes"
+          ],
+          "retained_bytes_by_session": {
+            "buffer_flow": 13182400
+          },
+          "retained_lru_to_mru": [
+            "buffer_flow"
+          ],
+          "payload_bytes": 13182400,
+          "codec_table_bytes": 65628
+        },
+        {
+          "sequence": 10,
+          "topic": "event_signaling",
+          "case": "interrupt_0009",
+          "prompt_tokens": 2079,
+          "requested_prefix_tokens": 1723,
+          "reused_tokens": 0,
+          "hit": false,
+          "first_emitted_ids": [
+            4352
+          ],
+          "tokenizer_s": 0.002035583835095167,
+          "engine_ttft_s": 5.689727125223726,
+          "ttft_s": 5.691762709058821,
+          "request_wall_s": 5.691843166947365,
+          "admitted": true,
+          "admission_rejected": false,
+          "evicted": [],
+          "retained_bytes_by_session": {
+            "buffer_flow": 13182400,
+            "event_signaling": 19297600
+          },
+          "retained_lru_to_mru": [
+            "buffer_flow",
+            "event_signaling"
+          ],
+          "payload_bytes": 32480000,
+          "codec_table_bytes": 65628
+        },
+        {
+          "sequence": 11,
+          "topic": "buffer_flow",
+          "case": "fifo_0007",
+          "prompt_tokens": 1485,
+          "requested_prefix_tokens": 1177,
+          "reused_tokens": 1177,
+          "hit": true,
+          "first_emitted_ids": [
+            4352
+          ],
+          "tokenizer_s": 0.0014631249941885471,
+          "engine_ttft_s": 0.8594044577330351,
+          "ttft_s": 0.8608675827272236,
+          "request_wall_s": 0.8609185419045389,
+          "admitted": false,
+          "admission_rejected": false,
+          "evicted": [],
+          "retained_bytes_by_session": {
+            "event_signaling": 19297600,
+            "buffer_flow": 13182400
+          },
+          "retained_lru_to_mru": [
+            "event_signaling",
+            "buffer_flow"
+          ],
+          "payload_bytes": 32480000,
+          "codec_table_bytes": 65628
+        }
+      ]
+    },
+    {
+      "codec": "dense",
+      "budget_mib": 64,
+      "summary": {
+        "requests": 12,
+        "hits": 2,
+        "hit_fraction": 0.16666666666666666,
+        "prompt_tokens": 20787,
+        "reused_tokens": 1954,
+        "reused_fraction_of_all_prompt_tokens": 0.09400105835377881,
+        "admissions": 1,
+        "rejections": 9,
+        "evictions": 0,
+        "peak_retained_bytes_including_table": 56025088,
+        "total_ttft_s": 50.091843250673264,
+        "mean_ttft_ms": 4174.320270889439,
+        "median_ttft_ms": 4549.796520499513,
+        "max_ttft_ms": 6376.4912080951035,
+        "cold_total_ttft_over_condition_total_ttft": 1.0954699529408796,
+        "first_emitted_ids_matching_cold": 12
+      },
+      "samples": [
+        {
+          "sequence": 0,
+          "topic": "bounded_counting",
+          "case": "counter_0009",
+          "prompt_tokens": 1235,
+          "requested_prefix_tokens": 977,
+          "reused_tokens": 0,
+          "hit": false,
+          "first_emitted_ids": [
+            4352
+          ],
+          "tokenizer_s": 0.0012173750437796116,
+          "engine_ttft_s": 3.2764608329162,
+          "ttft_s": 3.2776782079599798,
+          "request_wall_s": 3.27775941696018,
+          "admitted": true,
+          "admission_rejected": false,
+          "evicted": [],
+          "retained_bytes_by_session": {
+            "bounded_counting": 56025088
+          },
+          "retained_lru_to_mru": [
+            "bounded_counting"
+          ],
+          "payload_bytes": 56025088,
+          "codec_table_bytes": 0
+        },
+        {
+          "sequence": 1,
+          "topic": "controller_modes",
+          "case": "protocol_controller_0008",
+          "prompt_tokens": 2412,
+          "requested_prefix_tokens": 1816,
+          "reused_tokens": 0,
+          "hit": false,
+          "first_emitted_ids": [
+            4352
+          ],
+          "tokenizer_s": 0.0021332078613340855,
+          "engine_ttft_s": 6.374358000233769,
+          "ttft_s": 6.3764912080951035,
+          "request_wall_s": 6.376555665861815,
+          "admitted": false,
+          "admission_rejected": true,
+          "evicted": [],
+          "retained_bytes_by_session": {
+            "bounded_counting": 56025088
+          },
+          "retained_lru_to_mru": [
+            "bounded_counting"
+          ],
+          "payload_bytes": 56025088,
+          "codec_table_bytes": 0
+        },
+        {
+          "sequence": 2,
+          "topic": "bounded_counting",
+          "case": "saturating_arithmetic_0007",
+          "prompt_tokens": 1207,
+          "requested_prefix_tokens": 977,
+          "reused_tokens": 977,
+          "hit": true,
+          "first_emitted_ids": [
+            4352
+          ],
+          "tokenizer_s": 0.0011623748578131199,
+          "engine_ttft_s": 0.7043677922338247,
+          "ttft_s": 0.7055301670916378,
+          "request_wall_s": 0.7056025420315564,
+          "admitted": false,
+          "admission_rejected": false,
+          "evicted": [],
+          "retained_bytes_by_session": {
+            "bounded_counting": 56025088
+          },
+          "retained_lru_to_mru": [
+            "bounded_counting"
+          ],
+          "payload_bytes": 56025088,
+          "codec_table_bytes": 0
+        },
+        {
+          "sequence": 3,
+          "topic": "event_signaling",
+          "case": "interrupt_0006",
+          "prompt_tokens": 1999,
+          "requested_prefix_tokens": 1723,
+          "reused_tokens": 0,
+          "hit": false,
+          "first_emitted_ids": [
+            4352
+          ],
+          "tokenizer_s": 0.0028704172000288963,
+          "engine_ttft_s": 5.592140124645084,
+          "ttft_s": 5.595010541845113,
+          "request_wall_s": 5.595107291825116,
+          "admitted": false,
+          "admission_rejected": true,
+          "evicted": [],
+          "retained_bytes_by_session": {
+            "bounded_counting": 56025088
+          },
+          "retained_lru_to_mru": [
+            "bounded_counting"
+          ],
+          "payload_bytes": 56025088,
+          "codec_table_bytes": 0
+        },
+        {
+          "sequence": 4,
+          "topic": "buffer_flow",
+          "case": "fifo_0006",
+          "prompt_tokens": 1475,
+          "requested_prefix_tokens": 1177,
+          "reused_tokens": 0,
+          "hit": false,
+          "first_emitted_ids": [
+            4352
+          ],
+          "tokenizer_s": 0.0013772500678896904,
+          "engine_ttft_s": 3.89235879201442,
+          "ttft_s": 3.8937360420823097,
+          "request_wall_s": 3.8938164999708533,
+          "admitted": false,
+          "admission_rejected": true,
+          "evicted": [],
+          "retained_bytes_by_session": {
+            "bounded_counting": 56025088
+          },
+          "retained_lru_to_mru": [
+            "bounded_counting"
+          ],
+          "payload_bytes": 56025088,
+          "codec_table_bytes": 0
+        },
+        {
+          "sequence": 5,
+          "topic": "controller_modes",
+          "case": "mode_controller_0009",
+          "prompt_tokens": 2139,
+          "requested_prefix_tokens": 1816,
+          "reused_tokens": 0,
+          "hit": false,
+          "first_emitted_ids": [
+            4352
+          ],
+          "tokenizer_s": 0.0019527077674865723,
+          "engine_ttft_s": 5.640382166951895,
+          "ttft_s": 5.642334874719381,
+          "request_wall_s": 5.642412417102605,
+          "admitted": false,
+          "admission_rejected": true,
+          "evicted": [],
+          "retained_bytes_by_session": {
+            "bounded_counting": 56025088
+          },
+          "retained_lru_to_mru": [
+            "bounded_counting"
+          ],
+          "payload_bytes": 56025088,
+          "codec_table_bytes": 0
+        },
+        {
+          "sequence": 6,
+          "topic": "bounded_counting",
+          "case": "counter_0007",
+          "prompt_tokens": 1203,
+          "requested_prefix_tokens": 977,
+          "reused_tokens": 977,
+          "hit": true,
+          "first_emitted_ids": [
+            4352
+          ],
+          "tokenizer_s": 0.0011761253699660301,
+          "engine_ttft_s": 0.6768256248906255,
+          "ttft_s": 0.6780017502605915,
+          "request_wall_s": 0.6780671253800392,
+          "admitted": false,
+          "admission_rejected": false,
+          "evicted": [],
+          "retained_bytes_by_session": {
+            "bounded_counting": 56025088
+          },
+          "retained_lru_to_mru": [
+            "bounded_counting"
+          ],
+          "payload_bytes": 56025088,
+          "codec_table_bytes": 0
+        },
+        {
+          "sequence": 7,
+          "topic": "event_signaling",
+          "case": "pulse_event_0006",
+          "prompt_tokens": 2005,
+          "requested_prefix_tokens": 1723,
+          "reused_tokens": 0,
+          "hit": false,
+          "first_emitted_ids": [
+            4352
+          ],
+          "tokenizer_s": 0.0017165830358862877,
+          "engine_ttft_s": 5.204140415880829,
+          "ttft_s": 5.205856998916715,
+          "request_wall_s": 5.205936291720718,
+          "admitted": false,
+          "admission_rejected": true,
+          "evicted": [],
+          "retained_bytes_by_session": {
+            "bounded_counting": 56025088
+          },
+          "retained_lru_to_mru": [
+            "bounded_counting"
+          ],
+          "payload_bytes": 56025088,
+          "codec_table_bytes": 0
+        },
+        {
+          "sequence": 8,
+          "topic": "controller_modes",
+          "case": "mode_controller_0008",
+          "prompt_tokens": 2104,
+          "requested_prefix_tokens": 1816,
+          "reused_tokens": 0,
+          "hit": false,
+          "first_emitted_ids": [
+            4352
+          ],
+          "tokenizer_s": 0.001791374757885933,
+          "engine_ttft_s": 5.495833375025541,
+          "ttft_s": 5.4976247497834265,
+          "request_wall_s": 5.497680624946952,
+          "admitted": false,
+          "admission_rejected": true,
+          "evicted": [],
+          "retained_bytes_by_session": {
+            "bounded_counting": 56025088
+          },
+          "retained_lru_to_mru": [
+            "bounded_counting"
+          ],
+          "payload_bytes": 56025088,
+          "codec_table_bytes": 0
+        },
+        {
+          "sequence": 9,
+          "topic": "buffer_flow",
+          "case": "handshake_0006",
+          "prompt_tokens": 1444,
+          "requested_prefix_tokens": 1177,
+          "reused_tokens": 0,
+          "hit": false,
+          "first_emitted_ids": [
+            4352
+          ],
+          "tokenizer_s": 0.0012772907502949238,
+          "engine_ttft_s": 3.828834292013198,
+          "ttft_s": 3.830111582763493,
+          "request_wall_s": 3.830190333072096,
+          "admitted": false,
+          "admission_rejected": true,
+          "evicted": [],
+          "retained_bytes_by_session": {
+            "bounded_counting": 56025088
+          },
+          "retained_lru_to_mru": [
+            "bounded_counting"
+          ],
+          "payload_bytes": 56025088,
+          "codec_table_bytes": 0
+        },
+        {
+          "sequence": 10,
+          "topic": "event_signaling",
+          "case": "interrupt_0009",
+          "prompt_tokens": 2079,
+          "requested_prefix_tokens": 1723,
+          "reused_tokens": 0,
+          "hit": false,
+          "first_emitted_ids": [
+            4352
+          ],
+          "tokenizer_s": 0.0018095001578330994,
+          "engine_ttft_s": 5.501067042350769,
+          "ttft_s": 5.502876542508602,
+          "request_wall_s": 5.502951583825052,
+          "admitted": false,
+          "admission_rejected": true,
+          "evicted": [],
+          "retained_bytes_by_session": {
+            "bounded_counting": 56025088
+          },
+          "retained_lru_to_mru": [
+            "bounded_counting"
+          ],
+          "payload_bytes": 56025088,
+          "codec_table_bytes": 0
+        },
+        {
+          "sequence": 11,
+          "topic": "buffer_flow",
+          "case": "fifo_0007",
+          "prompt_tokens": 1485,
+          "requested_prefix_tokens": 1177,
+          "reused_tokens": 0,
+          "hit": false,
+          "first_emitted_ids": [
+            4352
+          ],
+          "tokenizer_s": 0.0013332092203199863,
+          "engine_ttft_s": 3.8852573754265904,
+          "ttft_s": 3.8865905846469104,
+          "request_wall_s": 3.8866509590297937,
+          "admitted": false,
+          "admission_rejected": true,
+          "evicted": [],
+          "retained_bytes_by_session": {
+            "bounded_counting": 56025088
+          },
+          "retained_lru_to_mru": [
+            "bounded_counting"
+          ],
+          "payload_bytes": 56025088,
+          "codec_table_bytes": 0
+        }
+      ]
+    },
+    {
+      "codec": "dense",
+      "budget_mib": 32,
+      "summary": {
+        "requests": 12,
+        "hits": 0,
+        "hit_fraction": 0.0,
+        "prompt_tokens": 20787,
+        "reused_tokens": 0,
+        "reused_fraction_of_all_prompt_tokens": 0.0,
+        "admissions": 0,
+        "rejections": 12,
+        "evictions": 0,
+        "peak_retained_bytes_including_table": 0,
+        "total_ttft_s": 54.907615459524095,
+        "mean_ttft_ms": 4575.634621627008,
+        "median_ttft_ms": 4572.432458866388,
+        "max_ttft_ms": 6369.100457988679,
+        "cold_total_ttft_over_condition_total_ttft": 0.9993897696939356,
+        "first_emitted_ids_matching_cold": 12
+      },
+      "samples": [
+        {
+          "sequence": 0,
+          "topic": "bounded_counting",
+          "case": "counter_0009",
+          "prompt_tokens": 1235,
+          "requested_prefix_tokens": 977,
+          "reused_tokens": 0,
+          "hit": false,
+          "first_emitted_ids": [
+            4352
+          ],
+          "tokenizer_s": 0.0011832080781459808,
+          "engine_ttft_s": 3.2368690837174654,
+          "ttft_s": 3.2380522917956114,
+          "request_wall_s": 3.238134458195418,
+          "admitted": false,
+          "admission_rejected": true,
+          "evicted": [],
+          "retained_bytes_by_session": {},
+          "retained_lru_to_mru": [],
+          "payload_bytes": 0,
+          "codec_table_bytes": 0
+        },
+        {
+          "sequence": 1,
+          "topic": "controller_modes",
+          "case": "protocol_controller_0008",
+          "prompt_tokens": 2412,
+          "requested_prefix_tokens": 1816,
+          "reused_tokens": 0,
+          "hit": false,
+          "first_emitted_ids": [
+            4352
+          ],
+          "tokenizer_s": 0.0019442499615252018,
+          "engine_ttft_s": 6.367156208027154,
+          "ttft_s": 6.369100457988679,
+          "request_wall_s": 6.3691644999198616,
+          "admitted": false,
+          "admission_rejected": true,
+          "evicted": [],
+          "retained_bytes_by_session": {},
+          "retained_lru_to_mru": [],
+          "payload_bytes": 0,
+          "codec_table_bytes": 0
+        },
+        {
+          "sequence": 2,
+          "topic": "bounded_counting",
+          "case": "saturating_arithmetic_0007",
+          "prompt_tokens": 1207,
+          "requested_prefix_tokens": 977,
+          "reused_tokens": 0,
+          "hit": false,
+          "first_emitted_ids": [
+            4352
+          ],
+          "tokenizer_s": 0.0011482499539852142,
+          "engine_ttft_s": 3.2708791247569025,
+          "ttft_s": 3.2720273747108877,
+          "request_wall_s": 3.2721035410650074,
+          "admitted": false,
+          "admission_rejected": true,
+          "evicted": [],
+          "retained_bytes_by_session": {},
+          "retained_lru_to_mru": [],
+          "payload_bytes": 0,
+          "codec_table_bytes": 0
+        },
+        {
+          "sequence": 3,
+          "topic": "event_signaling",
+          "case": "interrupt_0006",
+          "prompt_tokens": 1999,
+          "requested_prefix_tokens": 1723,
+          "reused_tokens": 0,
+          "hit": false,
+          "first_emitted_ids": [
+            4352
+          ],
+          "tokenizer_s": 0.0017643338069319725,
+          "engine_ttft_s": 5.241577916778624,
+          "ttft_s": 5.243342250585556,
+          "request_wall_s": 5.243424499873072,
+          "admitted": false,
+          "admission_rejected": true,
+          "evicted": [],
+          "retained_bytes_by_session": {},
+          "retained_lru_to_mru": [],
+          "payload_bytes": 0,
+          "codec_table_bytes": 0
+        },
+        {
+          "sequence": 4,
+          "topic": "buffer_flow",
+          "case": "fifo_0006",
+          "prompt_tokens": 1475,
+          "requested_prefix_tokens": 1177,
+          "reused_tokens": 0,
+          "hit": false,
+          "first_emitted_ids": [
+            4352
+          ],
+          "tokenizer_s": 0.001395209226757288,
+          "engine_ttft_s": 3.900127457920462,
+          "ttft_s": 3.901522667147219,
+          "request_wall_s": 3.901583209168166,
+          "admitted": false,
+          "admission_rejected": true,
+          "evicted": [],
+          "retained_bytes_by_session": {},
+          "retained_lru_to_mru": [],
+          "payload_bytes": 0,
+          "codec_table_bytes": 0
+        },
+        {
+          "sequence": 5,
+          "topic": "controller_modes",
+          "case": "mode_controller_0009",
+          "prompt_tokens": 2139,
+          "requested_prefix_tokens": 1816,
+          "reused_tokens": 0,
+          "hit": false,
+          "first_emitted_ids": [
+            4352
+          ],
+          "tokenizer_s": 0.0018500839360058308,
+          "engine_ttft_s": 5.735205249860883,
+          "ttft_s": 5.737055333796889,
+          "request_wall_s": 5.737141374964267,
+          "admitted": false,
+          "admission_rejected": true,
+          "evicted": [],
+          "retained_bytes_by_session": {},
+          "retained_lru_to_mru": [],
+          "payload_bytes": 0,
+          "codec_table_bytes": 0
+        },
+        {
+          "sequence": 6,
+          "topic": "bounded_counting",
+          "case": "counter_0007",
+          "prompt_tokens": 1203,
+          "requested_prefix_tokens": 977,
+          "reused_tokens": 0,
+          "hit": false,
+          "first_emitted_ids": [
+            4352
+          ],
+          "tokenizer_s": 0.0011179172433912754,
+          "engine_ttft_s": 3.2372804172337055,
+          "ttft_s": 3.238398334477097,
+          "request_wall_s": 3.2384697920642793,
+          "admitted": false,
+          "admission_rejected": true,
+          "evicted": [],
+          "retained_bytes_by_session": {},
+          "retained_lru_to_mru": [],
+          "payload_bytes": 0,
+          "codec_table_bytes": 0
+        },
+        {
+          "sequence": 7,
+          "topic": "event_signaling",
+          "case": "pulse_event_0006",
+          "prompt_tokens": 2005,
+          "requested_prefix_tokens": 1723,
+          "reused_tokens": 0,
+          "hit": false,
+          "first_emitted_ids": [
+            4352
+          ],
+          "tokenizer_s": 0.0016882079653441906,
+          "engine_ttft_s": 5.277597500011325,
+          "ttft_s": 5.279285707976669,
+          "request_wall_s": 5.279437792021781,
+          "admitted": false,
+          "admission_rejected": true,
+          "evicted": [],
+          "retained_bytes_by_session": {},
+          "retained_lru_to_mru": [],
+          "payload_bytes": 0,
+          "codec_table_bytes": 0
+        },
+        {
+          "sequence": 8,
+          "topic": "controller_modes",
+          "case": "mode_controller_0008",
+          "prompt_tokens": 2104,
+          "requested_prefix_tokens": 1816,
+          "reused_tokens": 0,
+          "hit": false,
+          "first_emitted_ids": [
+            4352
+          ],
+          "tokenizer_s": 0.002655500080436468,
+          "engine_ttft_s": 5.499467958230525,
+          "ttft_s": 5.502123458310962,
+          "request_wall_s": 5.50218708300963,
+          "admitted": false,
+          "admission_rejected": true,
+          "evicted": [],
+          "retained_bytes_by_session": {},
+          "retained_lru_to_mru": [],
+          "payload_bytes": 0,
+          "codec_table_bytes": 0
+        },
+        {
+          "sequence": 9,
+          "topic": "buffer_flow",
+          "case": "handshake_0006",
+          "prompt_tokens": 1444,
+          "requested_prefix_tokens": 1177,
+          "reused_tokens": 0,
+          "hit": false,
+          "first_emitted_ids": [
+            4352
+          ],
+          "tokenizer_s": 0.0017912080511450768,
+          "engine_ttft_s": 3.755219416692853,
+          "ttft_s": 3.757010624743998,
+          "request_wall_s": 3.7570701660588384,
+          "admitted": false,
+          "admission_rejected": true,
+          "evicted": [],
+          "retained_bytes_by_session": {},
+          "retained_lru_to_mru": [],
+          "payload_bytes": 0,
+          "codec_table_bytes": 0
+        },
+        {
+          "sequence": 10,
+          "topic": "event_signaling",
+          "case": "interrupt_0009",
+          "prompt_tokens": 2079,
+          "requested_prefix_tokens": 1723,
+          "reused_tokens": 0,
+          "hit": false,
+          "first_emitted_ids": [
+            4352
+          ],
+          "tokenizer_s": 0.0017349161207675934,
+          "engine_ttft_s": 5.495935957878828,
+          "ttft_s": 5.497670873999596,
+          "request_wall_s": 5.497763500083238,
+          "admitted": false,
+          "admission_rejected": true,
+          "evicted": [],
+          "retained_bytes_by_session": {},
+          "retained_lru_to_mru": [],
+          "payload_bytes": 0,
+          "codec_table_bytes": 0
+        },
+        {
+          "sequence": 11,
+          "topic": "buffer_flow",
+          "case": "fifo_0007",
+          "prompt_tokens": 1485,
+          "requested_prefix_tokens": 1177,
+          "reused_tokens": 0,
+          "hit": false,
+          "first_emitted_ids": [
+            4352
+          ],
+          "tokenizer_s": 0.0014875419437885284,
+          "engine_ttft_s": 3.870538542047143,
+          "ttft_s": 3.8720260839909315,
+          "request_wall_s": 3.8721119998954237,
+          "admitted": false,
+          "admission_rejected": true,
+          "evicted": [],
+          "retained_bytes_by_session": {},
+          "retained_lru_to_mru": [],
+          "payload_bytes": 0,
+          "codec_table_bytes": 0
+        }
+      ]
+    },
+    {
+      "codec": "dense",
+      "budget_mib": 128,
+      "summary": {
+        "requests": 12,
+        "hits": 0,
+        "hit_fraction": 0.0,
+        "prompt_tokens": 20787,
+        "reused_tokens": 0,
+        "reused_fraction_of_all_prompt_tokens": 0.0,
+        "admissions": 12,
+        "rejections": 0,
+        "evictions": 11,
+        "peak_retained_bytes_including_table": 104136704,
+        "total_ttft_s": 54.99231395777315,
+        "mean_ttft_ms": 4582.692829814429,
+        "median_ttft_ms": 4601.6970195341855,
+        "max_ttft_ms": 6380.624750163406,
+        "cold_total_ttft_over_condition_total_ttft": 0.9978505216324057,
+        "first_emitted_ids_matching_cold": 12
+      },
+      "samples": [
+        {
+          "sequence": 0,
+          "topic": "bounded_counting",
+          "case": "counter_0009",
+          "prompt_tokens": 1235,
+          "requested_prefix_tokens": 977,
+          "reused_tokens": 0,
+          "hit": false,
+          "first_emitted_ids": [
+            4352
+          ],
+          "tokenizer_s": 0.0012358343228697777,
+          "engine_ttft_s": 3.2128960830159485,
+          "ttft_s": 3.2141319173388183,
+          "request_wall_s": 3.2142068753018975,
+          "admitted": true,
+          "admission_rejected": false,
+          "evicted": [],
+          "retained_bytes_by_session": {
+            "bounded_counting": 56025088
+          },
+          "retained_lru_to_mru": [
+            "bounded_counting"
+          ],
+          "payload_bytes": 56025088,
+          "codec_table_bytes": 0
+        },
+        {
+          "sequence": 1,
+          "topic": "controller_modes",
+          "case": "protocol_controller_0008",
+          "prompt_tokens": 2412,
+          "requested_prefix_tokens": 1816,
+          "reused_tokens": 0,
+          "hit": false,
+          "first_emitted_ids": [
+            4352
+          ],
+          "tokenizer_s": 0.00223987502977252,
+          "engine_ttft_s": 6.378384875133634,
+          "ttft_s": 6.380624750163406,
+          "request_wall_s": 6.380690041929483,
+          "admitted": true,
+          "admission_rejected": false,
+          "evicted": [
+            "bounded_counting"
+          ],
+          "retained_bytes_by_session": {
+            "controller_modes": 104136704
+          },
+          "retained_lru_to_mru": [
+            "controller_modes"
+          ],
+          "payload_bytes": 104136704,
+          "codec_table_bytes": 0
+        },
+        {
+          "sequence": 2,
+          "topic": "bounded_counting",
+          "case": "saturating_arithmetic_0007",
+          "prompt_tokens": 1207,
+          "requested_prefix_tokens": 977,
+          "reused_tokens": 0,
+          "hit": false,
+          "first_emitted_ids": [
+            4352
+          ],
+          "tokenizer_s": 0.0011519999243319035,
+          "engine_ttft_s": 3.225375875364989,
+          "ttft_s": 3.226527875289321,
+          "request_wall_s": 3.2265900829806924,
+          "admitted": true,
+          "admission_rejected": false,
+          "evicted": [
+            "controller_modes"
+          ],
+          "retained_bytes_by_session": {
+            "bounded_counting": 56025088
+          },
+          "retained_lru_to_mru": [
+            "bounded_counting"
+          ],
+          "payload_bytes": 56025088,
+          "codec_table_bytes": 0
+        },
+        {
+          "sequence": 3,
+          "topic": "event_signaling",
+          "case": "interrupt_0006",
+          "prompt_tokens": 1999,
+          "requested_prefix_tokens": 1723,
+          "reused_tokens": 0,
+          "hit": false,
+          "first_emitted_ids": [
+            4352
+          ],
+          "tokenizer_s": 0.0017797076143324375,
+          "engine_ttft_s": 5.274558332748711,
+          "ttft_s": 5.2763380403630435,
+          "request_wall_s": 5.276407375000417,
+          "admitted": true,
+          "admission_rejected": false,
+          "evicted": [
+            "bounded_counting"
+          ],
+          "retained_bytes_by_session": {
+            "event_signaling": 98803712
+          },
+          "retained_lru_to_mru": [
+            "event_signaling"
+          ],
+          "payload_bytes": 98803712,
+          "codec_table_bytes": 0
+        },
+        {
+          "sequence": 4,
+          "topic": "buffer_flow",
+          "case": "fifo_0006",
+          "prompt_tokens": 1475,
+          "requested_prefix_tokens": 1177,
+          "reused_tokens": 0,
+          "hit": false,
+          "first_emitted_ids": [
+            4352
+          ],
+          "tokenizer_s": 0.001756665762513876,
+          "engine_ttft_s": 3.9252993329428136,
+          "ttft_s": 3.9270559987053275,
+          "request_wall_s": 3.927133707795292,
+          "admitted": true,
+          "admission_rejected": false,
+          "evicted": [
+            "event_signaling"
+          ],
+          "retained_bytes_by_session": {
+            "buffer_flow": 67493888
+          },
+          "retained_lru_to_mru": [
+            "buffer_flow"
+          ],
+          "payload_bytes": 67493888,
+          "codec_table_bytes": 0
+        },
+        {
+          "sequence": 5,
+          "topic": "controller_modes",
+          "case": "mode_controller_0009",
+          "prompt_tokens": 2139,
+          "requested_prefix_tokens": 1816,
+          "reused_tokens": 0,
+          "hit": false,
+          "first_emitted_ids": [
+            4352
+          ],
+          "tokenizer_s": 0.001859375275671482,
+          "engine_ttft_s": 5.749334207735956,
+          "ttft_s": 5.751193583011627,
+          "request_wall_s": 5.75128212524578,
+          "admitted": true,
+          "admission_rejected": false,
+          "evicted": [
+            "buffer_flow"
+          ],
+          "retained_bytes_by_session": {
+            "controller_modes": 104136704
+          },
+          "retained_lru_to_mru": [
+            "controller_modes"
+          ],
+          "payload_bytes": 104136704,
+          "codec_table_bytes": 0
+        },
+        {
+          "sequence": 6,
+          "topic": "bounded_counting",
+          "case": "counter_0007",
+          "prompt_tokens": 1203,
+          "requested_prefix_tokens": 977,
+          "reused_tokens": 0,
+          "hit": false,
+          "first_emitted_ids": [
+            4352
+          ],
+          "tokenizer_s": 0.0011837496422231197,
+          "engine_ttft_s": 3.2173514161258936,
+          "ttft_s": 3.2185351657681167,
+          "request_wall_s": 3.218601666856557,
+          "admitted": true,
+          "admission_rejected": false,
+          "evicted": [
+            "controller_modes"
+          ],
+          "retained_bytes_by_session": {
+            "bounded_counting": 56025088
+          },
+          "retained_lru_to_mru": [
+            "bounded_counting"
+          ],
+          "payload_bytes": 56025088,
+          "codec_table_bytes": 0
+        },
+        {
+          "sequence": 7,
+          "topic": "event_signaling",
+          "case": "pulse_event_0006",
+          "prompt_tokens": 2005,
+          "requested_prefix_tokens": 1723,
+          "reused_tokens": 0,
+          "hit": false,
+          "first_emitted_ids": [
+            4352
+          ],
+          "tokenizer_s": 0.0016762502491474152,
+          "engine_ttft_s": 5.365025875158608,
+          "ttft_s": 5.366702125407755,
+          "request_wall_s": 5.366765791084617,
+          "admitted": true,
+          "admission_rejected": false,
+          "evicted": [
+            "bounded_counting"
+          ],
+          "retained_bytes_by_session": {
+            "event_signaling": 98803712
+          },
+          "retained_lru_to_mru": [
+            "event_signaling"
+          ],
+          "payload_bytes": 98803712,
+          "codec_table_bytes": 0
+        },
+        {
+          "sequence": 8,
+          "topic": "controller_modes",
+          "case": "mode_controller_0008",
+          "prompt_tokens": 2104,
+          "requested_prefix_tokens": 1816,
+          "reused_tokens": 0,
+          "hit": false,
+          "first_emitted_ids": [
+            4352
+          ],
+          "tokenizer_s": 0.0018574586138129234,
+          "engine_ttft_s": 5.473599249962717,
+          "ttft_s": 5.47545670857653,
+          "request_wall_s": 5.475531624630094,
+          "admitted": true,
+          "admission_rejected": false,
+          "evicted": [
+            "event_signaling"
+          ],
+          "retained_bytes_by_session": {
+            "controller_modes": 104136704
+          },
+          "retained_lru_to_mru": [
+            "controller_modes"
+          ],
+          "payload_bytes": 104136704,
+          "codec_table_bytes": 0
+        },
+        {
+          "sequence": 9,
+          "topic": "buffer_flow",
+          "case": "handshake_0006",
+          "prompt_tokens": 1444,
+          "requested_prefix_tokens": 1177,
+          "reused_tokens": 0,
+          "hit": false,
+          "first_emitted_ids": [
+            4352
+          ],
+          "tokenizer_s": 0.0013033747673034668,
+          "engine_ttft_s": 3.7594035835936666,
+          "ttft_s": 3.76070695836097,
+          "request_wall_s": 3.760797291994095,
+          "admitted": true,
+          "admission_rejected": false,
+          "evicted": [
+            "controller_modes"
+          ],
+          "retained_bytes_by_session": {
+            "buffer_flow": 67493888
+          },
+          "retained_lru_to_mru": [
+            "buffer_flow"
+          ],
+          "payload_bytes": 67493888,
+          "codec_table_bytes": 0
+        },
+        {
+          "sequence": 10,
+          "topic": "event_signaling",
+          "case": "interrupt_0009",
+          "prompt_tokens": 2079,
+          "requested_prefix_tokens": 1723,
+          "reused_tokens": 0,
+          "hit": false,
+          "first_emitted_ids": [
+            4352
+          ],
+          "tokenizer_s": 0.001900708768516779,
+          "engine_ttft_s": 5.531958208885044,
+          "ttft_s": 5.533858917653561,
+          "request_wall_s": 5.533941125031561,
+          "admitted": true,
+          "admission_rejected": false,
+          "evicted": [
+            "buffer_flow"
+          ],
+          "retained_bytes_by_session": {
+            "event_signaling": 98803712
+          },
+          "retained_lru_to_mru": [
+            "event_signaling"
+          ],
+          "payload_bytes": 98803712,
+          "codec_table_bytes": 0
+        },
+        {
+          "sequence": 11,
+          "topic": "buffer_flow",
+          "case": "fifo_0007",
+          "prompt_tokens": 1485,
+          "requested_prefix_tokens": 1177,
+          "reused_tokens": 0,
+          "hit": false,
+          "first_emitted_ids": [
+            4352
+          ],
+          "tokenizer_s": 0.0013247919268906116,
+          "engine_ttft_s": 3.859857125207782,
+          "ttft_s": 3.8611819171346724,
+          "request_wall_s": 3.861246124841273,
+          "admitted": true,
+          "admission_rejected": false,
+          "evicted": [
+            "event_signaling"
+          ],
+          "retained_bytes_by_session": {
+            "buffer_flow": 67493888
+          },
+          "retained_lru_to_mru": [
+            "buffer_flow"
+          ],
+          "payload_bytes": 67493888,
+          "codec_table_bytes": 0
+        }
+      ]
+    },
+    {
+      "codec": "rotated3",
+      "budget_mib": 64,
+      "summary": {
+        "requests": 12,
+        "hits": 8,
+        "hit_fraction": 0.6666666666666666,
+        "prompt_tokens": 20787,
+        "reused_tokens": 11386,
+        "reused_fraction_of_all_prompt_tokens": 0.5477461875210468,
+        "admissions": 4,
+        "rejections": 0,
+        "evictions": 0,
+        "peak_retained_bytes_including_table": 63827228,
+        "total_ttft_s": 25.852324669249356,
+        "mean_ttft_ms": 2154.360389104113,
+        "median_ttft_ms": 918.2870001532137,
+        "max_ttft_ms": 6474.133708048612,
+        "cold_total_ttft_over_condition_total_ttft": 2.1225986394101044,
+        "first_emitted_ids_matching_cold": 12
+      },
+      "samples": [
+        {
+          "sequence": 0,
+          "topic": "bounded_counting",
+          "case": "counter_0009",
+          "prompt_tokens": 1235,
+          "requested_prefix_tokens": 977,
+          "reused_tokens": 0,
+          "hit": false,
+          "first_emitted_ids": [
+            4352
+          ],
+          "tokenizer_s": 0.0012710830196738243,
+          "engine_ttft_s": 3.351191208232194,
+          "ttft_s": 3.352462291251868,
+          "request_wall_s": 3.352550375275314,
+          "admitted": true,
+          "admission_rejected": false,
+          "evicted": [],
+          "retained_bytes_by_session": {
+            "bounded_counting": 10942400
+          },
+          "retained_lru_to_mru": [
+            "bounded_counting"
+          ],
+          "payload_bytes": 10942400,
+          "codec_table_bytes": 65628
+        },
+        {
+          "sequence": 1,
+          "topic": "controller_modes",
+          "case": "protocol_controller_0008",
+          "prompt_tokens": 2412,
+          "requested_prefix_tokens": 1816,
+          "reused_tokens": 0,
+          "hit": false,
+          "first_emitted_ids": [
+            4352
+          ],
+          "tokenizer_s": 0.002118375152349472,
+          "engine_ttft_s": 6.472015332896262,
+          "ttft_s": 6.474133708048612,
+          "request_wall_s": 6.474199166987091,
+          "admitted": true,
+          "admission_rejected": false,
+          "evicted": [],
+          "retained_bytes_by_session": {
+            "bounded_counting": 10942400,
+            "controller_modes": 20339200
+          },
+          "retained_lru_to_mru": [
+            "bounded_counting",
+            "controller_modes"
+          ],
+          "payload_bytes": 31281600,
+          "codec_table_bytes": 65628
+        },
+        {
+          "sequence": 2,
+          "topic": "bounded_counting",
+          "case": "saturating_arithmetic_0007",
+          "prompt_tokens": 1207,
+          "requested_prefix_tokens": 977,
+          "reused_tokens": 977,
+          "hit": true,
+          "first_emitted_ids": [
+            4352
+          ],
+          "tokenizer_s": 0.0012186672538518906,
+          "engine_ttft_s": 0.6803622087463737,
+          "ttft_s": 0.6815808760002255,
+          "request_wall_s": 0.6816326668485999,
+          "admitted": false,
+          "admission_rejected": false,
+          "evicted": [],
+          "retained_bytes_by_session": {
+            "controller_modes": 20339200,
+            "bounded_counting": 10942400
+          },
+          "retained_lru_to_mru": [
+            "controller_modes",
+            "bounded_counting"
+          ],
+          "payload_bytes": 31281600,
+          "codec_table_bytes": 65628
+        },
+        {
+          "sequence": 3,
+          "topic": "event_signaling",
+          "case": "interrupt_0006",
+          "prompt_tokens": 1999,
+          "requested_prefix_tokens": 1723,
+          "reused_tokens": 0,
+          "hit": false,
+          "first_emitted_ids": [
+            4352
+          ],
+          "tokenizer_s": 0.001736207865178585,
+          "engine_ttft_s": 5.383920457679778,
+          "ttft_s": 5.385656665544957,
+          "request_wall_s": 5.385737957898527,
+          "admitted": true,
+          "admission_rejected": false,
+          "evicted": [],
+          "retained_bytes_by_session": {
+            "controller_modes": 20339200,
+            "bounded_counting": 10942400,
+            "event_signaling": 19297600
+          },
+          "retained_lru_to_mru": [
+            "controller_modes",
+            "bounded_counting",
+            "event_signaling"
+          ],
+          "payload_bytes": 50579200,
+          "codec_table_bytes": 65628
+        },
+        {
+          "sequence": 4,
+          "topic": "buffer_flow",
+          "case": "fifo_0006",
+          "prompt_tokens": 1475,
+          "requested_prefix_tokens": 1177,
+          "reused_tokens": 0,
+          "hit": false,
+          "first_emitted_ids": [
+            4352
+          ],
+          "tokenizer_s": 0.0017107496969401836,
+          "engine_ttft_s": 3.9803452091291547,
+          "ttft_s": 3.982055958826095,
+          "request_wall_s": 3.9821137920953333,
+          "admitted": true,
+          "admission_rejected": false,
+          "evicted": [],
+          "retained_bytes_by_session": {
+            "controller_modes": 20339200,
+            "bounded_counting": 10942400,
+            "event_signaling": 19297600,
+            "buffer_flow": 13182400
+          },
+          "retained_lru_to_mru": [
+            "controller_modes",
+            "bounded_counting",
+            "event_signaling",
+            "buffer_flow"
+          ],
+          "payload_bytes": 63761600,
+          "codec_table_bytes": 65628
+        },
+        {
+          "sequence": 5,
+          "topic": "controller_modes",
+          "case": "mode_controller_0009",
+          "prompt_tokens": 2139,
+          "requested_prefix_tokens": 1816,
+          "reused_tokens": 1816,
+          "hit": true,
+          "first_emitted_ids": [
+            4352
+          ],
+          "tokenizer_s": 0.001850042026489973,
+          "engine_ttft_s": 0.9709855001419783,
+          "ttft_s": 0.9728355421684682,
+          "request_wall_s": 0.9729582499712706,
+          "admitted": false,
+          "admission_rejected": false,
+          "evicted": [],
+          "retained_bytes_by_session": {
+            "bounded_counting": 10942400,
+            "event_signaling": 19297600,
+            "buffer_flow": 13182400,
+            "controller_modes": 20339200
+          },
+          "retained_lru_to_mru": [
+            "bounded_counting",
+            "event_signaling",
+            "buffer_flow",
+            "controller_modes"
+          ],
+          "payload_bytes": 63761600,
+          "codec_table_bytes": 65628
+        },
+        {
+          "sequence": 6,
+          "topic": "bounded_counting",
+          "case": "counter_0007",
+          "prompt_tokens": 1203,
+          "requested_prefix_tokens": 977,
+          "reused_tokens": 977,
+          "hit": true,
+          "first_emitted_ids": [
+            4352
+          ],
+          "tokenizer_s": 0.003383709117770195,
+          "engine_ttft_s": 0.6860173339955509,
+          "ttft_s": 0.6894010431133211,
+          "request_wall_s": 0.6894536251202226,
+          "admitted": false,
+          "admission_rejected": false,
+          "evicted": [],
+          "retained_bytes_by_session": {
+            "event_signaling": 19297600,
+            "buffer_flow": 13182400,
+            "controller_modes": 20339200,
+            "bounded_counting": 10942400
+          },
+          "retained_lru_to_mru": [
+            "event_signaling",
+            "buffer_flow",
+            "controller_modes",
+            "bounded_counting"
+          ],
+          "payload_bytes": 63761600,
+          "codec_table_bytes": 65628
+        },
+        {
+          "sequence": 7,
+          "topic": "event_signaling",
+          "case": "pulse_event_0006",
+          "prompt_tokens": 2005,
+          "requested_prefix_tokens": 1723,
+          "reused_tokens": 1723,
+          "hit": true,
+          "first_emitted_ids": [
+            4352
+          ],
+          "tokenizer_s": 0.0017774170264601707,
+          "engine_ttft_s": 0.8069337080232799,
+          "ttft_s": 0.8087111250497401,
+          "request_wall_s": 0.8087623752653599,
+          "admitted": false,
+          "admission_rejected": false,
+          "evicted": [],
+          "retained_bytes_by_session": {
+            "buffer_flow": 13182400,
+            "controller_modes": 20339200,
+            "bounded_counting": 10942400,
+            "event_signaling": 19297600
+          },
+          "retained_lru_to_mru": [
+            "buffer_flow",
+            "controller_modes",
+            "bounded_counting",
+            "event_signaling"
+          ],
+          "payload_bytes": 63761600,
+          "codec_table_bytes": 65628
+        },
+        {
+          "sequence": 8,
+          "topic": "controller_modes",
+          "case": "mode_controller_0008",
+          "prompt_tokens": 2104,
+          "requested_prefix_tokens": 1816,
+          "reused_tokens": 1816,
+          "hit": true,
+          "first_emitted_ids": [
+            4352
+          ],
+          "tokenizer_s": 0.0020574587397277355,
+          "engine_ttft_s": 0.8220141669735312,
+          "ttft_s": 0.824071625713259,
+          "request_wall_s": 0.8241242915391922,
+          "admitted": false,
+          "admission_rejected": false,
+          "evicted": [],
+          "retained_bytes_by_session": {
+            "buffer_flow": 13182400,
+            "bounded_counting": 10942400,
+            "event_signaling": 19297600,
+            "controller_modes": 20339200
+          },
+          "retained_lru_to_mru": [
+            "buffer_flow",
+            "bounded_counting",
+            "event_signaling",
+            "controller_modes"
+          ],
+          "payload_bytes": 63761600,
+          "codec_table_bytes": 65628
+        },
+        {
+          "sequence": 9,
+          "topic": "buffer_flow",
+          "case": "handshake_0006",
+          "prompt_tokens": 1444,
+          "requested_prefix_tokens": 1177,
+          "reused_tokens": 1177,
+          "hit": true,
+          "first_emitted_ids": [
+            4352
+          ],
+          "tokenizer_s": 0.0014817500486969948,
+          "engine_ttft_s": 0.7612980408594012,
+          "ttft_s": 0.7627797909080982,
+          "request_wall_s": 0.7628429583273828,
+          "admitted": false,
+          "admission_rejected": false,
+          "evicted": [],
+          "retained_bytes_by_session": {
+            "bounded_counting": 10942400,
+            "event_signaling": 19297600,
+            "controller_modes": 20339200,
+            "buffer_flow": 13182400
+          },
+          "retained_lru_to_mru": [
+            "bounded_counting",
+            "event_signaling",
+            "controller_modes",
+            "buffer_flow"
+          ],
+          "payload_bytes": 63761600,
+          "codec_table_bytes": 65628
+        },
+        {
+          "sequence": 10,
+          "topic": "event_signaling",
+          "case": "interrupt_0009",
+          "prompt_tokens": 2079,
+          "requested_prefix_tokens": 1723,
+          "reused_tokens": 1723,
+          "hit": true,
+          "first_emitted_ids": [
+            4352
+          ],
+          "tokenizer_s": 0.0018473342061042786,
+          "engine_ttft_s": 1.0530502502806485,
+          "ttft_s": 1.0548975844867527,
+          "request_wall_s": 1.0549752921797335,
+          "admitted": false,
+          "admission_rejected": false,
+          "evicted": [],
+          "retained_bytes_by_session": {
+            "bounded_counting": 10942400,
+            "controller_modes": 20339200,
+            "buffer_flow": 13182400,
+            "event_signaling": 19297600
+          },
+          "retained_lru_to_mru": [
+            "bounded_counting",
+            "controller_modes",
+            "buffer_flow",
+            "event_signaling"
+          ],
+          "payload_bytes": 63761600,
+          "codec_table_bytes": 65628
+        },
+        {
+          "sequence": 11,
+          "topic": "buffer_flow",
+          "case": "fifo_0007",
+          "prompt_tokens": 1485,
+          "requested_prefix_tokens": 1177,
+          "reused_tokens": 1177,
+          "hit": true,
+          "first_emitted_ids": [
+            4352
+          ],
+          "tokenizer_s": 0.0013181660324335098,
+          "engine_ttft_s": 0.8624202921055257,
+          "ttft_s": 0.8637384581379592,
+          "request_wall_s": 0.8638019999489188,
+          "admitted": false,
+          "admission_rejected": false,
+          "evicted": [],
+          "retained_bytes_by_session": {
+            "bounded_counting": 10942400,
+            "controller_modes": 20339200,
+            "event_signaling": 19297600,
+            "buffer_flow": 13182400
+          },
+          "retained_lru_to_mru": [
+            "bounded_counting",
+            "controller_modes",
+            "event_signaling",
+            "buffer_flow"
+          ],
+          "payload_bytes": 63761600,
+          "codec_table_bytes": 65628
+        }
+      ]
+    },
+    {
+      "codec": "dense",
+      "budget_mib": 0,
+      "summary": {
+        "requests": 12,
+        "hits": 0,
+        "hit_fraction": 0.0,
+        "prompt_tokens": 20787,
+        "reused_tokens": 0,
+        "reused_fraction_of_all_prompt_tokens": 0.0,
+        "admissions": 0,
+        "rejections": 0,
+        "evictions": 0,
+        "peak_retained_bytes_including_table": 0,
+        "total_ttft_s": 54.87410916853696,
+        "mean_ttft_ms": 4572.842430711414,
+        "median_ttft_ms": 4639.883521711454,
+        "max_ttft_ms": 6347.664666827768,
+        "cold_total_ttft_over_condition_total_ttft": 1.0,
+        "first_emitted_ids_matching_cold": 12
+      },
+      "samples": [
+        {
+          "sequence": 0,
+          "topic": "bounded_counting",
+          "case": "counter_0009",
+          "prompt_tokens": 1235,
+          "requested_prefix_tokens": 977,
+          "reused_tokens": 0,
+          "hit": false,
+          "first_emitted_ids": [
+            4352
+          ],
+          "tokenizer_s": 0.0012184171937406063,
+          "engine_ttft_s": 3.200199000071734,
+          "ttft_s": 3.201417417265475,
+          "request_wall_s": 3.2014819593168795,
+          "admitted": false,
+          "admission_rejected": false,
+          "evicted": [],
+          "retained_bytes_by_session": {},
+          "retained_lru_to_mru": [],
+          "payload_bytes": 0,
+          "codec_table_bytes": 0
+        },
+        {
+          "sequence": 1,
+          "topic": "controller_modes",
+          "case": "protocol_controller_0008",
+          "prompt_tokens": 2412,
+          "requested_prefix_tokens": 1816,
+          "reused_tokens": 0,
+          "hit": false,
+          "first_emitted_ids": [
+            4352
+          ],
+          "tokenizer_s": 0.002002749592065811,
+          "engine_ttft_s": 6.345661917235702,
+          "ttft_s": 6.347664666827768,
+          "request_wall_s": 6.347726666834205,
+          "admitted": false,
+          "admission_rejected": false,
+          "evicted": [],
+          "retained_bytes_by_session": {},
+          "retained_lru_to_mru": [],
+          "payload_bytes": 0,
+          "codec_table_bytes": 0
+        },
+        {
+          "sequence": 2,
+          "topic": "bounded_counting",
+          "case": "saturating_arithmetic_0007",
+          "prompt_tokens": 1207,
+          "requested_prefix_tokens": 977,
+          "reused_tokens": 0,
+          "hit": false,
+          "first_emitted_ids": [
+            4352
+          ],
+          "tokenizer_s": 0.001172875054180622,
+          "engine_ttft_s": 3.1976725407876074,
+          "ttft_s": 3.198845415841788,
+          "request_wall_s": 3.1989100421778858,
+          "admitted": false,
+          "admission_rejected": false,
+          "evicted": [],
+          "retained_bytes_by_session": {},
+          "retained_lru_to_mru": [],
+          "payload_bytes": 0,
+          "codec_table_bytes": 0
+        },
+        {
+          "sequence": 3,
+          "topic": "event_signaling",
+          "case": "interrupt_0006",
+          "prompt_tokens": 1999,
+          "requested_prefix_tokens": 1723,
+          "reused_tokens": 0,
+          "hit": false,
+          "first_emitted_ids": [
+            4352
+          ],
+          "tokenizer_s": 0.001714708749204874,
+          "engine_ttft_s": 5.3498833337798715,
+          "ttft_s": 5.351598042529076,
+          "request_wall_s": 5.351801499724388,
+          "admitted": false,
+          "admission_rejected": false,
+          "evicted": [],
+          "retained_bytes_by_session": {},
+          "retained_lru_to_mru": [],
+          "payload_bytes": 0,
+          "codec_table_bytes": 0
+        },
+        {
+          "sequence": 4,
+          "topic": "buffer_flow",
+          "case": "fifo_0006",
+          "prompt_tokens": 1475,
+          "requested_prefix_tokens": 1177,
+          "reused_tokens": 0,
+          "hit": false,
+          "first_emitted_ids": [
+            4352
+          ],
+          "tokenizer_s": 0.0021807090379297733,
+          "engine_ttft_s": 3.9259882918559015,
+          "ttft_s": 3.9281690008938313,
+          "request_wall_s": 3.9282438340596855,
+          "admitted": false,
+          "admission_rejected": false,
+          "evicted": [],
+          "retained_bytes_by_session": {},
+          "retained_lru_to_mru": [],
+          "payload_bytes": 0,
+          "codec_table_bytes": 0
+        },
+        {
+          "sequence": 5,
+          "topic": "controller_modes",
+          "case": "mode_controller_0009",
+          "prompt_tokens": 2139,
+          "requested_prefix_tokens": 1816,
+          "reused_tokens": 0,
+          "hit": false,
+          "first_emitted_ids": [
+            4352
+          ],
+          "tokenizer_s": 0.002589582931250334,
+          "engine_ttft_s": 5.670210666954517,
+          "ttft_s": 5.672800249885768,
+          "request_wall_s": 5.672876166179776,
+          "admitted": false,
+          "admission_rejected": false,
+          "evicted": [],
+          "retained_bytes_by_session": {},
+          "retained_lru_to_mru": [],
+          "payload_bytes": 0,
+          "codec_table_bytes": 0
+        },
+        {
+          "sequence": 6,
+          "topic": "bounded_counting",
+          "case": "counter_0007",
+          "prompt_tokens": 1203,
+          "requested_prefix_tokens": 977,
+          "reused_tokens": 0,
+          "hit": false,
+          "first_emitted_ids": [
+            4352
+          ],
+          "tokenizer_s": 0.0011768750846385956,
+          "engine_ttft_s": 3.1335239172913134,
+          "ttft_s": 3.134700792375952,
+          "request_wall_s": 3.1347836670465767,
+          "admitted": false,
+          "admission_rejected": false,
+          "evicted": [],
+          "retained_bytes_by_session": {},
+          "retained_lru_to_mru": [],
+          "payload_bytes": 0,
+          "codec_table_bytes": 0
+        },
+        {
+          "sequence": 7,
+          "topic": "event_signaling",
+          "case": "pulse_event_0006",
+          "prompt_tokens": 2005,
+          "requested_prefix_tokens": 1723,
+          "reused_tokens": 0,
+          "hit": false,
+          "first_emitted_ids": [
+            4352
+          ],
+          "tokenizer_s": 0.0021112500689923763,
+          "engine_ttft_s": 5.352711958810687,
+          "ttft_s": 5.354823208879679,
+          "request_wall_s": 5.354917583055794,
+          "admitted": false,
+          "admission_rejected": false,
+          "evicted": [],
+          "retained_bytes_by_session": {},
+          "retained_lru_to_mru": [],
+          "payload_bytes": 0,
+          "codec_table_bytes": 0
+        },
+        {
+          "sequence": 8,
+          "topic": "controller_modes",
+          "case": "mode_controller_0008",
+          "prompt_tokens": 2104,
+          "requested_prefix_tokens": 1816,
+          "reused_tokens": 0,
+          "hit": false,
+          "first_emitted_ids": [
+            4352
+          ],
+          "tokenizer_s": 0.0019860826432704926,
+          "engine_ttft_s": 5.512179708108306,
+          "ttft_s": 5.514165790751576,
+          "request_wall_s": 5.51422662474215,
+          "admitted": false,
+          "admission_rejected": false,
+          "evicted": [],
+          "retained_bytes_by_session": {},
+          "retained_lru_to_mru": [],
+          "payload_bytes": 0,
+          "codec_table_bytes": 0
+        },
+        {
+          "sequence": 9,
+          "topic": "buffer_flow",
+          "case": "handshake_0006",
+          "prompt_tokens": 1444,
+          "requested_prefix_tokens": 1177,
+          "reused_tokens": 0,
+          "hit": false,
+          "first_emitted_ids": [
+            4352
+          ],
+          "tokenizer_s": 0.0013170000165700912,
+          "engine_ttft_s": 3.796234583016485,
+          "ttft_s": 3.797551583033055,
+          "request_wall_s": 3.797627290710807,
+          "admitted": false,
+          "admission_rejected": false,
+          "evicted": [],
+          "retained_bytes_by_session": {},
+          "retained_lru_to_mru": [],
+          "payload_bytes": 0,
+          "codec_table_bytes": 0
+        },
+        {
+          "sequence": 10,
+          "topic": "event_signaling",
+          "case": "interrupt_0009",
+          "prompt_tokens": 2079,
+          "requested_prefix_tokens": 1723,
+          "reused_tokens": 0,
+          "hit": false,
+          "first_emitted_ids": [
+            4352
+          ],
+          "tokenizer_s": 0.001775167416781187,
+          "engine_ttft_s": 5.458221707958728,
+          "ttft_s": 5.459996875375509,
+          "request_wall_s": 5.460069583263248,
+          "admitted": false,
+          "admission_rejected": false,
+          "evicted": [],
+          "retained_bytes_by_session": {},
+          "retained_lru_to_mru": [],
+          "payload_bytes": 0,
+          "codec_table_bytes": 0
+        },
+        {
+          "sequence": 11,
+          "topic": "buffer_flow",
+          "case": "fifo_0007",
+          "prompt_tokens": 1485,
+          "requested_prefix_tokens": 1177,
+          "reused_tokens": 0,
+          "hit": false,
+          "first_emitted_ids": [
+            4352
+          ],
+          "tokenizer_s": 0.0014427080750465393,
+          "engine_ttft_s": 3.910933416802436,
+          "ttft_s": 3.9123761248774827,
+          "request_wall_s": 3.9124692496843636,
+          "admitted": false,
+          "admission_rejected": false,
+          "evicted": [],
+          "retained_bytes_by_session": {},
+          "retained_lru_to_mru": [],
+          "payload_bytes": 0,
+          "codec_table_bytes": 0
+        }
+      ]
+    }
+  ],
+  "scope": "One deterministic 12-request development trace, one visit per condition. Timings include live tokenization, lookup, admissions, evictions, and first-token computation after kernel warmup. Budgets count retained KV tensor payload plus the active codec tables. Active attention KV, codec scratch space, model weights, allocator reservations and Python metadata are external to that budget. The output comparison covers one emitted token per request."
+}

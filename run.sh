@@ -17,7 +17,7 @@ lengths = [len(tok.apply_chat_template(messages(r), return_dict=False)) for r in
 assert max(lengths) <= 4096
 print(f"Training sequences: {len(lengths)}, longest: {max(lengths)} tokens")
 PY
-mlx_lm.lora --config train.yaml 2>&1 | tee results/training.log
+./profile_train.sh
 cp runs/adapter/{adapter_config.json,adapters.safetensors} adapter/
 python evaluate.py controls
 python evaluate.py model --model .models/qwen --label base
@@ -25,5 +25,8 @@ python evaluate.py model --model .models/qwen --adapter adapter --label tuned
 python bounded_check.py controls
 python bounded_check.py results/evaluation-base.json
 python bounded_check.py results/evaluation-tuned.json
+python phase_check.py controls
+python phase_check.py results/evaluation-base.json
+python phase_check.py results/evaluation-tuned.json
 python benchmark.py --adapter adapter
 python working_set.py --model .models/qwen --adapter adapter
