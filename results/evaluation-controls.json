@@ -1,0 +1,801 @@
+{
+  "mode": "controls",
+  "label": null,
+  "model": null,
+  "adapter": null,
+  "generation_token_cap": null,
+  "selection": "first family ID lexicographically in each official test category with legal ports",
+  "reserved_port_exclusions": {
+    "arbiter_0006": "reference uses a reserved SystemVerilog keyword as a bare port: ['release']",
+    "handshake_0010": "reference uses a reserved SystemVerilog keyword as a bare port: ['release']",
+    "protocol_controller_0006": "reference uses a reserved SystemVerilog keyword as a bare port: ['release']",
+    "rate_limiter_0006": "reference uses a reserved SystemVerilog keyword as a bare port: ['use']"
+  },
+  "seed": 731,
+  "hold_cycles_per_word": 12,
+  "random_cycles": 384,
+  "iverilog": "Icarus Verilog version 13.0 (stable) (v13_0)",
+  "cases_planned": 12,
+  "cases": [
+    {
+      "family_id": "arbiter_0010",
+      "category": "arbiter",
+      "module": "arbiter_0010_canonical_case",
+      "input_order": [
+        "rst",
+        "req0",
+        "req1",
+        "done"
+      ],
+      "output_order": [
+        "grant0",
+        "grant1"
+      ],
+      "cycles": 481,
+      "samples": 1442,
+      "reference_sha256": "6204de66d435925cc434d83fdc7befb6239ab98eeed82b169095ad59adf5f4df",
+      "vectors_sha256": "3a766cc2a8e39518d898be658f511cb142dfdca440bfd5a211e4d7a609b535e6",
+      "gold_trace_sha256": "61ee476075ad4769e707aad219dda065aed5842876ccae45ee04917101fa252b",
+      "references": {
+        "canonical_case.sv": {
+          "status": "pass",
+          "samples": 1442
+        },
+        "onehot_case.sv": {
+          "status": "pass",
+          "samples": 1442
+        },
+        "nested_if.sv": {
+          "status": "pass",
+          "samples": 1442
+        },
+        "factored_flags.sv": {
+          "status": "pass",
+          "samples": 1442
+        }
+      },
+      "mutants": {
+        "drop_t1.sv": {
+          "status": "mismatch",
+          "cycle": 1,
+          "phase": "rise",
+          "inputs_reset_first": "0100",
+          "expected_output_bits": "10",
+          "actual_output_bits": "00"
+        },
+        "drop_t2.sv": {
+          "status": "mismatch",
+          "cycle": 49,
+          "phase": "rise",
+          "inputs_reset_first": "0011",
+          "expected_output_bits": "01",
+          "actual_output_bits": "00"
+        },
+        "force_exit_t3.sv": {
+          "status": "mismatch",
+          "cycle": 26,
+          "phase": "rise",
+          "inputs_reset_first": "0001",
+          "expected_output_bits": "00",
+          "actual_output_bits": "10"
+        }
+      }
+    },
+    {
+      "family_id": "counter_0006",
+      "category": "counter",
+      "module": "counter_0006_canonical_next",
+      "input_order": [
+        "rst",
+        "clear",
+        "enable"
+      ],
+      "output_order": [
+        "count",
+        "terminal"
+      ],
+      "cycles": 433,
+      "samples": 1298,
+      "reference_sha256": "ed4c31dca888c155e8609a888364340d491cd2cf1ef9b302d1c160f34d674e59",
+      "vectors_sha256": "8ba3b66828de606160394d003fc0057c8923963673cb92177923a07332e2d441",
+      "gold_trace_sha256": "4baac59b0fe2831bad2499a81f94fe7de72f78b23ff097d78ad714f1230ef4a0",
+      "references": {
+        "canonical_next.sv": {
+          "status": "pass",
+          "samples": 1298
+        },
+        "sequential_priority.sv": {
+          "status": "pass",
+          "samples": 1298
+        },
+        "ternary_next.sv": {
+          "status": "pass",
+          "samples": 1298
+        },
+        "function_update.sv": {
+          "status": "pass",
+          "samples": 1298
+        }
+      },
+      "mutants": {
+        "fail_wrap.sv": {
+          "status": "mismatch",
+          "cycle": 18,
+          "phase": "rise",
+          "inputs_reset_first": "001",
+          "expected_output_bits": "0000",
+          "actual_output_bits": "1011"
+        },
+        "ignore_clear.sv": {
+          "status": "mismatch",
+          "cycle": 54,
+          "phase": "rise",
+          "inputs_reset_first": "011",
+          "expected_output_bits": "0000",
+          "actual_output_bits": "0010"
+        },
+        "ignore_enable.sv": {
+          "status": "mismatch",
+          "cycle": 1,
+          "phase": "rise",
+          "inputs_reset_first": "000",
+          "expected_output_bits": "0000",
+          "actual_output_bits": "0010"
+        }
+      }
+    },
+    {
+      "family_id": "fifo_0008",
+      "category": "fifo_control",
+      "module": "fifo_0008_canonical_next",
+      "input_order": [
+        "rst",
+        "push",
+        "pop",
+        "flush",
+        "din"
+      ],
+      "output_order": [
+        "dout",
+        "valid",
+        "ready"
+      ],
+      "cycles": 1153,
+      "samples": 3458,
+      "reference_sha256": "3947a4e0653a09000af67d81e1a0fa9e918ff42404866a0fd5d0695099cf1a72",
+      "vectors_sha256": "a8770b517c61f0d89404ef6439d40dc115aa19afb30457f8413eff2f7db67c2d",
+      "gold_trace_sha256": "0c328de589dbd4d3165790536d09a7a4562d4dd1c1b116951e29a6675b687b13",
+      "references": {
+        "canonical_next.sv": {
+          "status": "pass",
+          "samples": 3458
+        },
+        "sequential_priority.sv": {
+          "status": "pass",
+          "samples": 3458
+        },
+        "ternary_next.sv": {
+          "status": "pass",
+          "samples": 3458
+        },
+        "function_update.sv": {
+          "status": "pass",
+          "samples": 3458
+        }
+      },
+      "mutants": {
+        "ignore_flush.sv": {
+          "status": "mismatch",
+          "cycle": 61,
+          "phase": "rise",
+          "inputs_reset_first": "0101001",
+          "expected_output_bits": "00101",
+          "actual_output_bits": "00111"
+        },
+        "overwrite_full.sv": {
+          "status": "mismatch",
+          "cycle": 25,
+          "phase": "rise",
+          "inputs_reset_first": "0100101",
+          "expected_output_bits": "01010",
+          "actual_output_bits": "10110"
+        },
+        "push_changes_data_during_flush.sv": {
+          "status": "mismatch",
+          "cycle": 121,
+          "phase": "rise",
+          "inputs_reset_first": "0111010",
+          "expected_output_bits": "10001",
+          "actual_output_bits": "01001"
+        }
+      }
+    },
+    {
+      "family_id": "handshake_0009",
+      "category": "handshake",
+      "module": "handshake_0009_canonical_case",
+      "input_order": [
+        "rst",
+        "start",
+        "ready",
+        "cancel"
+      ],
+      "output_order": [
+        "valid",
+        "cancelled",
+        "done"
+      ],
+      "cycles": 481,
+      "samples": 1442,
+      "reference_sha256": "b08b2b96d68fc1bd46d92923f67b4baaf932ba7b0919f3c627afd1a622f7deae",
+      "vectors_sha256": "f3b601b3345a52bc79f0071eee16aa4cea11f93763b1356b7beaa3181f854f7d",
+      "gold_trace_sha256": "1b7d23e283d827b630107ebc45141cfbd4affa285439c6b88c02c47c0c40bf2b",
+      "references": {
+        "canonical_case.sv": {
+          "status": "pass",
+          "samples": 1442
+        },
+        "onehot_case.sv": {
+          "status": "pass",
+          "samples": 1442
+        },
+        "nested_if.sv": {
+          "status": "pass",
+          "samples": 1442
+        },
+        "factored_flags.sv": {
+          "status": "pass",
+          "samples": 1442
+        }
+      },
+      "mutants": {
+        "drop_t1.sv": {
+          "status": "mismatch",
+          "cycle": 25,
+          "phase": "rise",
+          "inputs_reset_first": "0110",
+          "expected_output_bits": "100",
+          "actual_output_bits": "000"
+        },
+        "drop_t3.sv": {
+          "status": "mismatch",
+          "cycle": 38,
+          "phase": "rise",
+          "inputs_reset_first": "0101",
+          "expected_output_bits": "010",
+          "actual_output_bits": "100"
+        },
+        "force_exit_t2.sv": {
+          "status": "mismatch",
+          "cycle": 1,
+          "phase": "rise",
+          "inputs_reset_first": "0000",
+          "expected_output_bits": "000",
+          "actual_output_bits": "100"
+        }
+      }
+    },
+    {
+      "family_id": "interrupt_0007",
+      "category": "interrupt_control",
+      "module": "interrupt_0007_canonical_case",
+      "input_order": [
+        "rst",
+        "irq",
+        "mask",
+        "ack"
+      ],
+      "output_order": [
+        "pending",
+        "held_masked",
+        "servicing"
+      ],
+      "cycles": 481,
+      "samples": 1442,
+      "reference_sha256": "d2d1745aa2f38df914bc1500652a8417b9b1f4da63eee4c6525ae288047eb02b",
+      "vectors_sha256": "f37080034d9797425bd2f984c6985a184baab577da078d0f3034fff46bee3c2b",
+      "gold_trace_sha256": "88f2644a4af1cfb51b9da7db3f9a39581422f681f4b92538f539a41a9e3d810a",
+      "references": {
+        "canonical_case.sv": {
+          "status": "pass",
+          "samples": 1442
+        },
+        "onehot_case.sv": {
+          "status": "pass",
+          "samples": 1442
+        },
+        "nested_if.sv": {
+          "status": "pass",
+          "samples": 1442
+        },
+        "factored_flags.sv": {
+          "status": "pass",
+          "samples": 1442
+        }
+      },
+      "mutants": {
+        "ignore_ack.sv": {
+          "status": "mismatch",
+          "cycle": 73,
+          "phase": "rise",
+          "inputs_reset_first": "0101",
+          "expected_output_bits": "001",
+          "actual_output_bits": "100"
+        },
+        "ignore_mask_pending.sv": {
+          "status": "mismatch",
+          "cycle": 102,
+          "phase": "rise",
+          "inputs_reset_first": "0011",
+          "expected_output_bits": "010",
+          "actual_output_bits": "100"
+        },
+        "never_unmask.sv": {
+          "status": "mismatch",
+          "cycle": 103,
+          "phase": "rise",
+          "inputs_reset_first": "0100",
+          "expected_output_bits": "100",
+          "actual_output_bits": "010"
+        }
+      }
+    },
+    {
+      "family_id": "mode_controller_0006",
+      "category": "mode_controller",
+      "module": "mode_controller_0006_canonical_case",
+      "input_order": [
+        "rst",
+        "unlock",
+        "lock",
+        "operate"
+      ],
+      "output_order": [
+        "locked",
+        "ready",
+        "active"
+      ],
+      "cycles": 481,
+      "samples": 1442,
+      "reference_sha256": "8347f51e2fbe2aa6032c5b7df7cb812da8f21beb1310c6f52eef42db365ff169",
+      "vectors_sha256": "656adf8c3da710c7f828eacbcb73556ebb1cb40468b4ffa061618c46e83db6f0",
+      "gold_trace_sha256": "3c691eac33dfc9dc81350632fb85d0090ed129f25eef5a9363b696949f6a0b91",
+      "references": {
+        "canonical_case.sv": {
+          "status": "pass",
+          "samples": 1442
+        },
+        "onehot_case.sv": {
+          "status": "pass",
+          "samples": 1442
+        },
+        "nested_if.sv": {
+          "status": "pass",
+          "samples": 1442
+        },
+        "factored_flags.sv": {
+          "status": "pass",
+          "samples": 1442
+        }
+      },
+      "mutants": {
+        "drop_t1.sv": {
+          "status": "mismatch",
+          "cycle": 13,
+          "phase": "rise",
+          "inputs_reset_first": "0110",
+          "expected_output_bits": "010",
+          "actual_output_bits": "100"
+        },
+        "drop_t3.sv": {
+          "status": "mismatch",
+          "cycle": 14,
+          "phase": "rise",
+          "inputs_reset_first": "0110",
+          "expected_output_bits": "100",
+          "actual_output_bits": "010"
+        },
+        "force_exit_t2.sv": {
+          "status": "mismatch",
+          "cycle": 1,
+          "phase": "rise",
+          "inputs_reset_first": "0000",
+          "expected_output_bits": "100",
+          "actual_output_bits": "010"
+        }
+      }
+    },
+    {
+      "family_id": "protocol_controller_0010",
+      "category": "protocol_controller",
+      "module": "protocol_controller_0010_canonical_case",
+      "input_order": [
+        "rst",
+        "enable",
+        "quiesce",
+        "idle_seen"
+      ],
+      "output_order": [
+        "running",
+        "draining",
+        "stopped"
+      ],
+      "cycles": 481,
+      "samples": 1442,
+      "reference_sha256": "b5ef1c70fdf582a4b0350239dcc3000db3133ace1d62a47ef1af6cad73684674",
+      "vectors_sha256": "3314fd16edef6655b9e51ae17cdc2a62e16f12bc7b04b97d1a992e4f682f35b3",
+      "gold_trace_sha256": "77d62f8406928f4e64d90225c9bfbba1b88f571515ad4e18c94d9c2297dc7e6c",
+      "references": {
+        "canonical_case.sv": {
+          "status": "pass",
+          "samples": 1442
+        },
+        "onehot_case.sv": {
+          "status": "pass",
+          "samples": 1442
+        },
+        "nested_if.sv": {
+          "status": "pass",
+          "samples": 1442
+        },
+        "factored_flags.sv": {
+          "status": "pass",
+          "samples": 1442
+        }
+      },
+      "mutants": {
+        "drop_t1.sv": {
+          "status": "mismatch",
+          "cycle": 1,
+          "phase": "rise",
+          "inputs_reset_first": "0111",
+          "expected_output_bits": "100",
+          "actual_output_bits": "001"
+        },
+        "drop_t3.sv": {
+          "status": "mismatch",
+          "cycle": 2,
+          "phase": "rise",
+          "inputs_reset_first": "0111",
+          "expected_output_bits": "010",
+          "actual_output_bits": "100"
+        },
+        "force_exit_t2.sv": {
+          "status": "mismatch",
+          "cycle": 13,
+          "phase": "rise",
+          "inputs_reset_first": "0011",
+          "expected_output_bits": "001",
+          "actual_output_bits": "100"
+        }
+      }
+    },
+    {
+      "family_id": "pulse_event_0007",
+      "category": "pulse_event",
+      "module": "pulse_event_0007_canonical_case",
+      "input_order": [
+        "rst",
+        "trigger"
+      ],
+      "output_order": [
+        "armed",
+        "pulse",
+        "cooldown1",
+        "cooldown2"
+      ],
+      "cycles": 409,
+      "samples": 1226,
+      "reference_sha256": "9acdcd475bad5dbbc04a129c6203c4fdca9c4a8522d17cb777824c4e8b1f04a3",
+      "vectors_sha256": "c57c0a4c5c0290c73bef06a7d88548eb54c8dcbb3a28e3bb53d804a2d9ec7c0a",
+      "gold_trace_sha256": "e556a6fa28f31191011fa5dc0f13a2668aef20b4de11db9c9f6150a340d3acec",
+      "references": {
+        "canonical_case.sv": {
+          "status": "pass",
+          "samples": 1226
+        },
+        "onehot_case.sv": {
+          "status": "pass",
+          "samples": 1226
+        },
+        "nested_if.sv": {
+          "status": "pass",
+          "samples": 1226
+        },
+        "factored_flags.sv": {
+          "status": "pass",
+          "samples": 1226
+        }
+      },
+      "mutants": {
+        "drop_t1.sv": {
+          "status": "mismatch",
+          "cycle": 13,
+          "phase": "rise",
+          "inputs_reset_first": "01",
+          "expected_output_bits": "0100",
+          "actual_output_bits": "1000"
+        },
+        "force_exit_t2.sv": {
+          "status": "mismatch",
+          "cycle": 1,
+          "phase": "rise",
+          "inputs_reset_first": "00",
+          "expected_output_bits": "1000",
+          "actual_output_bits": "0100"
+        },
+        "redirect_t3.sv": {
+          "status": "mismatch",
+          "cycle": 14,
+          "phase": "rise",
+          "inputs_reset_first": "01",
+          "expected_output_bits": "0010",
+          "actual_output_bits": "1000"
+        }
+      }
+    },
+    {
+      "family_id": "rate_limiter_0010",
+      "category": "rate_limiter",
+      "module": "rate_limiter_0010_canonical_case",
+      "input_order": [
+        "rst",
+        "violation",
+        "clear"
+      ],
+      "output_order": [
+        "clean",
+        "strike1",
+        "strike2",
+        "blocked"
+      ],
+      "cycles": 433,
+      "samples": 1298,
+      "reference_sha256": "da01cb73fa9ead8a671b43375b86c43a12075c941177e64028d6ebf2280d5e03",
+      "vectors_sha256": "af68f940ad2ad1bb979130692d3076db32f90c51d978faed48ff9b8c63ac50ea",
+      "gold_trace_sha256": "e52042750cf9b7a28626f25d9ae898ebd4e7adfe0ff76a60359d791f0e82b187",
+      "references": {
+        "canonical_case.sv": {
+          "status": "pass",
+          "samples": 1298
+        },
+        "onehot_case.sv": {
+          "status": "pass",
+          "samples": 1298
+        },
+        "nested_if.sv": {
+          "status": "pass",
+          "samples": 1298
+        },
+        "factored_flags.sv": {
+          "status": "pass",
+          "samples": 1298
+        }
+      },
+      "mutants": {
+        "first_strike_ignored.sv": {
+          "status": "mismatch",
+          "cycle": 1,
+          "phase": "rise",
+          "inputs_reset_first": "011",
+          "expected_output_bits": "0100",
+          "actual_output_bits": "1000"
+        },
+        "lockout_never_clears.sv": {
+          "status": "mismatch",
+          "cycle": 4,
+          "phase": "rise",
+          "inputs_reset_first": "011",
+          "expected_output_bits": "1000",
+          "actual_output_bits": "0001"
+        },
+        "third_strike_ignored.sv": {
+          "status": "mismatch",
+          "cycle": 3,
+          "phase": "rise",
+          "inputs_reset_first": "011",
+          "expected_output_bits": "0001",
+          "actual_output_bits": "0010"
+        }
+      }
+    },
+    {
+      "family_id": "saturating_arithmetic_0006",
+      "category": "saturating_arithmetic",
+      "module": "saturating_arithmetic_0006_canonical_case",
+      "input_order": [
+        "rst",
+        "raise",
+        "lower"
+      ],
+      "output_order": [
+        "low",
+        "nominal",
+        "high"
+      ],
+      "cycles": 433,
+      "samples": 1298,
+      "reference_sha256": "1d8e75a24cc3d1033188502f0f049296cd211508a001fa6f948747a6132efd44",
+      "vectors_sha256": "0402d82c83e65955cb2196ea4a2f0429ac04fa13b903d9f4629f706ebdaf08cf",
+      "gold_trace_sha256": "66eebdafd095fec49adee56eec607634d4c113802b13bb02b2c3e9d838d13d74",
+      "references": {
+        "canonical_case.sv": {
+          "status": "pass",
+          "samples": 1298
+        },
+        "onehot_case.sv": {
+          "status": "pass",
+          "samples": 1298
+        },
+        "nested_if.sv": {
+          "status": "pass",
+          "samples": 1298
+        },
+        "factored_flags.sv": {
+          "status": "pass",
+          "samples": 1298
+        }
+      },
+      "mutants": {
+        "high_never_lowers.sv": {
+          "status": "mismatch",
+          "cycle": 59,
+          "phase": "rise",
+          "inputs_reset_first": "001",
+          "expected_output_bits": "010",
+          "actual_output_bits": "001"
+        },
+        "low_never_rises.sv": {
+          "status": "mismatch",
+          "cycle": 25,
+          "phase": "rise",
+          "inputs_reset_first": "010",
+          "expected_output_bits": "010",
+          "actual_output_bits": "100"
+        },
+        "nominal_never_lowers.sv": {
+          "status": "mismatch",
+          "cycle": 13,
+          "phase": "rise",
+          "inputs_reset_first": "001",
+          "expected_output_bits": "100",
+          "actual_output_bits": "010"
+        }
+      }
+    },
+    {
+      "family_id": "sequence_detector_0008",
+      "category": "sequence_detector",
+      "module": "sequence_detector_0008_canonical_case",
+      "input_order": [
+        "rst",
+        "bit_in"
+      ],
+      "output_order": [
+        "progress1",
+        "progress2",
+        "progress3",
+        "match"
+      ],
+      "cycles": 409,
+      "samples": 1226,
+      "reference_sha256": "3b8252103998eb4eb0a90fcfafafb364a65918b238c675b87b1b2966a3a3906d",
+      "vectors_sha256": "d430e54ee958fc9ed4084c28ce5fd8a0b06e5da2d47f8fbec46acc5e4f2358b6",
+      "gold_trace_sha256": "f3b7afc3f5970cc39aa10d4c1af620bb2a012f123a6671ef7ee50886f80d719d",
+      "references": {
+        "canonical_case.sv": {
+          "status": "pass",
+          "samples": 1226
+        },
+        "onehot_case.sv": {
+          "status": "pass",
+          "samples": 1226
+        },
+        "nested_if.sv": {
+          "status": "pass",
+          "samples": 1226
+        },
+        "factored_flags.sv": {
+          "status": "pass",
+          "samples": 1226
+        }
+      },
+      "mutants": {
+        "drop_t1.sv": {
+          "status": "mismatch",
+          "cycle": 1,
+          "phase": "rise",
+          "inputs_reset_first": "00",
+          "expected_output_bits": "1000",
+          "actual_output_bits": "0000"
+        },
+        "force_exit_t2.sv": {
+          "status": "mismatch",
+          "cycle": 16,
+          "phase": "rise",
+          "inputs_reset_first": "01",
+          "expected_output_bits": "0000",
+          "actual_output_bits": "1000"
+        },
+        "force_exit_t3.sv": {
+          "status": "mismatch",
+          "cycle": 2,
+          "phase": "rise",
+          "inputs_reset_first": "00",
+          "expected_output_bits": "1000",
+          "actual_output_bits": "0100"
+        }
+      }
+    },
+    {
+      "family_id": "timer_0007",
+      "category": "timer_watchdog",
+      "module": "timer_0007_canonical_next",
+      "input_order": [
+        "rst",
+        "load",
+        "tick"
+      ],
+      "output_order": [
+        "remaining",
+        "expired"
+      ],
+      "cycles": 433,
+      "samples": 1298,
+      "reference_sha256": "6aea379eac4810ea9e52dab25f30d2443d61640d9fce2f95609f5a8065e16376",
+      "vectors_sha256": "c2ccc177b0f3c2362a97c3a1b99c5b734fd0e2c53a3a8215c2689fa10f6deef9",
+      "gold_trace_sha256": "b60484f9129e7d05404b5a69c3e3223b8399df784bffe23049b4a042ff27ffe1",
+      "references": {
+        "canonical_next.sv": {
+          "status": "pass",
+          "samples": 1298
+        },
+        "sequential_priority.sv": {
+          "status": "pass",
+          "samples": 1298
+        },
+        "ternary_next.sv": {
+          "status": "pass",
+          "samples": 1298
+        },
+        "function_update.sv": {
+          "status": "pass",
+          "samples": 1298
+        }
+      },
+      "mutants": {
+        "count_without_tick.sv": {
+          "status": "mismatch",
+          "cycle": 13,
+          "phase": "rise",
+          "inputs_reset_first": "000",
+          "expected_output_bits": "1110",
+          "actual_output_bits": "1100"
+        },
+        "ignore_load.sv": {
+          "status": "mismatch",
+          "cycle": 1,
+          "phase": "rise",
+          "inputs_reset_first": "010",
+          "expected_output_bits": "1110",
+          "actual_output_bits": "0001"
+        },
+        "ignore_tick.sv": {
+          "status": "mismatch",
+          "cycle": 37,
+          "phase": "rise",
+          "inputs_reset_first": "001",
+          "expected_output_bits": "1100",
+          "actual_output_bits": "1110"
+        }
+      }
+    }
+  ],
+  "complete": true,
+  "reference_counts": {
+    "pass": 48
+  },
+  "mutant_counts": {
+    "mismatch": 36
+  }
+}
