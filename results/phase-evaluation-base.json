@@ -1,0 +1,657 @@
+{
+  "complete": true,
+  "mode": "generated",
+  "source_sha256": "d781eb0ef16cb10a9db484ff523f75a0f3913b606fac7644e30fc102cec85371",
+  "dataset_revision": "fe2158ac0ea3733e8696a2bd2a31025bab8ec60f",
+  "yosys": "Yosys 0.68+post (git sha1 c12172fbae8af5e20f6fb52e3d4e92d56ed587b6, Release, AppleClang clang++ 21.0.0.21000101)",
+  "rising_edges": 12,
+  "phases": [
+    "low_setup",
+    "post_rise",
+    "high_drive",
+    "post_fall"
+  ],
+  "assumptions": "Reset high at first rising edge. Freely chosen defined inputs and reset at each low-setup and high-drive phase. All inputs held stable across both edges. Compare every phase from first reset edge to twelfth falling edge.",
+  "initial_state": "Arbitrary defined register state before first reset edge.",
+  "reserved_port_exclusions": {
+    "arbiter_0006": "reference uses a reserved SystemVerilog keyword as a bare port: ['release']",
+    "handshake_0010": "reference uses a reserved SystemVerilog keyword as a bare port: ['release']",
+    "protocol_controller_0006": "reference uses a reserved SystemVerilog keyword as a bare port: ['release']",
+    "rate_limiter_0006": "reference uses a reserved SystemVerilog keyword as a bare port: ['use']"
+  },
+  "cases": [
+    {
+      "family_id": "arbiter_0010",
+      "reference_sha256": "6204de66d435925cc434d83fdc7befb6239ab98eeed82b169095ad59adf5f4df",
+      "input_order_msb_first": [
+        "clk",
+        "rst",
+        "req0",
+        "req1",
+        "done"
+      ],
+      "output_order_msb_first": [
+        "grant0",
+        "grant1"
+      ],
+      "simulation_outcome": "mismatch",
+      "source_sha256": "b09c92dfc547061155fe388bd754092543065840778416acc0b84c01b6fab542",
+      "result": {
+        "status": "counterexample",
+        "yosys_verdict": "SAT proof finished - model found: FAIL!",
+        "first_divergence_in_witness": {
+          "step": 5,
+          "cycle": 2,
+          "phase": "low_setup",
+          "inputs": "00010",
+          "gold": "00",
+          "dut": "01"
+        },
+        "input_trace_to_divergence": [
+          "01001",
+          "11001",
+          "10001",
+          "00001",
+          "00010"
+        ],
+        "icarus_witness_replay": {
+          "status": "confirmed",
+          "gold": "00",
+          "dut": "01"
+        }
+      }
+    },
+    {
+      "family_id": "counter_0006",
+      "reference_sha256": "ed4c31dca888c155e8609a888364340d491cd2cf1ef9b302d1c160f34d674e59",
+      "input_order_msb_first": [
+        "clk",
+        "rst",
+        "clear",
+        "enable"
+      ],
+      "output_order_msb_first": [
+        "count",
+        "terminal"
+      ],
+      "simulation_outcome": "pass",
+      "source_sha256": "31f924ad35ccee676f6dfc435a5093254422072e27ca2c14cb620a5447018c1e",
+      "result": {
+        "status": "counterexample",
+        "yosys_verdict": "SAT proof finished - model found: FAIL!",
+        "first_divergence_in_witness": {
+          "step": 27,
+          "cycle": 7,
+          "phase": "high_drive",
+          "inputs": "1100",
+          "gold": "0010",
+          "dut": "0000"
+        },
+        "input_trace_to_divergence": [
+          "0110",
+          "1110",
+          "1010",
+          "0010",
+          "0001",
+          "1001",
+          "1000",
+          "0000",
+          "0001",
+          "1001",
+          "1000",
+          "0000",
+          "0001",
+          "1001",
+          "1000",
+          "0000",
+          "0001",
+          "1001",
+          "1010",
+          "0010",
+          "0011",
+          "1011",
+          "1001",
+          "0001",
+          "0001",
+          "1001",
+          "1100"
+        ],
+        "icarus_witness_replay": {
+          "status": "confirmed",
+          "gold": "0010",
+          "dut": "0000"
+        }
+      }
+    },
+    {
+      "family_id": "fifo_0008",
+      "reference_sha256": "3947a4e0653a09000af67d81e1a0fa9e918ff42404866a0fd5d0695099cf1a72",
+      "input_order_msb_first": [
+        "clk",
+        "rst",
+        "push",
+        "pop",
+        "flush",
+        "din"
+      ],
+      "output_order_msb_first": [
+        "dout",
+        "valid",
+        "ready"
+      ],
+      "simulation_outcome": "mismatch",
+      "source_sha256": "f090db86f25dd7a250fb48e8dce924593df5b1d7c74bca9a85a507d828cccb3b",
+      "result": {
+        "status": "counterexample",
+        "yosys_verdict": "SAT proof finished - model found: FAIL!",
+        "first_divergence_in_witness": {
+          "step": 19,
+          "cycle": 5,
+          "phase": "high_drive",
+          "inputs": "11010110",
+          "gold": "00011",
+          "dut": "00001"
+        },
+        "input_trace_to_divergence": [
+          "01001000",
+          "11001000",
+          "10000000",
+          "00000000",
+          "01110010",
+          "11110010",
+          "11011000",
+          "01011000",
+          "00101011",
+          "10101011",
+          "10010010",
+          "00010010",
+          "00000101",
+          "10000101",
+          "11100000",
+          "01100000",
+          "00100000",
+          "10100000",
+          "11010110"
+        ],
+        "icarus_witness_replay": {
+          "status": "confirmed",
+          "gold": "00011",
+          "dut": "00001"
+        }
+      }
+    },
+    {
+      "family_id": "handshake_0009",
+      "reference_sha256": "b08b2b96d68fc1bd46d92923f67b4baaf932ba7b0919f3c627afd1a622f7deae",
+      "input_order_msb_first": [
+        "clk",
+        "rst",
+        "start",
+        "ready",
+        "cancel"
+      ],
+      "output_order_msb_first": [
+        "valid",
+        "cancelled",
+        "done"
+      ],
+      "simulation_outcome": "mismatch",
+      "source_sha256": "ceedcd98762b3e8684e3ce626d56207373b598c56bfce9ea7e13a86f3a591891",
+      "result": {
+        "status": "counterexample",
+        "yosys_verdict": "SAT proof finished - model found: FAIL!",
+        "first_divergence_in_witness": {
+          "step": 7,
+          "cycle": 2,
+          "phase": "high_drive",
+          "inputs": "11001",
+          "gold": "100",
+          "dut": "000"
+        },
+        "input_trace_to_divergence": [
+          "01000",
+          "11000",
+          "10000",
+          "00000",
+          "00100",
+          "10100",
+          "11001"
+        ],
+        "icarus_witness_replay": {
+          "status": "confirmed",
+          "gold": "100",
+          "dut": "000"
+        }
+      }
+    },
+    {
+      "family_id": "interrupt_0007",
+      "reference_sha256": "d2d1745aa2f38df914bc1500652a8417b9b1f4da63eee4c6525ae288047eb02b",
+      "input_order_msb_first": [
+        "clk",
+        "rst",
+        "irq",
+        "mask",
+        "ack"
+      ],
+      "output_order_msb_first": [
+        "pending",
+        "held_masked",
+        "servicing"
+      ],
+      "simulation_outcome": "mismatch",
+      "source_sha256": "df19ca55c54d2a16c579de1605e46ee147535b99fa1f9d9a627cdb5c5df79b0a",
+      "result": {
+        "status": "counterexample",
+        "yosys_verdict": "SAT proof finished - model found: FAIL!",
+        "first_divergence_in_witness": {
+          "step": 11,
+          "cycle": 3,
+          "phase": "high_drive",
+          "inputs": "11000",
+          "gold": "100",
+          "dut": "000"
+        },
+        "input_trace_to_divergence": [
+          "01000",
+          "11000",
+          "10010",
+          "00010",
+          "00000",
+          "10000",
+          "10010",
+          "00010",
+          "00100",
+          "10100",
+          "11000"
+        ],
+        "icarus_witness_replay": {
+          "status": "confirmed",
+          "gold": "100",
+          "dut": "000"
+        }
+      }
+    },
+    {
+      "family_id": "mode_controller_0006",
+      "reference_sha256": "8347f51e2fbe2aa6032c5b7df7cb812da8f21beb1310c6f52eef42db365ff169",
+      "input_order_msb_first": [
+        "clk",
+        "rst",
+        "unlock",
+        "lock",
+        "operate"
+      ],
+      "output_order_msb_first": [
+        "locked",
+        "ready",
+        "active"
+      ],
+      "simulation_outcome": "mismatch",
+      "source_sha256": "65fe65b16951c00632e7f27703d6d257970dc5f4dc0d263bea0f3b1f91e220ed",
+      "result": {
+        "status": "counterexample",
+        "yosys_verdict": "SAT proof finished - model found: FAIL!",
+        "first_divergence_in_witness": {
+          "step": 43,
+          "cycle": 11,
+          "phase": "high_drive",
+          "inputs": "11010",
+          "gold": "010",
+          "dut": "100"
+        },
+        "input_trace_to_divergence": [
+          "01010",
+          "11010",
+          "10011",
+          "00011",
+          "00111",
+          "10111",
+          "10000",
+          "00000",
+          "00001",
+          "10001",
+          "10011",
+          "00011",
+          "00000",
+          "10000",
+          "10000",
+          "00000",
+          "00101",
+          "10101",
+          "10011",
+          "00011",
+          "00111",
+          "10111",
+          "10100",
+          "00100",
+          "00011",
+          "10011",
+          "10000",
+          "00000",
+          "00101",
+          "10101",
+          "10111",
+          "00111",
+          "00111",
+          "10111",
+          "10111",
+          "00111",
+          "00001",
+          "10001",
+          "11001",
+          "01001",
+          "00100",
+          "10100",
+          "11010"
+        ],
+        "icarus_witness_replay": {
+          "status": "confirmed",
+          "gold": "010",
+          "dut": "100"
+        }
+      }
+    },
+    {
+      "family_id": "protocol_controller_0010",
+      "reference_sha256": "b5ef1c70fdf582a4b0350239dcc3000db3133ace1d62a47ef1af6cad73684674",
+      "input_order_msb_first": [
+        "clk",
+        "rst",
+        "enable",
+        "quiesce",
+        "idle_seen"
+      ],
+      "output_order_msb_first": [
+        "running",
+        "draining",
+        "stopped"
+      ],
+      "simulation_outcome": "mismatch",
+      "source_sha256": "5c2741172e8798c9c30398c05fc89267add53bdd3a0bd0edad342aafacd88255",
+      "result": {
+        "status": "counterexample",
+        "yosys_verdict": "SAT proof finished - model found: FAIL!",
+        "first_divergence_in_witness": {
+          "step": 7,
+          "cycle": 2,
+          "phase": "high_drive",
+          "inputs": "11101",
+          "gold": "100",
+          "dut": "001"
+        },
+        "input_trace_to_divergence": [
+          "01011",
+          "11011",
+          "10000",
+          "00000",
+          "00100",
+          "10100",
+          "11101"
+        ],
+        "icarus_witness_replay": {
+          "status": "confirmed",
+          "gold": "100",
+          "dut": "001"
+        }
+      }
+    },
+    {
+      "family_id": "pulse_event_0007",
+      "reference_sha256": "9acdcd475bad5dbbc04a129c6203c4fdca9c4a8522d17cb777824c4e8b1f04a3",
+      "input_order_msb_first": [
+        "clk",
+        "rst",
+        "trigger"
+      ],
+      "output_order_msb_first": [
+        "armed",
+        "pulse",
+        "cooldown1",
+        "cooldown2"
+      ],
+      "simulation_outcome": "mismatch",
+      "source_sha256": "caa12452eb1058861ad381e5f12529ceb252b596a50c127beda6caccf3b2f20d",
+      "result": {
+        "status": "counterexample",
+        "yosys_verdict": "SAT proof finished - model found: FAIL!",
+        "first_divergence_in_witness": {
+          "step": 7,
+          "cycle": 2,
+          "phase": "high_drive",
+          "inputs": "110",
+          "gold": "0100",
+          "dut": "1000"
+        },
+        "input_trace_to_divergence": [
+          "010",
+          "110",
+          "100",
+          "000",
+          "001",
+          "101",
+          "110"
+        ],
+        "icarus_witness_replay": {
+          "status": "confirmed",
+          "gold": "0100",
+          "dut": "1000"
+        }
+      }
+    },
+    {
+      "family_id": "rate_limiter_0010",
+      "reference_sha256": "da01cb73fa9ead8a671b43375b86c43a12075c941177e64028d6ebf2280d5e03",
+      "input_order_msb_first": [
+        "clk",
+        "rst",
+        "violation",
+        "clear"
+      ],
+      "output_order_msb_first": [
+        "clean",
+        "strike1",
+        "strike2",
+        "blocked"
+      ],
+      "simulation_outcome": "mismatch",
+      "source_sha256": "7f5181a69491404933d2ff80360ce6d700cc33442c0725eddc6b816e681780dd",
+      "result": {
+        "status": "counterexample",
+        "yosys_verdict": "SAT proof finished - model found: FAIL!",
+        "first_divergence_in_witness": {
+          "step": 10,
+          "cycle": 3,
+          "phase": "post_rise",
+          "inputs": "1000",
+          "gold": "1000",
+          "dut": "0100"
+        },
+        "input_trace_to_divergence": [
+          "0100",
+          "1100",
+          "1001",
+          "0001",
+          "0010",
+          "1010",
+          "1000",
+          "0000",
+          "0000",
+          "1000"
+        ],
+        "icarus_witness_replay": {
+          "status": "confirmed",
+          "gold": "1000",
+          "dut": "0100"
+        }
+      }
+    },
+    {
+      "family_id": "saturating_arithmetic_0006",
+      "reference_sha256": "1d8e75a24cc3d1033188502f0f049296cd211508a001fa6f948747a6132efd44",
+      "input_order_msb_first": [
+        "clk",
+        "rst",
+        "raise",
+        "lower"
+      ],
+      "output_order_msb_first": [
+        "low",
+        "nominal",
+        "high"
+      ],
+      "simulation_outcome": "mismatch",
+      "source_sha256": "9161e84f518ec673819956de5bc67f61e8a6b69e21d32f90e8b1e33b625a45a3",
+      "result": {
+        "status": "counterexample",
+        "yosys_verdict": "SAT proof finished - model found: FAIL!",
+        "first_divergence_in_witness": {
+          "step": 7,
+          "cycle": 2,
+          "phase": "high_drive",
+          "inputs": "1100",
+          "gold": "001",
+          "dut": "010"
+        },
+        "input_trace_to_divergence": [
+          "0101",
+          "1101",
+          "1001",
+          "0001",
+          "0010",
+          "1010",
+          "1100"
+        ],
+        "icarus_witness_replay": {
+          "status": "confirmed",
+          "gold": "001",
+          "dut": "010"
+        }
+      }
+    },
+    {
+      "family_id": "sequence_detector_0008",
+      "reference_sha256": "3b8252103998eb4eb0a90fcfafafb364a65918b238c675b87b1b2966a3a3906d",
+      "input_order_msb_first": [
+        "clk",
+        "rst",
+        "bit_in"
+      ],
+      "output_order_msb_first": [
+        "progress1",
+        "progress2",
+        "progress3",
+        "match"
+      ],
+      "simulation_outcome": "compile_error",
+      "source_sha256": "ebb9c6eca57b7d40915e66dc3cdb4933550a57d5b50e3fccbed3ae8a7f4b8bf4",
+      "result": {
+        "status": "counterexample",
+        "yosys_verdict": "SAT proof finished - model found: FAIL!",
+        "first_divergence_in_witness": {
+          "step": 7,
+          "cycle": 2,
+          "phase": "high_drive",
+          "inputs": "111",
+          "gold": "1000",
+          "dut": "0000"
+        },
+        "input_trace_to_divergence": [
+          "011",
+          "111",
+          "100",
+          "000",
+          "000",
+          "100",
+          "111"
+        ],
+        "icarus_witness_replay": {
+          "status": "compile_error",
+          "detail": "dut.sv:12: error: Enumeration name MATCH has an inferred value that overflowed.\ndut.sv:12: error: Enumeration name MATCH and S0 have the same value: 2'd0\n3 error(s) during elaboration.\n"
+        }
+      }
+    },
+    {
+      "family_id": "timer_0007",
+      "reference_sha256": "6aea379eac4810ea9e52dab25f30d2443d61640d9fce2f95609f5a8065e16376",
+      "input_order_msb_first": [
+        "clk",
+        "rst",
+        "load",
+        "tick"
+      ],
+      "output_order_msb_first": [
+        "remaining",
+        "expired"
+      ],
+      "simulation_outcome": "mismatch",
+      "source_sha256": "3258b2e0e5de218a94896def6779f9b91e37a44310d183a79cbcdc4684ad0219",
+      "result": {
+        "status": "counterexample",
+        "yosys_verdict": "SAT proof finished - model found: FAIL!",
+        "first_divergence_in_witness": {
+          "step": 43,
+          "cycle": 11,
+          "phase": "high_drive",
+          "inputs": "1110",
+          "gold": "1110",
+          "dut": "0001"
+        },
+        "input_trace_to_divergence": [
+          "0100",
+          "1100",
+          "1000",
+          "0000",
+          "0100",
+          "1100",
+          "1000",
+          "0000",
+          "0011",
+          "1011",
+          "1010",
+          "0010",
+          "0001",
+          "1001",
+          "1001",
+          "0001",
+          "0000",
+          "1000",
+          "1001",
+          "0001",
+          "0011",
+          "1011",
+          "1001",
+          "0001",
+          "0000",
+          "1000",
+          "1011",
+          "0011",
+          "0001",
+          "1001",
+          "1011",
+          "0011",
+          "0001",
+          "1001",
+          "1010",
+          "0010",
+          "0001",
+          "1001",
+          "1010",
+          "0010",
+          "0011",
+          "1011",
+          "1110"
+        ],
+        "icarus_witness_replay": {
+          "status": "confirmed",
+          "gold": "1110",
+          "dut": "0001"
+        }
+      }
+    }
+  ],
+  "result_counts": {
+    "counterexample": 12
+  },
+  "joint_simulation_pass_and_proof": 0
+}

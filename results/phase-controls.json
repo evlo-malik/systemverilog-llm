@@ -1,0 +1,1842 @@
+{
+  "complete": true,
+  "mode": "controls",
+  "source_sha256": null,
+  "dataset_revision": "fe2158ac0ea3733e8696a2bd2a31025bab8ec60f",
+  "yosys": "Yosys 0.68+post (git sha1 c12172fbae8af5e20f6fb52e3d4e92d56ed587b6, Release, AppleClang clang++ 21.0.0.21000101)",
+  "rising_edges": 12,
+  "phases": [
+    "low_setup",
+    "post_rise",
+    "high_drive",
+    "post_fall"
+  ],
+  "assumptions": "Reset high at first rising edge. Freely chosen defined inputs and reset at each low-setup and high-drive phase. All inputs held stable across both edges. Compare every phase from first reset edge to twelfth falling edge.",
+  "initial_state": "Arbitrary defined register state before first reset edge.",
+  "reserved_port_exclusions": {
+    "arbiter_0006": "reference uses a reserved SystemVerilog keyword as a bare port: ['release']",
+    "handshake_0010": "reference uses a reserved SystemVerilog keyword as a bare port: ['release']",
+    "protocol_controller_0006": "reference uses a reserved SystemVerilog keyword as a bare port: ['release']",
+    "rate_limiter_0006": "reference uses a reserved SystemVerilog keyword as a bare port: ['use']"
+  },
+  "cases": [
+    {
+      "family_id": "arbiter_0010",
+      "reference_sha256": "6204de66d435925cc434d83fdc7befb6239ab98eeed82b169095ad59adf5f4df",
+      "input_order_msb_first": [
+        "clk",
+        "rst",
+        "req0",
+        "req1",
+        "done"
+      ],
+      "output_order_msb_first": [
+        "grant0",
+        "grant1"
+      ],
+      "references": {
+        "canonical_case.sv": {
+          "status": "proved_bounded",
+          "yosys_verdict": "SAT proof finished - no model found: SUCCESS!"
+        },
+        "onehot_case.sv": {
+          "status": "proved_bounded",
+          "yosys_verdict": "SAT proof finished - no model found: SUCCESS!"
+        },
+        "nested_if.sv": {
+          "status": "proved_bounded",
+          "yosys_verdict": "SAT proof finished - no model found: SUCCESS!"
+        },
+        "factored_flags.sv": {
+          "status": "proved_bounded",
+          "yosys_verdict": "SAT proof finished - no model found: SUCCESS!"
+        }
+      },
+      "mutants": {
+        "drop_t1.sv": {
+          "status": "counterexample",
+          "yosys_verdict": "SAT proof finished - model found: FAIL!",
+          "first_divergence_in_witness": {
+            "step": 6,
+            "cycle": 2,
+            "phase": "post_rise",
+            "inputs": "10110",
+            "gold": "10",
+            "dut": "00"
+          },
+          "input_trace_to_divergence": [
+            "01001",
+            "11001",
+            "10001",
+            "00001",
+            "00110",
+            "10110"
+          ],
+          "icarus_witness_replay": {
+            "status": "confirmed",
+            "gold": "10",
+            "dut": "00"
+          }
+        },
+        "drop_t2.sv": {
+          "status": "counterexample",
+          "yosys_verdict": "SAT proof finished - model found: FAIL!",
+          "first_divergence_in_witness": {
+            "step": 6,
+            "cycle": 2,
+            "phase": "post_rise",
+            "inputs": "10010",
+            "gold": "01",
+            "dut": "00"
+          },
+          "input_trace_to_divergence": [
+            "01001",
+            "11001",
+            "10000",
+            "00000",
+            "00010",
+            "10010"
+          ],
+          "icarus_witness_replay": {
+            "status": "confirmed",
+            "gold": "01",
+            "dut": "00"
+          }
+        },
+        "force_exit_t3.sv": {
+          "status": "counterexample",
+          "yosys_verdict": "SAT proof finished - model found: FAIL!",
+          "first_divergence_in_witness": {
+            "step": 6,
+            "cycle": 2,
+            "phase": "post_rise",
+            "inputs": "10000",
+            "gold": "00",
+            "dut": "10"
+          },
+          "input_trace_to_divergence": [
+            "01001",
+            "11001",
+            "10001",
+            "00001",
+            "00000",
+            "10000"
+          ],
+          "icarus_witness_replay": {
+            "status": "confirmed",
+            "gold": "00",
+            "dut": "10"
+          }
+        }
+      }
+    },
+    {
+      "family_id": "counter_0006",
+      "reference_sha256": "ed4c31dca888c155e8609a888364340d491cd2cf1ef9b302d1c160f34d674e59",
+      "input_order_msb_first": [
+        "clk",
+        "rst",
+        "clear",
+        "enable"
+      ],
+      "output_order_msb_first": [
+        "count",
+        "terminal"
+      ],
+      "references": {
+        "canonical_next.sv": {
+          "status": "proved_bounded",
+          "yosys_verdict": "SAT proof finished - no model found: SUCCESS!"
+        },
+        "sequential_priority.sv": {
+          "status": "proved_bounded",
+          "yosys_verdict": "SAT proof finished - no model found: SUCCESS!"
+        },
+        "ternary_next.sv": {
+          "status": "proved_bounded",
+          "yosys_verdict": "SAT proof finished - no model found: SUCCESS!"
+        },
+        "function_update.sv": {
+          "status": "proved_bounded",
+          "yosys_verdict": "SAT proof finished - no model found: SUCCESS!"
+        }
+      },
+      "mutants": {
+        "fail_wrap.sv": {
+          "status": "counterexample",
+          "yosys_verdict": "SAT proof finished - model found: FAIL!",
+          "first_divergence_in_witness": {
+            "step": 38,
+            "cycle": 10,
+            "phase": "post_rise",
+            "inputs": "1001",
+            "gold": "0000",
+            "dut": "1011"
+          },
+          "input_trace_to_divergence": [
+            "0100",
+            "1100",
+            "1100",
+            "0100",
+            "0001",
+            "1001",
+            "1100",
+            "0100",
+            "0000",
+            "1000",
+            "1100",
+            "0100",
+            "0001",
+            "1001",
+            "1010",
+            "0010",
+            "0001",
+            "1001",
+            "1110",
+            "0110",
+            "0001",
+            "1001",
+            "1101",
+            "0101",
+            "0000",
+            "1000",
+            "1101",
+            "0101",
+            "0000",
+            "1000",
+            "1101",
+            "0101",
+            "0001",
+            "1001",
+            "1101",
+            "0101",
+            "0001",
+            "1001"
+          ],
+          "icarus_witness_replay": {
+            "status": "confirmed",
+            "gold": "0000",
+            "dut": "1011"
+          }
+        },
+        "ignore_clear.sv": {
+          "status": "counterexample",
+          "yosys_verdict": "SAT proof finished - model found: FAIL!",
+          "first_divergence_in_witness": {
+            "step": 14,
+            "cycle": 4,
+            "phase": "post_rise",
+            "inputs": "1010",
+            "gold": "0000",
+            "dut": "0010"
+          },
+          "input_trace_to_divergence": [
+            "0100",
+            "1100",
+            "1000",
+            "0000",
+            "0101",
+            "1101",
+            "1010",
+            "0010",
+            "0001",
+            "1001",
+            "1011",
+            "0011",
+            "0010",
+            "1010"
+          ],
+          "icarus_witness_replay": {
+            "status": "confirmed",
+            "gold": "0000",
+            "dut": "0010"
+          }
+        },
+        "ignore_enable.sv": {
+          "status": "counterexample",
+          "yosys_verdict": "SAT proof finished - model found: FAIL!",
+          "first_divergence_in_witness": {
+            "step": 10,
+            "cycle": 3,
+            "phase": "post_rise",
+            "inputs": "1000",
+            "gold": "0000",
+            "dut": "0010"
+          },
+          "input_trace_to_divergence": [
+            "0110",
+            "1110",
+            "1010",
+            "0010",
+            "0010",
+            "1010",
+            "1000",
+            "0000",
+            "0000",
+            "1000"
+          ],
+          "icarus_witness_replay": {
+            "status": "confirmed",
+            "gold": "0000",
+            "dut": "0010"
+          }
+        }
+      }
+    },
+    {
+      "family_id": "fifo_0008",
+      "reference_sha256": "3947a4e0653a09000af67d81e1a0fa9e918ff42404866a0fd5d0695099cf1a72",
+      "input_order_msb_first": [
+        "clk",
+        "rst",
+        "push",
+        "pop",
+        "flush",
+        "din"
+      ],
+      "output_order_msb_first": [
+        "dout",
+        "valid",
+        "ready"
+      ],
+      "references": {
+        "canonical_next.sv": {
+          "status": "proved_bounded",
+          "yosys_verdict": "SAT proof finished - no model found: SUCCESS!"
+        },
+        "sequential_priority.sv": {
+          "status": "proved_bounded",
+          "yosys_verdict": "SAT proof finished - no model found: SUCCESS!"
+        },
+        "ternary_next.sv": {
+          "status": "proved_bounded",
+          "yosys_verdict": "SAT proof finished - no model found: SUCCESS!"
+        },
+        "function_update.sv": {
+          "status": "proved_bounded",
+          "yosys_verdict": "SAT proof finished - no model found: SUCCESS!"
+        }
+      },
+      "mutants": {
+        "ignore_flush.sv": {
+          "status": "counterexample",
+          "yosys_verdict": "SAT proof finished - model found: FAIL!",
+          "first_divergence_in_witness": {
+            "step": 18,
+            "cycle": 5,
+            "phase": "post_rise",
+            "inputs": "10101111",
+            "gold": "11101",
+            "dut": "11111"
+          },
+          "input_trace_to_divergence": [
+            "01001000",
+            "11001000",
+            "10001000",
+            "00001000",
+            "00100000",
+            "10100000",
+            "11001000",
+            "01001000",
+            "00110111",
+            "10110111",
+            "11111000",
+            "01111000",
+            "00000111",
+            "10000111",
+            "11011000",
+            "01011000",
+            "00101111",
+            "10101111"
+          ],
+          "icarus_witness_replay": {
+            "status": "confirmed",
+            "gold": "11101",
+            "dut": "11111"
+          }
+        },
+        "overwrite_full.sv": {
+          "status": "counterexample",
+          "yosys_verdict": "SAT proof finished - model found: FAIL!",
+          "first_divergence_in_witness": {
+            "step": 30,
+            "cycle": 8,
+            "phase": "post_rise",
+            "inputs": "10100000",
+            "gold": "11010",
+            "dut": "00010"
+          },
+          "input_trace_to_divergence": [
+            "01000000",
+            "11000000",
+            "10001000",
+            "00001000",
+            "00110110",
+            "10110110",
+            "11010000",
+            "01010000",
+            "01101000",
+            "11101000",
+            "11000110",
+            "01000110",
+            "00011000",
+            "10011000",
+            "11001110",
+            "01001110",
+            "00000001",
+            "10000001",
+            "11000001",
+            "01000001",
+            "00110110",
+            "10110110",
+            "11110100",
+            "01110100",
+            "00000011",
+            "10000011",
+            "11011101",
+            "01011101",
+            "00100000",
+            "10100000"
+          ],
+          "icarus_witness_replay": {
+            "status": "confirmed",
+            "gold": "11010",
+            "dut": "00010"
+          }
+        },
+        "push_changes_data_during_flush.sv": {
+          "status": "counterexample",
+          "yosys_verdict": "SAT proof finished - model found: FAIL!",
+          "first_divergence_in_witness": {
+            "step": 26,
+            "cycle": 7,
+            "phase": "post_rise",
+            "inputs": "10101010",
+            "gold": "01101",
+            "dut": "01001"
+          },
+          "input_trace_to_divergence": [
+            "01111000",
+            "11111000",
+            "11001100",
+            "01001100",
+            "00110011",
+            "10110011",
+            "11010010",
+            "01010010",
+            "00100001",
+            "10100001",
+            "11111111",
+            "01111111",
+            "00000000",
+            "10000000",
+            "11111100",
+            "01111100",
+            "00100011",
+            "10100011",
+            "11010100",
+            "01010100",
+            "00010000",
+            "10010000",
+            "11100101",
+            "01100101",
+            "00101010",
+            "10101010"
+          ],
+          "icarus_witness_replay": {
+            "status": "confirmed",
+            "gold": "01101",
+            "dut": "01001"
+          }
+        }
+      }
+    },
+    {
+      "family_id": "handshake_0009",
+      "reference_sha256": "b08b2b96d68fc1bd46d92923f67b4baaf932ba7b0919f3c627afd1a622f7deae",
+      "input_order_msb_first": [
+        "clk",
+        "rst",
+        "start",
+        "ready",
+        "cancel"
+      ],
+      "output_order_msb_first": [
+        "valid",
+        "cancelled",
+        "done"
+      ],
+      "references": {
+        "canonical_case.sv": {
+          "status": "proved_bounded",
+          "yosys_verdict": "SAT proof finished - no model found: SUCCESS!"
+        },
+        "onehot_case.sv": {
+          "status": "proved_bounded",
+          "yosys_verdict": "SAT proof finished - no model found: SUCCESS!"
+        },
+        "nested_if.sv": {
+          "status": "proved_bounded",
+          "yosys_verdict": "SAT proof finished - no model found: SUCCESS!"
+        },
+        "factored_flags.sv": {
+          "status": "proved_bounded",
+          "yosys_verdict": "SAT proof finished - no model found: SUCCESS!"
+        }
+      },
+      "mutants": {
+        "drop_t1.sv": {
+          "status": "counterexample",
+          "yosys_verdict": "SAT proof finished - model found: FAIL!",
+          "first_divergence_in_witness": {
+            "step": 10,
+            "cycle": 3,
+            "phase": "post_rise",
+            "inputs": "10100",
+            "gold": "100",
+            "dut": "000"
+          },
+          "input_trace_to_divergence": [
+            "01001",
+            "11001",
+            "10011",
+            "00011",
+            "01000",
+            "11000",
+            "10000",
+            "00000",
+            "00100",
+            "10100"
+          ],
+          "icarus_witness_replay": {
+            "status": "confirmed",
+            "gold": "100",
+            "dut": "000"
+          }
+        },
+        "drop_t3.sv": {
+          "status": "counterexample",
+          "yosys_verdict": "SAT proof finished - model found: FAIL!",
+          "first_divergence_in_witness": {
+            "step": 26,
+            "cycle": 7,
+            "phase": "post_rise",
+            "inputs": "10101",
+            "gold": "010",
+            "dut": "100"
+          },
+          "input_trace_to_divergence": [
+            "01000",
+            "11000",
+            "10000",
+            "00000",
+            "00000",
+            "10000",
+            "10010",
+            "00010",
+            "00000",
+            "10000",
+            "11000",
+            "01000",
+            "00000",
+            "10000",
+            "11100",
+            "01100",
+            "00100",
+            "10100",
+            "10011",
+            "00011",
+            "00000",
+            "10000",
+            "11000",
+            "01000",
+            "00101",
+            "10101"
+          ],
+          "icarus_witness_replay": {
+            "status": "confirmed",
+            "gold": "010",
+            "dut": "100"
+          }
+        },
+        "force_exit_t2.sv": {
+          "status": "counterexample",
+          "yosys_verdict": "SAT proof finished - model found: FAIL!",
+          "first_divergence_in_witness": {
+            "step": 6,
+            "cycle": 2,
+            "phase": "post_rise",
+            "inputs": "10010",
+            "gold": "000",
+            "dut": "100"
+          },
+          "input_trace_to_divergence": [
+            "01000",
+            "11000",
+            "10000",
+            "00000",
+            "00010",
+            "10010"
+          ],
+          "icarus_witness_replay": {
+            "status": "confirmed",
+            "gold": "000",
+            "dut": "100"
+          }
+        }
+      }
+    },
+    {
+      "family_id": "interrupt_0007",
+      "reference_sha256": "d2d1745aa2f38df914bc1500652a8417b9b1f4da63eee4c6525ae288047eb02b",
+      "input_order_msb_first": [
+        "clk",
+        "rst",
+        "irq",
+        "mask",
+        "ack"
+      ],
+      "output_order_msb_first": [
+        "pending",
+        "held_masked",
+        "servicing"
+      ],
+      "references": {
+        "canonical_case.sv": {
+          "status": "proved_bounded",
+          "yosys_verdict": "SAT proof finished - no model found: SUCCESS!"
+        },
+        "onehot_case.sv": {
+          "status": "proved_bounded",
+          "yosys_verdict": "SAT proof finished - no model found: SUCCESS!"
+        },
+        "nested_if.sv": {
+          "status": "proved_bounded",
+          "yosys_verdict": "SAT proof finished - no model found: SUCCESS!"
+        },
+        "factored_flags.sv": {
+          "status": "proved_bounded",
+          "yosys_verdict": "SAT proof finished - no model found: SUCCESS!"
+        }
+      },
+      "mutants": {
+        "ignore_ack.sv": {
+          "status": "counterexample",
+          "yosys_verdict": "SAT proof finished - model found: FAIL!",
+          "first_divergence_in_witness": {
+            "step": 22,
+            "cycle": 6,
+            "phase": "post_rise",
+            "inputs": "10001",
+            "gold": "001",
+            "dut": "100"
+          },
+          "input_trace_to_divergence": [
+            "01000",
+            "11000",
+            "10001",
+            "00001",
+            "00100",
+            "10100",
+            "10010",
+            "00010",
+            "01011",
+            "11011",
+            "10000",
+            "00000",
+            "01000",
+            "11000",
+            "10010",
+            "00010",
+            "00100",
+            "10100",
+            "11110",
+            "01110",
+            "00001",
+            "10001"
+          ],
+          "icarus_witness_replay": {
+            "status": "confirmed",
+            "gold": "001",
+            "dut": "100"
+          }
+        },
+        "ignore_mask_pending.sv": {
+          "status": "counterexample",
+          "yosys_verdict": "SAT proof finished - model found: FAIL!",
+          "first_divergence_in_witness": {
+            "step": 10,
+            "cycle": 3,
+            "phase": "post_rise",
+            "inputs": "10111",
+            "gold": "010",
+            "dut": "100"
+          },
+          "input_trace_to_divergence": [
+            "01000",
+            "11000",
+            "10010",
+            "00010",
+            "00100",
+            "10100",
+            "11000",
+            "01000",
+            "00111",
+            "10111"
+          ],
+          "icarus_witness_replay": {
+            "status": "confirmed",
+            "gold": "010",
+            "dut": "100"
+          }
+        },
+        "never_unmask.sv": {
+          "status": "counterexample",
+          "yosys_verdict": "SAT proof finished - model found: FAIL!",
+          "first_divergence_in_witness": {
+            "step": 46,
+            "cycle": 12,
+            "phase": "post_rise",
+            "inputs": "10001",
+            "gold": "100",
+            "dut": "010"
+          },
+          "input_trace_to_divergence": [
+            "01000",
+            "11000",
+            "10000",
+            "00000",
+            "01100",
+            "11100",
+            "10000",
+            "00000",
+            "01101",
+            "11101",
+            "11000",
+            "01000",
+            "00100",
+            "10100",
+            "11000",
+            "01000",
+            "00000",
+            "10000",
+            "11000",
+            "01000",
+            "00101",
+            "10101",
+            "11001",
+            "01001",
+            "00010",
+            "10010",
+            "10100",
+            "00100",
+            "00110",
+            "10110",
+            "10010",
+            "00010",
+            "01100",
+            "11100",
+            "10011",
+            "00011",
+            "00100",
+            "10100",
+            "11010",
+            "01010",
+            "00111",
+            "10111",
+            "11110",
+            "01110",
+            "00001",
+            "10001"
+          ],
+          "icarus_witness_replay": {
+            "status": "confirmed",
+            "gold": "100",
+            "dut": "010"
+          }
+        }
+      }
+    },
+    {
+      "family_id": "mode_controller_0006",
+      "reference_sha256": "8347f51e2fbe2aa6032c5b7df7cb812da8f21beb1310c6f52eef42db365ff169",
+      "input_order_msb_first": [
+        "clk",
+        "rst",
+        "unlock",
+        "lock",
+        "operate"
+      ],
+      "output_order_msb_first": [
+        "locked",
+        "ready",
+        "active"
+      ],
+      "references": {
+        "canonical_case.sv": {
+          "status": "proved_bounded",
+          "yosys_verdict": "SAT proof finished - no model found: SUCCESS!"
+        },
+        "onehot_case.sv": {
+          "status": "proved_bounded",
+          "yosys_verdict": "SAT proof finished - no model found: SUCCESS!"
+        },
+        "nested_if.sv": {
+          "status": "proved_bounded",
+          "yosys_verdict": "SAT proof finished - no model found: SUCCESS!"
+        },
+        "factored_flags.sv": {
+          "status": "proved_bounded",
+          "yosys_verdict": "SAT proof finished - no model found: SUCCESS!"
+        }
+      },
+      "mutants": {
+        "drop_t1.sv": {
+          "status": "counterexample",
+          "yosys_verdict": "SAT proof finished - model found: FAIL!",
+          "first_divergence_in_witness": {
+            "step": 6,
+            "cycle": 2,
+            "phase": "post_rise",
+            "inputs": "10110",
+            "gold": "010",
+            "dut": "100"
+          },
+          "input_trace_to_divergence": [
+            "01000",
+            "11000",
+            "10000",
+            "00000",
+            "00110",
+            "10110"
+          ],
+          "icarus_witness_replay": {
+            "status": "confirmed",
+            "gold": "010",
+            "dut": "100"
+          }
+        },
+        "drop_t3.sv": {
+          "status": "counterexample",
+          "yosys_verdict": "SAT proof finished - model found: FAIL!",
+          "first_divergence_in_witness": {
+            "step": 22,
+            "cycle": 6,
+            "phase": "post_rise",
+            "inputs": "10010",
+            "gold": "100",
+            "dut": "010"
+          },
+          "input_trace_to_divergence": [
+            "01110",
+            "11110",
+            "10011",
+            "00011",
+            "00110",
+            "10110",
+            "10000",
+            "00000",
+            "00101",
+            "10101",
+            "10110",
+            "00110",
+            "00001",
+            "10001",
+            "10110",
+            "00110",
+            "00000",
+            "10000",
+            "11000",
+            "01000",
+            "00010",
+            "10010"
+          ],
+          "icarus_witness_replay": {
+            "status": "confirmed",
+            "gold": "100",
+            "dut": "010"
+          }
+        },
+        "force_exit_t2.sv": {
+          "status": "counterexample",
+          "yosys_verdict": "SAT proof finished - model found: FAIL!",
+          "first_divergence_in_witness": {
+            "step": 10,
+            "cycle": 3,
+            "phase": "post_rise",
+            "inputs": "10000",
+            "gold": "100",
+            "dut": "010"
+          },
+          "input_trace_to_divergence": [
+            "01000",
+            "11000",
+            "10011",
+            "00011",
+            "01000",
+            "11000",
+            "10001",
+            "00001",
+            "00000",
+            "10000"
+          ],
+          "icarus_witness_replay": {
+            "status": "confirmed",
+            "gold": "100",
+            "dut": "010"
+          }
+        }
+      }
+    },
+    {
+      "family_id": "protocol_controller_0010",
+      "reference_sha256": "b5ef1c70fdf582a4b0350239dcc3000db3133ace1d62a47ef1af6cad73684674",
+      "input_order_msb_first": [
+        "clk",
+        "rst",
+        "enable",
+        "quiesce",
+        "idle_seen"
+      ],
+      "output_order_msb_first": [
+        "running",
+        "draining",
+        "stopped"
+      ],
+      "references": {
+        "canonical_case.sv": {
+          "status": "proved_bounded",
+          "yosys_verdict": "SAT proof finished - no model found: SUCCESS!"
+        },
+        "onehot_case.sv": {
+          "status": "proved_bounded",
+          "yosys_verdict": "SAT proof finished - no model found: SUCCESS!"
+        },
+        "nested_if.sv": {
+          "status": "proved_bounded",
+          "yosys_verdict": "SAT proof finished - no model found: SUCCESS!"
+        },
+        "factored_flags.sv": {
+          "status": "proved_bounded",
+          "yosys_verdict": "SAT proof finished - no model found: SUCCESS!"
+        }
+      },
+      "mutants": {
+        "drop_t1.sv": {
+          "status": "counterexample",
+          "yosys_verdict": "SAT proof finished - model found: FAIL!",
+          "first_divergence_in_witness": {
+            "step": 6,
+            "cycle": 2,
+            "phase": "post_rise",
+            "inputs": "10110",
+            "gold": "100",
+            "dut": "001"
+          },
+          "input_trace_to_divergence": [
+            "01000",
+            "11000",
+            "10001",
+            "00001",
+            "00110",
+            "10110"
+          ],
+          "icarus_witness_replay": {
+            "status": "confirmed",
+            "gold": "100",
+            "dut": "001"
+          }
+        },
+        "drop_t3.sv": {
+          "status": "counterexample",
+          "yosys_verdict": "SAT proof finished - model found: FAIL!",
+          "first_divergence_in_witness": {
+            "step": 22,
+            "cycle": 6,
+            "phase": "post_rise",
+            "inputs": "10011",
+            "gold": "010",
+            "dut": "100"
+          },
+          "input_trace_to_divergence": [
+            "01000",
+            "11000",
+            "10000",
+            "00000",
+            "01100",
+            "11100",
+            "11011",
+            "01011",
+            "00010",
+            "10010",
+            "11000",
+            "01000",
+            "00000",
+            "10000",
+            "10000",
+            "00000",
+            "00101",
+            "10101",
+            "11000",
+            "01000",
+            "00011",
+            "10011"
+          ],
+          "icarus_witness_replay": {
+            "status": "confirmed",
+            "gold": "010",
+            "dut": "100"
+          }
+        },
+        "force_exit_t2.sv": {
+          "status": "counterexample",
+          "yosys_verdict": "SAT proof finished - model found: FAIL!",
+          "first_divergence_in_witness": {
+            "step": 6,
+            "cycle": 2,
+            "phase": "post_rise",
+            "inputs": "10001",
+            "gold": "001",
+            "dut": "100"
+          },
+          "input_trace_to_divergence": [
+            "01010",
+            "11010",
+            "10001",
+            "00001",
+            "00001",
+            "10001"
+          ],
+          "icarus_witness_replay": {
+            "status": "confirmed",
+            "gold": "001",
+            "dut": "100"
+          }
+        }
+      }
+    },
+    {
+      "family_id": "pulse_event_0007",
+      "reference_sha256": "9acdcd475bad5dbbc04a129c6203c4fdca9c4a8522d17cb777824c4e8b1f04a3",
+      "input_order_msb_first": [
+        "clk",
+        "rst",
+        "trigger"
+      ],
+      "output_order_msb_first": [
+        "armed",
+        "pulse",
+        "cooldown1",
+        "cooldown2"
+      ],
+      "references": {
+        "canonical_case.sv": {
+          "status": "proved_bounded",
+          "yosys_verdict": "SAT proof finished - no model found: SUCCESS!"
+        },
+        "onehot_case.sv": {
+          "status": "proved_bounded",
+          "yosys_verdict": "SAT proof finished - no model found: SUCCESS!"
+        },
+        "nested_if.sv": {
+          "status": "proved_bounded",
+          "yosys_verdict": "SAT proof finished - no model found: SUCCESS!"
+        },
+        "factored_flags.sv": {
+          "status": "proved_bounded",
+          "yosys_verdict": "SAT proof finished - no model found: SUCCESS!"
+        }
+      },
+      "mutants": {
+        "drop_t1.sv": {
+          "status": "counterexample",
+          "yosys_verdict": "SAT proof finished - model found: FAIL!",
+          "first_divergence_in_witness": {
+            "step": 14,
+            "cycle": 4,
+            "phase": "post_rise",
+            "inputs": "101",
+            "gold": "0100",
+            "dut": "1000"
+          },
+          "input_trace_to_divergence": [
+            "010",
+            "110",
+            "100",
+            "000",
+            "000",
+            "100",
+            "110",
+            "010",
+            "011",
+            "111",
+            "100",
+            "000",
+            "001",
+            "101"
+          ],
+          "icarus_witness_replay": {
+            "status": "confirmed",
+            "gold": "0100",
+            "dut": "1000"
+          }
+        },
+        "force_exit_t2.sv": {
+          "status": "counterexample",
+          "yosys_verdict": "SAT proof finished - model found: FAIL!",
+          "first_divergence_in_witness": {
+            "step": 14,
+            "cycle": 4,
+            "phase": "post_rise",
+            "inputs": "100",
+            "gold": "1000",
+            "dut": "0100"
+          },
+          "input_trace_to_divergence": [
+            "010",
+            "110",
+            "100",
+            "000",
+            "010",
+            "110",
+            "100",
+            "000",
+            "011",
+            "111",
+            "110",
+            "010",
+            "000",
+            "100"
+          ],
+          "icarus_witness_replay": {
+            "status": "confirmed",
+            "gold": "1000",
+            "dut": "0100"
+          }
+        },
+        "redirect_t3.sv": {
+          "status": "counterexample",
+          "yosys_verdict": "SAT proof finished - model found: FAIL!",
+          "first_divergence_in_witness": {
+            "step": 22,
+            "cycle": 6,
+            "phase": "post_rise",
+            "inputs": "100",
+            "gold": "0010",
+            "dut": "1000"
+          },
+          "input_trace_to_divergence": [
+            "010",
+            "110",
+            "100",
+            "000",
+            "011",
+            "111",
+            "100",
+            "000",
+            "001",
+            "101",
+            "100",
+            "000",
+            "011",
+            "111",
+            "100",
+            "000",
+            "001",
+            "101",
+            "101",
+            "001",
+            "000",
+            "100"
+          ],
+          "icarus_witness_replay": {
+            "status": "confirmed",
+            "gold": "0010",
+            "dut": "1000"
+          }
+        }
+      }
+    },
+    {
+      "family_id": "rate_limiter_0010",
+      "reference_sha256": "da01cb73fa9ead8a671b43375b86c43a12075c941177e64028d6ebf2280d5e03",
+      "input_order_msb_first": [
+        "clk",
+        "rst",
+        "violation",
+        "clear"
+      ],
+      "output_order_msb_first": [
+        "clean",
+        "strike1",
+        "strike2",
+        "blocked"
+      ],
+      "references": {
+        "canonical_case.sv": {
+          "status": "proved_bounded",
+          "yosys_verdict": "SAT proof finished - no model found: SUCCESS!"
+        },
+        "onehot_case.sv": {
+          "status": "proved_bounded",
+          "yosys_verdict": "SAT proof finished - no model found: SUCCESS!"
+        },
+        "nested_if.sv": {
+          "status": "proved_bounded",
+          "yosys_verdict": "SAT proof finished - no model found: SUCCESS!"
+        },
+        "factored_flags.sv": {
+          "status": "proved_bounded",
+          "yosys_verdict": "SAT proof finished - no model found: SUCCESS!"
+        }
+      },
+      "mutants": {
+        "first_strike_ignored.sv": {
+          "status": "counterexample",
+          "yosys_verdict": "SAT proof finished - model found: FAIL!",
+          "first_divergence_in_witness": {
+            "step": 10,
+            "cycle": 3,
+            "phase": "post_rise",
+            "inputs": "1010",
+            "gold": "0100",
+            "dut": "1000"
+          },
+          "input_trace_to_divergence": [
+            "0101",
+            "1101",
+            "1000",
+            "0000",
+            "0110",
+            "1110",
+            "1001",
+            "0001",
+            "0010",
+            "1010"
+          ],
+          "icarus_witness_replay": {
+            "status": "confirmed",
+            "gold": "0100",
+            "dut": "1000"
+          }
+        },
+        "lockout_never_clears.sv": {
+          "status": "counterexample",
+          "yosys_verdict": "SAT proof finished - model found: FAIL!",
+          "first_divergence_in_witness": {
+            "step": 22,
+            "cycle": 6,
+            "phase": "post_rise",
+            "inputs": "1011",
+            "gold": "1000",
+            "dut": "0001"
+          },
+          "input_trace_to_divergence": [
+            "0101",
+            "1101",
+            "1001",
+            "0001",
+            "0010",
+            "1010",
+            "1000",
+            "0000",
+            "0011",
+            "1011",
+            "1001",
+            "0001",
+            "0011",
+            "1011",
+            "1101",
+            "0101",
+            "0010",
+            "1010",
+            "1000",
+            "0000",
+            "0011",
+            "1011"
+          ],
+          "icarus_witness_replay": {
+            "status": "confirmed",
+            "gold": "1000",
+            "dut": "0001"
+          }
+        },
+        "third_strike_ignored.sv": {
+          "status": "counterexample",
+          "yosys_verdict": "SAT proof finished - model found: FAIL!",
+          "first_divergence_in_witness": {
+            "step": 14,
+            "cycle": 4,
+            "phase": "post_rise",
+            "inputs": "1010",
+            "gold": "0001",
+            "dut": "0010"
+          },
+          "input_trace_to_divergence": [
+            "0100",
+            "1100",
+            "1001",
+            "0001",
+            "0010",
+            "1010",
+            "1001",
+            "0001",
+            "0011",
+            "1011",
+            "1001",
+            "0001",
+            "0010",
+            "1010"
+          ],
+          "icarus_witness_replay": {
+            "status": "confirmed",
+            "gold": "0001",
+            "dut": "0010"
+          }
+        }
+      }
+    },
+    {
+      "family_id": "saturating_arithmetic_0006",
+      "reference_sha256": "1d8e75a24cc3d1033188502f0f049296cd211508a001fa6f948747a6132efd44",
+      "input_order_msb_first": [
+        "clk",
+        "rst",
+        "raise",
+        "lower"
+      ],
+      "output_order_msb_first": [
+        "low",
+        "nominal",
+        "high"
+      ],
+      "references": {
+        "canonical_case.sv": {
+          "status": "proved_bounded",
+          "yosys_verdict": "SAT proof finished - no model found: SUCCESS!"
+        },
+        "onehot_case.sv": {
+          "status": "proved_bounded",
+          "yosys_verdict": "SAT proof finished - no model found: SUCCESS!"
+        },
+        "nested_if.sv": {
+          "status": "proved_bounded",
+          "yosys_verdict": "SAT proof finished - no model found: SUCCESS!"
+        },
+        "factored_flags.sv": {
+          "status": "proved_bounded",
+          "yosys_verdict": "SAT proof finished - no model found: SUCCESS!"
+        }
+      },
+      "mutants": {
+        "high_never_lowers.sv": {
+          "status": "counterexample",
+          "yosys_verdict": "SAT proof finished - model found: FAIL!",
+          "first_divergence_in_witness": {
+            "step": 46,
+            "cycle": 12,
+            "phase": "post_rise",
+            "inputs": "1001",
+            "gold": "010",
+            "dut": "001"
+          },
+          "input_trace_to_divergence": [
+            "0100",
+            "1100",
+            "1001",
+            "0001",
+            "0011",
+            "1011",
+            "1010",
+            "0010",
+            "0110",
+            "1110",
+            "1000",
+            "0000",
+            "0011",
+            "1011",
+            "1100",
+            "0100",
+            "0001",
+            "1001",
+            "1011",
+            "0011",
+            "0010",
+            "1010",
+            "1101",
+            "0101",
+            "0011",
+            "1011",
+            "1000",
+            "0000",
+            "0001",
+            "1001",
+            "1111",
+            "0111",
+            "0010",
+            "1010",
+            "1100",
+            "0100",
+            "0011",
+            "1011",
+            "1000",
+            "0000",
+            "0010",
+            "1010",
+            "1001",
+            "0001",
+            "0001",
+            "1001"
+          ],
+          "icarus_witness_replay": {
+            "status": "confirmed",
+            "gold": "010",
+            "dut": "001"
+          }
+        },
+        "low_never_rises.sv": {
+          "status": "counterexample",
+          "yosys_verdict": "SAT proof finished - model found: FAIL!",
+          "first_divergence_in_witness": {
+            "step": 46,
+            "cycle": 12,
+            "phase": "post_rise",
+            "inputs": "1010",
+            "gold": "010",
+            "dut": "100"
+          },
+          "input_trace_to_divergence": [
+            "0111",
+            "1111",
+            "1001",
+            "0001",
+            "0011",
+            "1011",
+            "1100",
+            "0100",
+            "0000",
+            "1000",
+            "1100",
+            "0100",
+            "0010",
+            "1010",
+            "1110",
+            "0110",
+            "0011",
+            "1011",
+            "1100",
+            "0100",
+            "0010",
+            "1010",
+            "1100",
+            "0100",
+            "0011",
+            "1011",
+            "1001",
+            "0001",
+            "0111",
+            "1111",
+            "1101",
+            "0101",
+            "0110",
+            "1110",
+            "1011",
+            "0011",
+            "0001",
+            "1001",
+            "1100",
+            "0100",
+            "0011",
+            "1011",
+            "1100",
+            "0100",
+            "0010",
+            "1010"
+          ],
+          "icarus_witness_replay": {
+            "status": "confirmed",
+            "gold": "010",
+            "dut": "100"
+          }
+        },
+        "nominal_never_lowers.sv": {
+          "status": "counterexample",
+          "yosys_verdict": "SAT proof finished - model found: FAIL!",
+          "first_divergence_in_witness": {
+            "step": 6,
+            "cycle": 2,
+            "phase": "post_rise",
+            "inputs": "1001",
+            "gold": "100",
+            "dut": "010"
+          },
+          "input_trace_to_divergence": [
+            "0111",
+            "1111",
+            "1101",
+            "0101",
+            "0001",
+            "1001"
+          ],
+          "icarus_witness_replay": {
+            "status": "confirmed",
+            "gold": "100",
+            "dut": "010"
+          }
+        }
+      }
+    },
+    {
+      "family_id": "sequence_detector_0008",
+      "reference_sha256": "3b8252103998eb4eb0a90fcfafafb364a65918b238c675b87b1b2966a3a3906d",
+      "input_order_msb_first": [
+        "clk",
+        "rst",
+        "bit_in"
+      ],
+      "output_order_msb_first": [
+        "progress1",
+        "progress2",
+        "progress3",
+        "match"
+      ],
+      "references": {
+        "canonical_case.sv": {
+          "status": "proved_bounded",
+          "yosys_verdict": "SAT proof finished - no model found: SUCCESS!"
+        },
+        "onehot_case.sv": {
+          "status": "proved_bounded",
+          "yosys_verdict": "SAT proof finished - no model found: SUCCESS!"
+        },
+        "nested_if.sv": {
+          "status": "proved_bounded",
+          "yosys_verdict": "SAT proof finished - no model found: SUCCESS!"
+        },
+        "factored_flags.sv": {
+          "status": "proved_bounded",
+          "yosys_verdict": "SAT proof finished - no model found: SUCCESS!"
+        }
+      },
+      "mutants": {
+        "drop_t1.sv": {
+          "status": "counterexample",
+          "yosys_verdict": "SAT proof finished - model found: FAIL!",
+          "first_divergence_in_witness": {
+            "step": 6,
+            "cycle": 2,
+            "phase": "post_rise",
+            "inputs": "100",
+            "gold": "1000",
+            "dut": "0000"
+          },
+          "input_trace_to_divergence": [
+            "011",
+            "111",
+            "110",
+            "010",
+            "000",
+            "100"
+          ],
+          "icarus_witness_replay": {
+            "status": "confirmed",
+            "gold": "1000",
+            "dut": "0000"
+          }
+        },
+        "force_exit_t2.sv": {
+          "status": "counterexample",
+          "yosys_verdict": "SAT proof finished - model found: FAIL!",
+          "first_divergence_in_witness": {
+            "step": 26,
+            "cycle": 7,
+            "phase": "post_rise",
+            "inputs": "101",
+            "gold": "0000",
+            "dut": "1000"
+          },
+          "input_trace_to_divergence": [
+            "011",
+            "111",
+            "100",
+            "000",
+            "010",
+            "110",
+            "110",
+            "010",
+            "011",
+            "111",
+            "111",
+            "011",
+            "000",
+            "100",
+            "110",
+            "010",
+            "000",
+            "100",
+            "110",
+            "010",
+            "011",
+            "111",
+            "100",
+            "000",
+            "001",
+            "101"
+          ],
+          "icarus_witness_replay": {
+            "status": "confirmed",
+            "gold": "0000",
+            "dut": "1000"
+          }
+        },
+        "force_exit_t3.sv": {
+          "status": "counterexample",
+          "yosys_verdict": "SAT proof finished - model found: FAIL!",
+          "first_divergence_in_witness": {
+            "step": 14,
+            "cycle": 4,
+            "phase": "post_rise",
+            "inputs": "100",
+            "gold": "1000",
+            "dut": "0100"
+          },
+          "input_trace_to_divergence": [
+            "010",
+            "110",
+            "101",
+            "001",
+            "001",
+            "101",
+            "101",
+            "001",
+            "000",
+            "100",
+            "100",
+            "000",
+            "000",
+            "100"
+          ],
+          "icarus_witness_replay": {
+            "status": "confirmed",
+            "gold": "1000",
+            "dut": "0100"
+          }
+        }
+      }
+    },
+    {
+      "family_id": "timer_0007",
+      "reference_sha256": "6aea379eac4810ea9e52dab25f30d2443d61640d9fce2f95609f5a8065e16376",
+      "input_order_msb_first": [
+        "clk",
+        "rst",
+        "load",
+        "tick"
+      ],
+      "output_order_msb_first": [
+        "remaining",
+        "expired"
+      ],
+      "references": {
+        "canonical_next.sv": {
+          "status": "proved_bounded",
+          "yosys_verdict": "SAT proof finished - no model found: SUCCESS!"
+        },
+        "sequential_priority.sv": {
+          "status": "proved_bounded",
+          "yosys_verdict": "SAT proof finished - no model found: SUCCESS!"
+        },
+        "ternary_next.sv": {
+          "status": "proved_bounded",
+          "yosys_verdict": "SAT proof finished - no model found: SUCCESS!"
+        },
+        "function_update.sv": {
+          "status": "proved_bounded",
+          "yosys_verdict": "SAT proof finished - no model found: SUCCESS!"
+        }
+      },
+      "mutants": {
+        "count_without_tick.sv": {
+          "status": "counterexample",
+          "yosys_verdict": "SAT proof finished - model found: FAIL!",
+          "first_divergence_in_witness": {
+            "step": 26,
+            "cycle": 7,
+            "phase": "post_rise",
+            "inputs": "1000",
+            "gold": "1110",
+            "dut": "1100"
+          },
+          "input_trace_to_divergence": [
+            "0110",
+            "1110",
+            "1001",
+            "0001",
+            "0110",
+            "1110",
+            "1000",
+            "0000",
+            "0011",
+            "1011",
+            "1010",
+            "0010",
+            "0101",
+            "1101",
+            "1000",
+            "0000",
+            "0001",
+            "1001",
+            "1000",
+            "0000",
+            "0011",
+            "1011",
+            "1100",
+            "0100",
+            "0000",
+            "1000"
+          ],
+          "icarus_witness_replay": {
+            "status": "confirmed",
+            "gold": "1110",
+            "dut": "1100"
+          }
+        },
+        "ignore_load.sv": {
+          "status": "counterexample",
+          "yosys_verdict": "SAT proof finished - model found: FAIL!",
+          "first_divergence_in_witness": {
+            "step": 6,
+            "cycle": 2,
+            "phase": "post_rise",
+            "inputs": "1011",
+            "gold": "1110",
+            "dut": "0001"
+          },
+          "input_trace_to_divergence": [
+            "0100",
+            "1100",
+            "1000",
+            "0000",
+            "0011",
+            "1011"
+          ],
+          "icarus_witness_replay": {
+            "status": "confirmed",
+            "gold": "1110",
+            "dut": "0001"
+          }
+        },
+        "ignore_tick.sv": {
+          "status": "counterexample",
+          "yosys_verdict": "SAT proof finished - model found: FAIL!",
+          "first_divergence_in_witness": {
+            "step": 46,
+            "cycle": 12,
+            "phase": "post_rise",
+            "inputs": "1001",
+            "gold": "1100",
+            "dut": "1110"
+          },
+          "input_trace_to_divergence": [
+            "0100",
+            "1100",
+            "1110",
+            "0110",
+            "0100",
+            "1100",
+            "1000",
+            "0000",
+            "0010",
+            "1010",
+            "1101",
+            "0101",
+            "0100",
+            "1100",
+            "1001",
+            "0001",
+            "0010",
+            "1010",
+            "1001",
+            "0001",
+            "0100",
+            "1100",
+            "1110",
+            "0110",
+            "0000",
+            "1000",
+            "1100",
+            "0100",
+            "0000",
+            "1000",
+            "1001",
+            "0001",
+            "0000",
+            "1000",
+            "1001",
+            "0001",
+            "0110",
+            "1110",
+            "1001",
+            "0001",
+            "0010",
+            "1010",
+            "1100",
+            "0100",
+            "0001",
+            "1001"
+          ],
+          "icarus_witness_replay": {
+            "status": "confirmed",
+            "gold": "1100",
+            "dut": "1110"
+          }
+        }
+      }
+    }
+  ],
+  "reset_fixture": {
+    "input_order_msb_first": [
+      "clk",
+      "rst",
+      "d"
+    ],
+    "sync_vs_async": {
+      "status": "counterexample",
+      "yosys_verdict": "SAT proof finished - model found: FAIL!",
+      "first_divergence_in_witness": {
+        "step": 7,
+        "cycle": 2,
+        "phase": "high_drive",
+        "inputs": "110",
+        "gold": "1",
+        "dut": "0"
+      },
+      "input_trace_to_divergence": [
+        "010",
+        "110",
+        "100",
+        "000",
+        "001",
+        "101",
+        "110"
+      ],
+      "icarus_witness_replay": {
+        "status": "confirmed",
+        "gold": "1",
+        "dut": "0"
+      }
+    },
+    "equivalent_async_variants": {
+      "status": "proved_bounded",
+      "yosys_verdict": "SAT proof finished - no model found: SUCCESS!"
+    },
+    "passed": true
+  },
+  "references_counts": {
+    "proved_bounded": 48
+  },
+  "mutants_counts": {
+    "counterexample": 36
+  },
+  "confirmed_mutant_witnesses": 36
+}

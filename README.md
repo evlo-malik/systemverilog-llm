@@ -2,6 +2,24 @@
 
 This experiment asks two questions. Can a small adapter improve the functional correctness of a 7B code model on controller specifications? When several requests share a worked design, how much memory and first-token latency does reusing its attention keys and values save?
 
+## Measured results
+
+The adapted model passed **7 of 12** held-out Icarus tests. The frozen base passed **1 of 12**. Seven families improved and the tuned model lost the counter that the base had passed. In that case it assigned to a wire inside a procedural block, which Icarus rejected. Two other tuned generations reached the 768-token limit without completing a module. On the arbiter, the base asserted a grant before the first active clock edge. The tuned design delayed its first divergence until cycle 25. [Base outputs](results/evaluation-base.json) · [Tuned outputs](results/evaluation-tuned.json)
+
+A supplementary Yosys check allows inputs and reset to change between clock edges. It found a specific failure in the one base-model counter that passed the original simulation. When reset rose during the high phase of cycle seven, the reference held its count while the generated counter cleared immediately. Icarus reproduced this counterexample. Across all 12 tasks, **zero base designs and seven tuned designs passed both Icarus and the phase-aware 12-cycle proof**. Yosys alone proved eight tuned designs, including the counter that Icarus rejected at elaboration. [Phase-check base report](results/phase-evaluation-base.json) · [Phase-check tuned report](results/phase-evaluation-tuned.json)
+
+The adapter contains 360,448 trainable parameters. The native run completed all 72 updates. The largest kernel-reported process footprint observed during training was **8.01 GB** on a 24 GiB M4 Pro. The footprint monitor joined the run after training began and read the operating system's process-lifetime high-water counter every two seconds until exit. [Training log](results/training.log) · [Footprint samples](results/training-footprint.csv) · [Adapter](adapter)
+
+For a 724-token shared prefix, the following measurements cover four development prompts and three timing repetitions per prompt. The first-token timings below exclude tokenization. Retained size includes codec tables.
+
+| Prefix policy | Median first token | Median decode rate | Retained prefix | Mean body loss |
+| --- | ---: | ---: | ---: | ---: |
+| Recompute | 2,467 ms | 51.0 tokens/s | 0 MiB | 0.0371 |
+| Dense reuse | 638 ms | 52.1 tokens/s | 39.59 MiB | 0.0371 |
+| Three-bit reuse | 650 ms | 52.1 tokens/s | 7.80 MiB | 0.1217 |
+
+Dense reuse cut median first-token latency by 74% on this repeated-prefix workload. Three-bit storage reduced retained bytes by a factor of 5.08 compared with dense storage. All four 16-token continuations matched native greedy generation under each policy. Those short continuations mostly reproduce supplied interfaces. Scoring the subsequent implementation bodies showed that compression raised the mean negative log likelihood in nats per token, with equal weight per design. Decode throughput changed little because the runtime reconstructs the prefix before ordinary attention. These timings come from one machine and one workload. [Per-request timing and quality data](results/prefix.json)
+
 ## Model and task
 
 The base checkpoint is Qwen2.5-Coder-7B-Instruct in the MLX Community 4-bit conversion, with group size 64. Its original parameters stay frozen. MLX-LM trains rank-eight low-rank adapters on the query and value projections in the final four transformer blocks. The training configuration uses one pass over 72 examples, one example per update, and masks prompt tokens in the loss. The split has another 24 development families and 24 test families. The public model and data revisions and SHA-256 checks are in [prepare.py](prepare.py). [Qwen technical report](https://arxiv.org/abs/2409.12186) · [4-bit checkpoint](https://huggingface.co/mlx-community/Qwen2.5-Coder-7B-Instruct-4bit/tree/019cc73c45c770444708a6dd8690c66243cc5c80) · [MLX-LM](https://github.com/ml-explore/mlx-lm)
@@ -13,6 +31,8 @@ The examples derive from FNU Aditi's EquivSVA dataset, licensed under CC BY 4.0.
 The evaluation takes one eligible family per category in lexical order. Four official test families use reserved SystemVerilog words as unescaped port names in the reference and are ineligible. Both models get one greedy generation per selected family, with the same 768-token cap. Icarus Verilog checks the elaborated interface and runs differential cycle traces. Each bench drives every input word, holds inputs to exercise multi-cycle behavior, and then applies reproducible pseudorandom stimuli and resets. Outputs are checked before and after rising edges and after falling edges. Finite traces can miss behaviors, so the scores describe these tests. The evaluator preserves the raw generations and first counterexamples. [Evaluation code](evaluate.py) · [Reference and mutation controls](results/evaluation-controls.json)
 
 A separate Yosys SAT miter compares all primary outputs for the first 12 rising clock edges. It assumes defined initial register values, a synchronous reset on the first edge and freely varying defined inputs thereafter. The same checker found counterexamples for all 36 supplied mutants and verified all 48 reference variants within this bound. A bounded proof covers every input sequence under these assumptions during that horizon. [SAT check](bounded_check.py) · [Bounded controls](results/bounded-controls.json)
+
+The edge-only miter supports synchronous state elements. It marked every base generation unsupported because they included asynchronous reset flops. The supplementary check preserves that behavior with Yosys clk2fflogic, drives explicit low and high phases, then replays SAT counterexamples through Icarus. All 48 eligible reference variants passed and all 36 deliberately faulty variants yielded replayable counterexamples. [Supplementary checker](phase_check.py) · [Phase controls](results/phase-controls.json)
 
 ## Inference runtime
 
