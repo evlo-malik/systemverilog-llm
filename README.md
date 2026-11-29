@@ -12,6 +12,8 @@ The examples derive from FNU Aditi's EquivSVA dataset, licensed under CC BY 4.0.
 
 The evaluation takes one eligible family per category in lexical order. Four official test families use reserved SystemVerilog words as unescaped port names in the reference and are ineligible. Both models get one greedy generation per selected family, with the same 768-token cap. Icarus Verilog checks the elaborated interface and runs differential cycle traces. Each bench drives every input word, holds inputs to exercise multi-cycle behavior, and then applies reproducible pseudorandom stimuli and resets. Outputs are checked before and after rising edges and after falling edges. Finite traces can miss behaviors, so the scores describe these tests. The evaluator preserves the raw generations and first counterexamples. [Evaluation code](evaluate.py) · [Reference and mutation controls](results/evaluation-controls.json)
 
+A separate Yosys SAT miter compares all primary outputs for the first 12 rising clock edges. It assumes defined initial register values, a synchronous reset on the first edge and freely varying defined inputs thereafter. The same checker found counterexamples for all 36 supplied mutants and verified all 48 reference variants within this bound. A bounded proof covers every input sequence under these assumptions during that horizon. [SAT check](bounded_check.py) · [Bounded controls](results/bounded-controls.json)
+
 ## Inference runtime
 
 MLX-LM supplies the checkpoint loader, Qwen layers, attention kernels and incremental KV layout. The runtime in this project implements chunked prefill, greedy decoding, longest matching prefix lookup, a byte-limited least-recently-used snapshot store, and a JSON Lines batch runner that groups requests with common token prefixes. Requests extend independent copies of retained prefixes. Cache hits reprocess the suffix and the final prompt token. [Engine](engine.py) · [Cache](prefix_cache.py) · [Philip Kiely, Inference Engineering, chapter 5](https://www.baseten.co/inference-engineering/book/05-techniques/)
@@ -20,9 +22,11 @@ Two snapshot formats can be selected. Dense snapshots retain keys and values in 
 
 The performance benchmark uses four development requests with one shared worked training example. It interleaves cold-prefix, dense-hit and compressed-hit requests under a fixed randomized order, recording first-token and decoding times separately. A cold prefix means the model is already loaded and its kernels are warm. A cache hit assumes the prefix has already been computed. Priming times are recorded separately. Quality checks include native greedy generation and teacher-forced loss over implementation-body tokens after the supplied header. Retained bytes count tensor payload and codec tables. The process also consumes memory for model weights, active KV, reconstruction, temporary buffers and runtime metadata.
 
+A second benchmark replays 12 requests across four sessions. Each session shares two worked training designs and asks about three distinct development designs. It sweeps the same retained-memory budgets for the dense and compressed cache, records admissions and evictions, and includes miss costs in the timings. Its first-token latency includes tokenization. [Working-set sweep](working_set.py)
+
 ## Reproduce
 
-Use Python 3.13 on an Apple Silicon Mac and install Icarus Verilog (including vvp). From this directory:
+Use Python 3.13 on an Apple Silicon Mac and install Yosys and Icarus Verilog (including vvp). From this directory:
 
 ```sh
 python3.13 -m venv .venv

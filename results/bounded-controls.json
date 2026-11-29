@@ -1,0 +1,4118 @@
+{
+  "complete": true,
+  "mode": "controls",
+  "source_file": null,
+  "source_sha256": null,
+  "dataset_revision": "fe2158ac0ea3733e8696a2bd2a31025bab8ec60f",
+  "yosys_version": "Yosys 0.68+post (git sha1 c12172fbae8af5e20f6fb52e3d4e92d56ed587b6, Release, AppleClang clang++ 21.0.0.21000101)",
+  "rising_edges": 12,
+  "assumptions": "Arbitrary defined initial registers. Reset high at the first edge. Defined data inputs vary freely. Reset may vary freely after the first edge. Check every output at edges 1 through 12. Single positive-edge clock.",
+  "reserved_port_exclusions": {
+    "arbiter_0006": "reference uses a reserved SystemVerilog keyword as a bare port: ['release']",
+    "handshake_0010": "reference uses a reserved SystemVerilog keyword as a bare port: ['release']",
+    "protocol_controller_0006": "reference uses a reserved SystemVerilog keyword as a bare port: ['release']",
+    "rate_limiter_0006": "reference uses a reserved SystemVerilog keyword as a bare port: ['use']"
+  },
+  "cases": [
+    {
+      "family_id": "arbiter_0010",
+      "category": "arbiter",
+      "reference_sha256": "6204de66d435925cc434d83fdc7befb6239ab98eeed82b169095ad59adf5f4df",
+      "output_bit_order_msb_first": [
+        "grant0",
+        "grant1"
+      ],
+      "references": {
+        "canonical_case.sv": {
+          "status": "proved_bounded",
+          "yosys_verdict": "SAT proof finished - no model found: SUCCESS!"
+        },
+        "onehot_case.sv": {
+          "status": "proved_bounded",
+          "yosys_verdict": "SAT proof finished - no model found: SUCCESS!"
+        },
+        "nested_if.sv": {
+          "status": "proved_bounded",
+          "yosys_verdict": "SAT proof finished - no model found: SUCCESS!"
+        },
+        "factored_flags.sv": {
+          "status": "proved_bounded",
+          "yosys_verdict": "SAT proof finished - no model found: SUCCESS!"
+        }
+      },
+      "mutants": {
+        "drop_t1.sv": {
+          "status": "counterexample",
+          "yosys_verdict": "SAT proof finished - model found: FAIL!",
+          "first_different_edge_in_witness": 6,
+          "gold_output": "10",
+          "dut_output": "00",
+          "wavejson": {
+            "signal": [
+              {
+                "name": "rst",
+                "wave": "410101010.1.0."
+              },
+              {
+                "name": "req1",
+                "wave": "401..0.10.1010"
+              },
+              {
+                "name": "req0",
+                "wave": "40....10...1.0"
+              },
+              {
+                "name": "gold_output",
+                "wave": "4=.======....=",
+                "data": [
+                  "",
+                  "00",
+                  "01",
+                  "00",
+                  "01",
+                  "00",
+                  "10",
+                  "00",
+                  "10"
+                ]
+              },
+              {
+                "name": "equal_output",
+                "wave": "41.....01....0"
+              },
+              {
+                "name": "dut_output",
+                "wave": "4=.====.......",
+                "data": [
+                  "",
+                  "00",
+                  "01",
+                  "00",
+                  "01",
+                  "00"
+                ]
+              },
+              {
+                "name": "done",
+                "wave": "401..0.......1"
+              },
+              {
+                "name": "clk",
+                "wave": "40............"
+              },
+              {
+                "name": "u_gold.state",
+                "wave": "=4444444444444",
+                "data": [
+                  "00",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  ""
+                ]
+              },
+              {
+                "name": "u_dut.state",
+                "wave": "=4444444444444",
+                "data": [
+                  "11",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  ""
+                ]
+              }
+            ],
+            "config": {
+              "hscale": 0.5
+            }
+          }
+        },
+        "drop_t2.sv": {
+          "status": "counterexample",
+          "yosys_verdict": "SAT proof finished - model found: FAIL!",
+          "first_different_edge_in_witness": 2,
+          "gold_output": "01",
+          "dut_output": "00",
+          "wavejson": {
+            "signal": [
+              {
+                "name": "rst",
+                "wave": "410...10..1010"
+              },
+              {
+                "name": "req1",
+                "wave": "40101..0....10"
+              },
+              {
+                "name": "req0",
+                "wave": "40..1.0...1010"
+              },
+              {
+                "name": "gold_output",
+                "wave": "4=.=..==......",
+                "data": [
+                  "",
+                  "00",
+                  "01",
+                  "10",
+                  "00"
+                ]
+              },
+              {
+                "name": "equal_output",
+                "wave": "41.0...1......"
+              },
+              {
+                "name": "dut_output",
+                "wave": "4=...===......",
+                "data": [
+                  "",
+                  "00",
+                  "10",
+                  "01",
+                  "00"
+                ]
+              },
+              {
+                "name": "done",
+                "wave": "410..1.0...1.."
+              },
+              {
+                "name": "clk",
+                "wave": "40............"
+              },
+              {
+                "name": "u_gold.state",
+                "wave": "=4444444444444",
+                "data": [
+                  "00",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  ""
+                ]
+              },
+              {
+                "name": "u_dut.state",
+                "wave": "=4444444444444",
+                "data": [
+                  "11",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  ""
+                ]
+              }
+            ],
+            "config": {
+              "hscale": 0.5
+            }
+          }
+        },
+        "force_exit_t3.sv": {
+          "status": "counterexample",
+          "yosys_verdict": "SAT proof finished - model found: FAIL!",
+          "first_different_edge_in_witness": 2,
+          "gold_output": "00",
+          "dut_output": "10",
+          "wavejson": {
+            "signal": [
+              {
+                "name": "rst",
+                "wave": "410.10..10.1.."
+              },
+              {
+                "name": "req1",
+                "wave": "40.1.01.0....."
+              },
+              {
+                "name": "req0",
+                "wave": "41010...10...."
+              },
+              {
+                "name": "gold_output",
+                "wave": "4==.==.=.=....",
+                "data": [
+                  "",
+                  "10",
+                  "00",
+                  "10",
+                  "00",
+                  "01",
+                  "00"
+                ]
+              },
+              {
+                "name": "equal_output",
+                "wave": "4010.101..01.."
+              },
+              {
+                "name": "dut_output",
+                "wave": "4=.=====.===..",
+                "data": [
+                  "",
+                  "00",
+                  "10",
+                  "01",
+                  "00",
+                  "10",
+                  "01",
+                  "00",
+                  "10",
+                  "00"
+                ]
+              },
+              {
+                "name": "done",
+                "wave": "4101.01.01...."
+              },
+              {
+                "name": "clk",
+                "wave": "40............"
+              },
+              {
+                "name": "u_gold.state",
+                "wave": "=4444444444444",
+                "data": [
+                  "01",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  ""
+                ]
+              },
+              {
+                "name": "u_dut.state",
+                "wave": "=4444444444444",
+                "data": [
+                  "00",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  ""
+                ]
+              }
+            ],
+            "config": {
+              "hscale": 0.5
+            }
+          }
+        }
+      }
+    },
+    {
+      "family_id": "counter_0006",
+      "category": "counter",
+      "reference_sha256": "ed4c31dca888c155e8609a888364340d491cd2cf1ef9b302d1c160f34d674e59",
+      "output_bit_order_msb_first": [
+        "count",
+        "terminal"
+      ],
+      "references": {
+        "canonical_next.sv": {
+          "status": "proved_bounded",
+          "yosys_verdict": "SAT proof finished - no model found: SUCCESS!"
+        },
+        "sequential_priority.sv": {
+          "status": "proved_bounded",
+          "yosys_verdict": "SAT proof finished - no model found: SUCCESS!"
+        },
+        "ternary_next.sv": {
+          "status": "proved_bounded",
+          "yosys_verdict": "SAT proof finished - no model found: SUCCESS!"
+        },
+        "function_update.sv": {
+          "status": "proved_bounded",
+          "yosys_verdict": "SAT proof finished - no model found: SUCCESS!"
+        }
+      },
+      "mutants": {
+        "fail_wrap.sv": {
+          "status": "counterexample",
+          "yosys_verdict": "SAT proof finished - model found: FAIL!",
+          "first_different_edge_in_witness": 7,
+          "gold_output": "0000",
+          "dut_output": "1011",
+          "wavejson": {
+            "signal": [
+              {
+                "name": "rst",
+                "wave": "410.....10101."
+              },
+              {
+                "name": "gold_output",
+                "wave": "4=.======.==..",
+                "data": [
+                  "",
+                  "0000",
+                  "0010",
+                  "0100",
+                  "0110",
+                  "1000",
+                  "1011",
+                  "0000",
+                  "0010",
+                  "0000"
+                ]
+              },
+              {
+                "name": "equal_output",
+                "wave": "41......01...."
+              },
+              {
+                "name": "enable",
+                "wave": "401.....01.01."
+              },
+              {
+                "name": "dut_output",
+                "wave": "4=.=====.===..",
+                "data": [
+                  "",
+                  "0000",
+                  "0010",
+                  "0100",
+                  "0110",
+                  "1000",
+                  "1011",
+                  "0000",
+                  "0010",
+                  "0000"
+                ]
+              },
+              {
+                "name": "clk",
+                "wave": "40............"
+              },
+              {
+                "name": "clear",
+                "wave": "410..........."
+              },
+              {
+                "name": "u_gold.count",
+                "wave": "=4444444444444",
+                "data": [
+                  "000",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  ""
+                ]
+              },
+              {
+                "name": "u_dut.count",
+                "wave": "=4444444444444",
+                "data": [
+                  "000",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  ""
+                ]
+              }
+            ],
+            "config": {
+              "hscale": 1.0
+            }
+          }
+        },
+        "ignore_clear.sv": {
+          "status": "counterexample",
+          "yosys_verdict": "SAT proof finished - model found: FAIL!",
+          "first_different_edge_in_witness": 5,
+          "gold_output": "0000",
+          "dut_output": "0010",
+          "wavejson": {
+            "signal": [
+              {
+                "name": "rst",
+                "wave": "41..0.10......"
+              },
+              {
+                "name": "gold_output",
+                "wave": "4==..==.......",
+                "data": [
+                  "",
+                  "1011",
+                  "0000",
+                  "0010",
+                  "0000"
+                ]
+              },
+              {
+                "name": "equal_output",
+                "wave": "41....01......"
+              },
+              {
+                "name": "enable",
+                "wave": "41....0......."
+              },
+              {
+                "name": "dut_output",
+                "wave": "4==..=.=......",
+                "data": [
+                  "",
+                  "1011",
+                  "0000",
+                  "0010",
+                  "0000"
+                ]
+              },
+              {
+                "name": "clk",
+                "wave": "40............"
+              },
+              {
+                "name": "clear",
+                "wave": "40...10......."
+              },
+              {
+                "name": "u_gold.count",
+                "wave": "=4444444444444",
+                "data": [
+                  "101",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  ""
+                ]
+              },
+              {
+                "name": "u_dut.count",
+                "wave": "=4444444444444",
+                "data": [
+                  "101",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  ""
+                ]
+              }
+            ],
+            "config": {
+              "hscale": 1.0
+            }
+          }
+        },
+        "ignore_enable.sv": {
+          "status": "counterexample",
+          "yosys_verdict": "SAT proof finished - model found: FAIL!",
+          "first_different_edge_in_witness": 2,
+          "gold_output": "0000",
+          "dut_output": "0010",
+          "wavejson": {
+            "signal": [
+              {
+                "name": "rst",
+                "wave": "410..........."
+              },
+              {
+                "name": "gold_output",
+                "wave": "4=............",
+                "data": [
+                  "",
+                  "0000"
+                ]
+              },
+              {
+                "name": "equal_output",
+                "wave": "41.01........."
+              },
+              {
+                "name": "enable",
+                "wave": "40............"
+              },
+              {
+                "name": "dut_output",
+                "wave": "4=.==.........",
+                "data": [
+                  "",
+                  "0000",
+                  "0010",
+                  "0000"
+                ]
+              },
+              {
+                "name": "clk",
+                "wave": "40............"
+              },
+              {
+                "name": "clear",
+                "wave": "4101.........."
+              },
+              {
+                "name": "u_gold.count",
+                "wave": "=4444444444444",
+                "data": [
+                  "000",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  ""
+                ]
+              },
+              {
+                "name": "u_dut.count",
+                "wave": "=4444444444444",
+                "data": [
+                  "000",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  ""
+                ]
+              }
+            ],
+            "config": {
+              "hscale": 1.0
+            }
+          }
+        }
+      }
+    },
+    {
+      "family_id": "fifo_0008",
+      "category": "fifo_control",
+      "reference_sha256": "3947a4e0653a09000af67d81e1a0fa9e918ff42404866a0fd5d0695099cf1a72",
+      "output_bit_order_msb_first": [
+        "dout",
+        "valid",
+        "ready"
+      ],
+      "references": {
+        "canonical_next.sv": {
+          "status": "proved_bounded",
+          "yosys_verdict": "SAT proof finished - no model found: SUCCESS!"
+        },
+        "sequential_priority.sv": {
+          "status": "proved_bounded",
+          "yosys_verdict": "SAT proof finished - no model found: SUCCESS!"
+        },
+        "ternary_next.sv": {
+          "status": "proved_bounded",
+          "yosys_verdict": "SAT proof finished - no model found: SUCCESS!"
+        },
+        "function_update.sv": {
+          "status": "proved_bounded",
+          "yosys_verdict": "SAT proof finished - no model found: SUCCESS!"
+        }
+      },
+      "mutants": {
+        "ignore_flush.sv": {
+          "status": "counterexample",
+          "yosys_verdict": "SAT proof finished - model found: FAIL!",
+          "first_different_edge_in_witness": 3,
+          "gold_output": "00001",
+          "dut_output": "00010",
+          "wavejson": {
+            "signal": [
+              {
+                "name": "rst",
+                "wave": "410..........."
+              },
+              {
+                "name": "push",
+                "wave": "401...0.10.1.0"
+              },
+              {
+                "name": "pop",
+                "wave": "40...1010.101."
+              },
+              {
+                "name": "gold_output",
+                "wave": "4======..==.==",
+                "data": [
+                  "",
+                  "01010",
+                  "00001",
+                  "00011",
+                  "00001",
+                  "11011",
+                  "11001",
+                  "11111",
+                  "11101",
+                  "10111",
+                  "00011"
+                ]
+              },
+              {
+                "name": "flush",
+                "wave": "40.1010101.0.."
+              },
+              {
+                "name": "equal_output",
+                "wave": "401.0........1"
+              },
+              {
+                "name": "dut_output",
+                "wave": "4=========.==.",
+                "data": [
+                  "",
+                  "00010",
+                  "00001",
+                  "00011",
+                  "00010",
+                  "00011",
+                  "00010",
+                  "00011",
+                  "00010",
+                  "00011",
+                  "00010",
+                  "00011"
+                ]
+              },
+              {
+                "name": "din",
+                "wave": "4=.=.=..==.==.",
+                "data": [
+                  "",
+                  "000",
+                  "110",
+                  "000",
+                  "111",
+                  "000",
+                  "101",
+                  "000"
+                ]
+              },
+              {
+                "name": "clk",
+                "wave": "40............"
+              },
+              {
+                "name": "u_gold.valid",
+                "wave": "14444444444444"
+              },
+              {
+                "name": "u_gold.dout",
+                "wave": "=4444444444444",
+                "data": [
+                  "010",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  ""
+                ]
+              },
+              {
+                "name": "u_dut.valid",
+                "wave": "14444444444444"
+              },
+              {
+                "name": "u_dut.dout",
+                "wave": "=4444444444444",
+                "data": [
+                  "000",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  ""
+                ]
+              }
+            ],
+            "config": {
+              "hscale": 1.25
+            }
+          }
+        },
+        "overwrite_full.sv": {
+          "status": "counterexample",
+          "yosys_verdict": "SAT proof finished - model found: FAIL!",
+          "first_different_edge_in_witness": 3,
+          "gold_output": "10110",
+          "dut_output": "00010",
+          "wavejson": {
+            "signal": [
+              {
+                "name": "rst",
+                "wave": "410..........."
+              },
+              {
+                "name": "push",
+                "wave": "401.0.......10"
+              },
+              {
+                "name": "pop",
+                "wave": "40..........1."
+              },
+              {
+                "name": "gold_output",
+                "wave": "4===........==",
+                "data": [
+                  "",
+                  "00010",
+                  "00001",
+                  "10110",
+                  "10111",
+                  "00011"
+                ]
+              },
+              {
+                "name": "flush",
+                "wave": "40............"
+              },
+              {
+                "name": "equal_output",
+                "wave": "401.0........1"
+              },
+              {
+                "name": "dut_output",
+                "wave": "4=.==.......=.",
+                "data": [
+                  "",
+                  "00001",
+                  "10110",
+                  "00010",
+                  "00011"
+                ]
+              },
+              {
+                "name": "din",
+                "wave": "4===.=......=.",
+                "data": [
+                  "",
+                  "000",
+                  "101",
+                  "000",
+                  "101",
+                  "000"
+                ]
+              },
+              {
+                "name": "clk",
+                "wave": "40............"
+              },
+              {
+                "name": "u_gold.valid",
+                "wave": "14444444444444"
+              },
+              {
+                "name": "u_gold.dout",
+                "wave": "=4444444444444",
+                "data": [
+                  "000",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  ""
+                ]
+              },
+              {
+                "name": "u_dut.valid",
+                "wave": "04444444444444"
+              },
+              {
+                "name": "u_dut.dout",
+                "wave": "=4444444444444",
+                "data": [
+                  "000",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  ""
+                ]
+              }
+            ],
+            "config": {
+              "hscale": 1.25
+            }
+          }
+        },
+        "push_changes_data_during_flush.sv": {
+          "status": "counterexample",
+          "yosys_verdict": "SAT proof finished - model found: FAIL!",
+          "first_different_edge_in_witness": 10,
+          "gold_output": "00001",
+          "dut_output": "00101",
+          "wavejson": {
+            "signal": [
+              {
+                "name": "rst",
+                "wave": "41010........."
+              },
+              {
+                "name": "push",
+                "wave": "4010.1..0.1010"
+              },
+              {
+                "name": "pop",
+                "wave": "40.10.....101."
+              },
+              {
+                "name": "gold_output",
+                "wave": "4====.=...==.=",
+                "data": [
+                  "",
+                  "01010",
+                  "00001",
+                  "10011",
+                  "00001",
+                  "00010",
+                  "00011",
+                  "00001",
+                  "00011"
+                ]
+              },
+              {
+                "name": "flush",
+                "wave": "40.10.....10.."
+              },
+              {
+                "name": "equal_output",
+                "wave": "401........0.1"
+              },
+              {
+                "name": "dut_output",
+                "wave": "4====.=...==.=",
+                "data": [
+                  "",
+                  "10010",
+                  "00001",
+                  "10011",
+                  "00001",
+                  "00010",
+                  "00011",
+                  "00101",
+                  "00011"
+                ]
+              },
+              {
+                "name": "din",
+                "wave": "4======.=.=.=.",
+                "data": [
+                  "",
+                  "000",
+                  "100",
+                  "000",
+                  "001",
+                  "000",
+                  "001",
+                  "000",
+                  "001",
+                  "000"
+                ]
+              },
+              {
+                "name": "clk",
+                "wave": "40............"
+              },
+              {
+                "name": "u_gold.valid",
+                "wave": "14444444444444"
+              },
+              {
+                "name": "u_gold.dout",
+                "wave": "=4444444444444",
+                "data": [
+                  "010",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  ""
+                ]
+              },
+              {
+                "name": "u_dut.valid",
+                "wave": "14444444444444"
+              },
+              {
+                "name": "u_dut.dout",
+                "wave": "=4444444444444",
+                "data": [
+                  "100",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  ""
+                ]
+              }
+            ],
+            "config": {
+              "hscale": 1.25
+            }
+          }
+        }
+      }
+    },
+    {
+      "family_id": "handshake_0009",
+      "category": "handshake",
+      "reference_sha256": "b08b2b96d68fc1bd46d92923f67b4baaf932ba7b0919f3c627afd1a622f7deae",
+      "output_bit_order_msb_first": [
+        "valid",
+        "cancelled",
+        "done"
+      ],
+      "references": {
+        "canonical_case.sv": {
+          "status": "proved_bounded",
+          "yosys_verdict": "SAT proof finished - no model found: SUCCESS!"
+        },
+        "onehot_case.sv": {
+          "status": "proved_bounded",
+          "yosys_verdict": "SAT proof finished - no model found: SUCCESS!"
+        },
+        "nested_if.sv": {
+          "status": "proved_bounded",
+          "yosys_verdict": "SAT proof finished - no model found: SUCCESS!"
+        },
+        "factored_flags.sv": {
+          "status": "proved_bounded",
+          "yosys_verdict": "SAT proof finished - no model found: SUCCESS!"
+        }
+      },
+      "mutants": {
+        "drop_t1.sv": {
+          "status": "counterexample",
+          "yosys_verdict": "SAT proof finished - model found: FAIL!",
+          "first_different_edge_in_witness": 2,
+          "gold_output": "100",
+          "dut_output": "000",
+          "wavejson": {
+            "signal": [
+              {
+                "name": "start",
+                "wave": "4010.........."
+              },
+              {
+                "name": "rst",
+                "wave": "410..........."
+              },
+              {
+                "name": "ready",
+                "wave": "40............"
+              },
+              {
+                "name": "gold_output",
+                "wave": "4===.....==...",
+                "data": [
+                  "",
+                  "010",
+                  "000",
+                  "100",
+                  "010",
+                  "000"
+                ]
+              },
+              {
+                "name": "equal_output",
+                "wave": "4010......1..."
+              },
+              {
+                "name": "dut_output",
+                "wave": "4==...........",
+                "data": [
+                  "",
+                  "100",
+                  "000"
+                ]
+              },
+              {
+                "name": "clk",
+                "wave": "40............"
+              },
+              {
+                "name": "cancel",
+                "wave": "40......10...."
+              },
+              {
+                "name": "u_gold.state",
+                "wave": "=4444444444444",
+                "data": [
+                  "10",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  ""
+                ]
+              },
+              {
+                "name": "u_dut.state",
+                "wave": "=4444444444444",
+                "data": [
+                  "01",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  ""
+                ]
+              }
+            ],
+            "config": {
+              "hscale": 0.75
+            }
+          }
+        },
+        "drop_t3.sv": {
+          "status": "counterexample",
+          "yosys_verdict": "SAT proof finished - model found: FAIL!",
+          "first_different_edge_in_witness": 3,
+          "gold_output": "010",
+          "dut_output": "100",
+          "wavejson": {
+            "signal": [
+              {
+                "name": "start",
+                "wave": "401.0........."
+              },
+              {
+                "name": "rst",
+                "wave": "410..........."
+              },
+              {
+                "name": "ready",
+                "wave": "40........10.."
+              },
+              {
+                "name": "gold_output",
+                "wave": "4=.===........",
+                "data": [
+                  "",
+                  "000",
+                  "100",
+                  "010",
+                  "000"
+                ]
+              },
+              {
+                "name": "equal_output",
+                "wave": "401.0.......1."
+              },
+              {
+                "name": "dut_output",
+                "wave": "4===.......==.",
+                "data": [
+                  "",
+                  "100",
+                  "000",
+                  "100",
+                  "001",
+                  "000"
+                ]
+              },
+              {
+                "name": "clk",
+                "wave": "40............"
+              },
+              {
+                "name": "cancel",
+                "wave": "40.10........."
+              },
+              {
+                "name": "u_gold.state",
+                "wave": "=4444444444444",
+                "data": [
+                  "00",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  ""
+                ]
+              },
+              {
+                "name": "u_dut.state",
+                "wave": "=4444444444444",
+                "data": [
+                  "01",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  ""
+                ]
+              }
+            ],
+            "config": {
+              "hscale": 0.75
+            }
+          }
+        },
+        "force_exit_t2.sv": {
+          "status": "counterexample",
+          "yosys_verdict": "SAT proof finished - model found: FAIL!",
+          "first_different_edge_in_witness": 2,
+          "gold_output": "000",
+          "dut_output": "100",
+          "wavejson": {
+            "signal": [
+              {
+                "name": "start",
+                "wave": "40.10........."
+              },
+              {
+                "name": "rst",
+                "wave": "410...10.10101"
+              },
+              {
+                "name": "ready",
+                "wave": "40.10........."
+              },
+              {
+                "name": "gold_output",
+                "wave": "4=..===.......",
+                "data": [
+                  "",
+                  "000",
+                  "100",
+                  "010",
+                  "000"
+                ]
+              },
+              {
+                "name": "equal_output",
+                "wave": "4010...10.1010"
+              },
+              {
+                "name": "dut_output",
+                "wave": "4========.====",
+                "data": [
+                  "",
+                  "010",
+                  "000",
+                  "100",
+                  "001",
+                  "000",
+                  "100",
+                  "000",
+                  "100",
+                  "000",
+                  "100",
+                  "000",
+                  "100"
+                ]
+              },
+              {
+                "name": "clk",
+                "wave": "40............"
+              },
+              {
+                "name": "cancel",
+                "wave": "40..10........"
+              },
+              {
+                "name": "u_gold.state",
+                "wave": "=4444444444444",
+                "data": [
+                  "00",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  ""
+                ]
+              },
+              {
+                "name": "u_dut.state",
+                "wave": "=4444444444444",
+                "data": [
+                  "10",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  ""
+                ]
+              }
+            ],
+            "config": {
+              "hscale": 0.75
+            }
+          }
+        }
+      }
+    },
+    {
+      "family_id": "interrupt_0007",
+      "category": "interrupt_control",
+      "reference_sha256": "d2d1745aa2f38df914bc1500652a8417b9b1f4da63eee4c6525ae288047eb02b",
+      "output_bit_order_msb_first": [
+        "pending",
+        "held_masked",
+        "servicing"
+      ],
+      "references": {
+        "canonical_case.sv": {
+          "status": "proved_bounded",
+          "yosys_verdict": "SAT proof finished - no model found: SUCCESS!"
+        },
+        "onehot_case.sv": {
+          "status": "proved_bounded",
+          "yosys_verdict": "SAT proof finished - no model found: SUCCESS!"
+        },
+        "nested_if.sv": {
+          "status": "proved_bounded",
+          "yosys_verdict": "SAT proof finished - no model found: SUCCESS!"
+        },
+        "factored_flags.sv": {
+          "status": "proved_bounded",
+          "yosys_verdict": "SAT proof finished - no model found: SUCCESS!"
+        }
+      },
+      "mutants": {
+        "ignore_ack.sv": {
+          "status": "counterexample",
+          "yosys_verdict": "SAT proof finished - model found: FAIL!",
+          "first_different_edge_in_witness": 3,
+          "gold_output": "001",
+          "dut_output": "100",
+          "wavejson": {
+            "signal": [
+              {
+                "name": "rst",
+                "wave": "410.......10.."
+              },
+              {
+                "name": "mask",
+                "wave": "40...1....0..."
+              },
+              {
+                "name": "irq",
+                "wave": "401.0........."
+              },
+              {
+                "name": "gold_output",
+                "wave": "4=====........",
+                "data": [
+                  "",
+                  "100",
+                  "000",
+                  "100",
+                  "001",
+                  "000"
+                ]
+              },
+              {
+                "name": "equal_output",
+                "wave": "401.0......1.."
+              },
+              {
+                "name": "dut_output",
+                "wave": "4=.=..=....=..",
+                "data": [
+                  "",
+                  "000",
+                  "100",
+                  "010",
+                  "000"
+                ]
+              },
+              {
+                "name": "clk",
+                "wave": "40............"
+              },
+              {
+                "name": "ack",
+                "wave": "40.10........."
+              },
+              {
+                "name": "u_gold.state",
+                "wave": "=4444444444444",
+                "data": [
+                  "01",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  ""
+                ]
+              },
+              {
+                "name": "u_dut.state",
+                "wave": "=4444444444444",
+                "data": [
+                  "00",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  ""
+                ]
+              }
+            ],
+            "config": {
+              "hscale": 0.75
+            }
+          }
+        },
+        "ignore_mask_pending.sv": {
+          "status": "counterexample",
+          "yosys_verdict": "SAT proof finished - model found: FAIL!",
+          "first_different_edge_in_witness": 4,
+          "gold_output": "010",
+          "dut_output": "100",
+          "wavejson": {
+            "signal": [
+              {
+                "name": "rst",
+                "wave": "41.0.........."
+              },
+              {
+                "name": "mask",
+                "wave": "410.10........"
+              },
+              {
+                "name": "irq",
+                "wave": "401.0.1..0.10."
+              },
+              {
+                "name": "gold_output",
+                "wave": "4==.======.==.",
+                "data": [
+                  "",
+                  "100",
+                  "000",
+                  "100",
+                  "010",
+                  "100",
+                  "001",
+                  "000",
+                  "100",
+                  "001",
+                  "000"
+                ]
+              },
+              {
+                "name": "equal_output",
+                "wave": "401..0........"
+              },
+              {
+                "name": "dut_output",
+                "wave": "4==.=.=====.==",
+                "data": [
+                  "",
+                  "010",
+                  "000",
+                  "100",
+                  "001",
+                  "000",
+                  "100",
+                  "001",
+                  "000",
+                  "100",
+                  "001"
+                ]
+              },
+              {
+                "name": "clk",
+                "wave": "40............"
+              },
+              {
+                "name": "ack",
+                "wave": "40...1...01010"
+              },
+              {
+                "name": "u_gold.state",
+                "wave": "=4444444444444",
+                "data": [
+                  "01",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  ""
+                ]
+              },
+              {
+                "name": "u_dut.state",
+                "wave": "=4444444444444",
+                "data": [
+                  "10",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  ""
+                ]
+              }
+            ],
+            "config": {
+              "hscale": 0.75
+            }
+          }
+        },
+        "never_unmask.sv": {
+          "status": "counterexample",
+          "yosys_verdict": "SAT proof finished - model found: FAIL!",
+          "first_different_edge_in_witness": 12,
+          "gold_output": "100",
+          "dut_output": "010",
+          "wavejson": {
+            "signal": [
+              {
+                "name": "rst",
+                "wave": "410..10.10...."
+              },
+              {
+                "name": "mask",
+                "wave": "40...10....10."
+              },
+              {
+                "name": "irq",
+                "wave": "401.01.......0"
+              },
+              {
+                "name": "gold_output",
+                "wave": "4===..==.==.==",
+                "data": [
+                  "",
+                  "001",
+                  "000",
+                  "100",
+                  "000",
+                  "100",
+                  "000",
+                  "100",
+                  "010",
+                  "100"
+                ]
+              },
+              {
+                "name": "equal_output",
+                "wave": "41...........0"
+              },
+              {
+                "name": "dut_output",
+                "wave": "4===..==.==.=.",
+                "data": [
+                  "",
+                  "001",
+                  "000",
+                  "100",
+                  "000",
+                  "100",
+                  "000",
+                  "100",
+                  "010"
+                ]
+              },
+              {
+                "name": "clk",
+                "wave": "40............"
+              },
+              {
+                "name": "ack",
+                "wave": "40............"
+              },
+              {
+                "name": "u_gold.state",
+                "wave": "=4444444444444",
+                "data": [
+                  "11",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  ""
+                ]
+              },
+              {
+                "name": "u_dut.state",
+                "wave": "=4444444444444",
+                "data": [
+                  "11",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  ""
+                ]
+              }
+            ],
+            "config": {
+              "hscale": 0.75
+            }
+          }
+        }
+      }
+    },
+    {
+      "family_id": "mode_controller_0006",
+      "category": "mode_controller",
+      "reference_sha256": "8347f51e2fbe2aa6032c5b7df7cb812da8f21beb1310c6f52eef42db365ff169",
+      "output_bit_order_msb_first": [
+        "locked",
+        "ready",
+        "active"
+      ],
+      "references": {
+        "canonical_case.sv": {
+          "status": "proved_bounded",
+          "yosys_verdict": "SAT proof finished - no model found: SUCCESS!"
+        },
+        "onehot_case.sv": {
+          "status": "proved_bounded",
+          "yosys_verdict": "SAT proof finished - no model found: SUCCESS!"
+        },
+        "nested_if.sv": {
+          "status": "proved_bounded",
+          "yosys_verdict": "SAT proof finished - no model found: SUCCESS!"
+        },
+        "factored_flags.sv": {
+          "status": "proved_bounded",
+          "yosys_verdict": "SAT proof finished - no model found: SUCCESS!"
+        }
+      },
+      "mutants": {
+        "drop_t1.sv": {
+          "status": "counterexample",
+          "yosys_verdict": "SAT proof finished - model found: FAIL!",
+          "first_different_edge_in_witness": 2,
+          "gold_output": "010",
+          "dut_output": "100",
+          "wavejson": {
+            "signal": [
+              {
+                "name": "unlock",
+                "wave": "4010.........."
+              },
+              {
+                "name": "rst",
+                "wave": "410..........."
+              },
+              {
+                "name": "operate",
+                "wave": "401.........0."
+              },
+              {
+                "name": "lock",
+                "wave": "4010........10"
+              },
+              {
+                "name": "gold_output",
+                "wave": "4====........=",
+                "data": [
+                  "",
+                  "000",
+                  "100",
+                  "010",
+                  "001",
+                  "100"
+                ]
+              },
+              {
+                "name": "equal_output",
+                "wave": "41.0.........1"
+              },
+              {
+                "name": "dut_output",
+                "wave": "4==...........",
+                "data": [
+                  "",
+                  "000",
+                  "100"
+                ]
+              },
+              {
+                "name": "clk",
+                "wave": "40............"
+              },
+              {
+                "name": "u_gold.state",
+                "wave": "=4444444444444",
+                "data": [
+                  "11",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  ""
+                ]
+              },
+              {
+                "name": "u_dut.state",
+                "wave": "=4444444444444",
+                "data": [
+                  "11",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  ""
+                ]
+              }
+            ],
+            "config": {
+              "hscale": 0.75
+            }
+          }
+        },
+        "drop_t3.sv": {
+          "status": "counterexample",
+          "yosys_verdict": "SAT proof finished - model found: FAIL!",
+          "first_different_edge_in_witness": 3,
+          "gold_output": "100",
+          "dut_output": "010",
+          "wavejson": {
+            "signal": [
+              {
+                "name": "unlock",
+                "wave": "4010.........."
+              },
+              {
+                "name": "rst",
+                "wave": "410..........."
+              },
+              {
+                "name": "operate",
+                "wave": "401....0....10"
+              },
+              {
+                "name": "lock",
+                "wave": "40.10...1...01"
+              },
+              {
+                "name": "gold_output",
+                "wave": "4=.==.........",
+                "data": [
+                  "",
+                  "100",
+                  "010",
+                  "100"
+                ]
+              },
+              {
+                "name": "equal_output",
+                "wave": "41..0........."
+              },
+              {
+                "name": "dut_output",
+                "wave": "4=.=.=..=....=",
+                "data": [
+                  "",
+                  "100",
+                  "010",
+                  "001",
+                  "010",
+                  "001"
+                ]
+              },
+              {
+                "name": "clk",
+                "wave": "40............"
+              },
+              {
+                "name": "u_gold.state",
+                "wave": "=4444444444444",
+                "data": [
+                  "00",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  ""
+                ]
+              },
+              {
+                "name": "u_dut.state",
+                "wave": "=4444444444444",
+                "data": [
+                  "00",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  ""
+                ]
+              }
+            ],
+            "config": {
+              "hscale": 0.75
+            }
+          }
+        },
+        "force_exit_t2.sv": {
+          "status": "counterexample",
+          "yosys_verdict": "SAT proof finished - model found: FAIL!",
+          "first_different_edge_in_witness": 4,
+          "gold_output": "100",
+          "dut_output": "010",
+          "wavejson": {
+            "signal": [
+              {
+                "name": "unlock",
+                "wave": "40............"
+              },
+              {
+                "name": "rst",
+                "wave": "41..0........."
+              },
+              {
+                "name": "operate",
+                "wave": "401.........0."
+              },
+              {
+                "name": "lock",
+                "wave": "41.010........"
+              },
+              {
+                "name": "gold_output",
+                "wave": "4=............",
+                "data": [
+                  "",
+                  "100"
+                ]
+              },
+              {
+                "name": "equal_output",
+                "wave": "401..0........"
+              },
+              {
+                "name": "dut_output",
+                "wave": "4==..==......=",
+                "data": [
+                  "",
+                  "001",
+                  "100",
+                  "010",
+                  "001",
+                  "010"
+                ]
+              },
+              {
+                "name": "clk",
+                "wave": "40............"
+              },
+              {
+                "name": "u_gold.state",
+                "wave": "=4444444444444",
+                "data": [
+                  "00",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  ""
+                ]
+              },
+              {
+                "name": "u_dut.state",
+                "wave": "=4444444444444",
+                "data": [
+                  "10",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  ""
+                ]
+              }
+            ],
+            "config": {
+              "hscale": 0.75
+            }
+          }
+        }
+      }
+    },
+    {
+      "family_id": "protocol_controller_0010",
+      "category": "protocol_controller",
+      "reference_sha256": "b5ef1c70fdf582a4b0350239dcc3000db3133ace1d62a47ef1af6cad73684674",
+      "output_bit_order_msb_first": [
+        "running",
+        "draining",
+        "stopped"
+      ],
+      "references": {
+        "canonical_case.sv": {
+          "status": "proved_bounded",
+          "yosys_verdict": "SAT proof finished - no model found: SUCCESS!"
+        },
+        "onehot_case.sv": {
+          "status": "proved_bounded",
+          "yosys_verdict": "SAT proof finished - no model found: SUCCESS!"
+        },
+        "nested_if.sv": {
+          "status": "proved_bounded",
+          "yosys_verdict": "SAT proof finished - no model found: SUCCESS!"
+        },
+        "factored_flags.sv": {
+          "status": "proved_bounded",
+          "yosys_verdict": "SAT proof finished - no model found: SUCCESS!"
+        }
+      },
+      "mutants": {
+        "drop_t1.sv": {
+          "status": "counterexample",
+          "yosys_verdict": "SAT proof finished - model found: FAIL!",
+          "first_different_edge_in_witness": 2,
+          "gold_output": "100",
+          "dut_output": "001",
+          "wavejson": {
+            "signal": [
+              {
+                "name": "rst",
+                "wave": "410..........."
+              },
+              {
+                "name": "quiesce",
+                "wave": "40.10........."
+              },
+              {
+                "name": "idle_seen",
+                "wave": "40.....10....."
+              },
+              {
+                "name": "gold_output",
+                "wave": "4====...=.....",
+                "data": [
+                  "",
+                  "000",
+                  "001",
+                  "100",
+                  "010",
+                  "001"
+                ]
+              },
+              {
+                "name": "equal_output",
+                "wave": "4010....1....."
+              },
+              {
+                "name": "enable",
+                "wave": "4010.........."
+              },
+              {
+                "name": "dut_output",
+                "wave": "4=............",
+                "data": [
+                  "",
+                  "001"
+                ]
+              },
+              {
+                "name": "clk",
+                "wave": "40............"
+              },
+              {
+                "name": "u_gold.state",
+                "wave": "=4444444444444",
+                "data": [
+                  "11",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  ""
+                ]
+              },
+              {
+                "name": "u_dut.state",
+                "wave": "=4444444444444",
+                "data": [
+                  "00",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  ""
+                ]
+              }
+            ],
+            "config": {
+              "hscale": 0.75
+            }
+          }
+        },
+        "drop_t3.sv": {
+          "status": "counterexample",
+          "yosys_verdict": "SAT proof finished - model found: FAIL!",
+          "first_different_edge_in_witness": 3,
+          "gold_output": "010",
+          "dut_output": "100",
+          "wavejson": {
+            "signal": [
+              {
+                "name": "rst",
+                "wave": "410......10..."
+              },
+              {
+                "name": "quiesce",
+                "wave": "40.10........."
+              },
+              {
+                "name": "idle_seen",
+                "wave": "410.10........"
+              },
+              {
+                "name": "gold_output",
+                "wave": "4=====........",
+                "data": [
+                  "",
+                  "000",
+                  "001",
+                  "100",
+                  "010",
+                  "001"
+                ]
+              },
+              {
+                "name": "equal_output",
+                "wave": "401.0.....1..."
+              },
+              {
+                "name": "enable",
+                "wave": "4010.........."
+              },
+              {
+                "name": "dut_output",
+                "wave": "4=.=......=...",
+                "data": [
+                  "",
+                  "001",
+                  "100",
+                  "001"
+                ]
+              },
+              {
+                "name": "clk",
+                "wave": "40............"
+              },
+              {
+                "name": "u_gold.state",
+                "wave": "=4444444444444",
+                "data": [
+                  "11",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  ""
+                ]
+              },
+              {
+                "name": "u_dut.state",
+                "wave": "=4444444444444",
+                "data": [
+                  "00",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  ""
+                ]
+              }
+            ],
+            "config": {
+              "hscale": 0.75
+            }
+          }
+        },
+        "force_exit_t2.sv": {
+          "status": "counterexample",
+          "yosys_verdict": "SAT proof finished - model found: FAIL!",
+          "first_different_edge_in_witness": 3,
+          "gold_output": "001",
+          "dut_output": "100",
+          "wavejson": {
+            "signal": [
+              {
+                "name": "rst",
+                "wave": "41.0...10.10.1"
+              },
+              {
+                "name": "quiesce",
+                "wave": "40..10........"
+              },
+              {
+                "name": "idle_seen",
+                "wave": "410..........."
+              },
+              {
+                "name": "gold_output",
+                "wave": "4==...........",
+                "data": [
+                  "",
+                  "100",
+                  "001"
+                ]
+              },
+              {
+                "name": "equal_output",
+                "wave": "401.0...10.10."
+              },
+              {
+                "name": "enable",
+                "wave": "40............"
+              },
+              {
+                "name": "dut_output",
+                "wave": "4=..==..==.==.",
+                "data": [
+                  "",
+                  "001",
+                  "100",
+                  "010",
+                  "001",
+                  "100",
+                  "001",
+                  "100"
+                ]
+              },
+              {
+                "name": "clk",
+                "wave": "40............"
+              },
+              {
+                "name": "u_gold.state",
+                "wave": "=4444444444444",
+                "data": [
+                  "01",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  ""
+                ]
+              },
+              {
+                "name": "u_dut.state",
+                "wave": "=4444444444444",
+                "data": [
+                  "00",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  ""
+                ]
+              }
+            ],
+            "config": {
+              "hscale": 0.75
+            }
+          }
+        }
+      }
+    },
+    {
+      "family_id": "pulse_event_0007",
+      "category": "pulse_event",
+      "reference_sha256": "9acdcd475bad5dbbc04a129c6203c4fdca9c4a8522d17cb777824c4e8b1f04a3",
+      "output_bit_order_msb_first": [
+        "armed",
+        "pulse",
+        "cooldown1",
+        "cooldown2"
+      ],
+      "references": {
+        "canonical_case.sv": {
+          "status": "proved_bounded",
+          "yosys_verdict": "SAT proof finished - no model found: SUCCESS!"
+        },
+        "onehot_case.sv": {
+          "status": "proved_bounded",
+          "yosys_verdict": "SAT proof finished - no model found: SUCCESS!"
+        },
+        "nested_if.sv": {
+          "status": "proved_bounded",
+          "yosys_verdict": "SAT proof finished - no model found: SUCCESS!"
+        },
+        "factored_flags.sv": {
+          "status": "proved_bounded",
+          "yosys_verdict": "SAT proof finished - no model found: SUCCESS!"
+        }
+      },
+      "mutants": {
+        "drop_t1.sv": {
+          "status": "counterexample",
+          "yosys_verdict": "SAT proof finished - model found: FAIL!",
+          "first_different_edge_in_witness": 3,
+          "gold_output": "0100",
+          "dut_output": "1000",
+          "wavejson": {
+            "signal": [
+              {
+                "name": "trigger",
+                "wave": "40.1010.10...."
+              },
+              {
+                "name": "rst",
+                "wave": "410.1010..10.."
+              },
+              {
+                "name": "gold_output",
+                "wave": "4==.====.===..",
+                "data": [
+                  "",
+                  "0010",
+                  "1000",
+                  "0100",
+                  "1000",
+                  "0100",
+                  "1000",
+                  "0100",
+                  "0010",
+                  "1000"
+                ]
+              },
+              {
+                "name": "equal_output",
+                "wave": "401.0101.0.1.."
+              },
+              {
+                "name": "dut_output",
+                "wave": "4=............",
+                "data": [
+                  "",
+                  "1000"
+                ]
+              },
+              {
+                "name": "clk",
+                "wave": "40............"
+              },
+              {
+                "name": "u_gold.state",
+                "wave": "=4444444444444",
+                "data": [
+                  "10",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  ""
+                ]
+              },
+              {
+                "name": "u_dut.state",
+                "wave": "=4444444444444",
+                "data": [
+                  "00",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  ""
+                ]
+              }
+            ],
+            "config": {
+              "hscale": 1.0
+            }
+          }
+        },
+        "force_exit_t2.sv": {
+          "status": "counterexample",
+          "yosys_verdict": "SAT proof finished - model found: FAIL!",
+          "first_different_edge_in_witness": 2,
+          "gold_output": "1000",
+          "dut_output": "0100",
+          "wavejson": {
+            "signal": [
+              {
+                "name": "trigger",
+                "wave": "40............"
+              },
+              {
+                "name": "rst",
+                "wave": "410.10.1......"
+              },
+              {
+                "name": "gold_output",
+                "wave": "4==...........",
+                "data": [
+                  "",
+                  "0010",
+                  "1000"
+                ]
+              },
+              {
+                "name": "equal_output",
+                "wave": "4010.10.1....."
+              },
+              {
+                "name": "dut_output",
+                "wave": "4=.======.....",
+                "data": [
+                  "",
+                  "1000",
+                  "0100",
+                  "0010",
+                  "1000",
+                  "0100",
+                  "0010",
+                  "1000"
+                ]
+              },
+              {
+                "name": "clk",
+                "wave": "40............"
+              },
+              {
+                "name": "u_gold.state",
+                "wave": "=4444444444444",
+                "data": [
+                  "10",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  ""
+                ]
+              },
+              {
+                "name": "u_dut.state",
+                "wave": "=4444444444444",
+                "data": [
+                  "00",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  ""
+                ]
+              }
+            ],
+            "config": {
+              "hscale": 1.0
+            }
+          }
+        },
+        "redirect_t3.sv": {
+          "status": "counterexample",
+          "yosys_verdict": "SAT proof finished - model found: FAIL!",
+          "first_different_edge_in_witness": 3,
+          "gold_output": "0010",
+          "dut_output": "1000",
+          "wavejson": {
+            "signal": [
+              {
+                "name": "trigger",
+                "wave": "401..01010.10."
+              },
+              {
+                "name": "rst",
+                "wave": "410...10....10"
+              },
+              {
+                "name": "gold_output",
+                "wave": "4======..====.",
+                "data": [
+                  "",
+                  "0001",
+                  "1000",
+                  "0100",
+                  "0010",
+                  "0001",
+                  "1000",
+                  "0100",
+                  "0010",
+                  "0001",
+                  "1000"
+                ]
+              },
+              {
+                "name": "equal_output",
+                "wave": "401.0.1...0..1"
+              },
+              {
+                "name": "dut_output",
+                "wave": "4======..==.==",
+                "data": [
+                  "",
+                  "0100",
+                  "1000",
+                  "0100",
+                  "1000",
+                  "0100",
+                  "1000",
+                  "0100",
+                  "1000",
+                  "0100",
+                  "1000"
+                ]
+              },
+              {
+                "name": "clk",
+                "wave": "40............"
+              },
+              {
+                "name": "u_gold.state",
+                "wave": "=4444444444444",
+                "data": [
+                  "11",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  ""
+                ]
+              },
+              {
+                "name": "u_dut.state",
+                "wave": "=4444444444444",
+                "data": [
+                  "01",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  ""
+                ]
+              }
+            ],
+            "config": {
+              "hscale": 1.0
+            }
+          }
+        }
+      }
+    },
+    {
+      "family_id": "rate_limiter_0010",
+      "category": "rate_limiter",
+      "reference_sha256": "da01cb73fa9ead8a671b43375b86c43a12075c941177e64028d6ebf2280d5e03",
+      "output_bit_order_msb_first": [
+        "clean",
+        "strike1",
+        "strike2",
+        "blocked"
+      ],
+      "references": {
+        "canonical_case.sv": {
+          "status": "proved_bounded",
+          "yosys_verdict": "SAT proof finished - no model found: SUCCESS!"
+        },
+        "onehot_case.sv": {
+          "status": "proved_bounded",
+          "yosys_verdict": "SAT proof finished - no model found: SUCCESS!"
+        },
+        "nested_if.sv": {
+          "status": "proved_bounded",
+          "yosys_verdict": "SAT proof finished - no model found: SUCCESS!"
+        },
+        "factored_flags.sv": {
+          "status": "proved_bounded",
+          "yosys_verdict": "SAT proof finished - no model found: SUCCESS!"
+        }
+      },
+      "mutants": {
+        "first_strike_ignored.sv": {
+          "status": "counterexample",
+          "yosys_verdict": "SAT proof finished - model found: FAIL!",
+          "first_different_edge_in_witness": 3,
+          "gold_output": "0100",
+          "dut_output": "1000",
+          "wavejson": {
+            "signal": [
+              {
+                "name": "violation",
+                "wave": "40.10......1.0"
+              },
+              {
+                "name": "rst",
+                "wave": "410..........."
+              },
+              {
+                "name": "gold_output",
+                "wave": "4==.==......==",
+                "data": [
+                  "",
+                  "0001",
+                  "1000",
+                  "0100",
+                  "1000",
+                  "0100",
+                  "0010"
+                ]
+              },
+              {
+                "name": "equal_output",
+                "wave": "41..01......0."
+              },
+              {
+                "name": "dut_output",
+                "wave": "4==...........",
+                "data": [
+                  "",
+                  "0001",
+                  "1000"
+                ]
+              },
+              {
+                "name": "clk",
+                "wave": "40............"
+              },
+              {
+                "name": "clear",
+                "wave": "4010........10"
+              },
+              {
+                "name": "u_gold.state",
+                "wave": "=4444444444444",
+                "data": [
+                  "11",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  ""
+                ]
+              },
+              {
+                "name": "u_dut.state",
+                "wave": "=4444444444444",
+                "data": [
+                  "11",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  ""
+                ]
+              }
+            ],
+            "config": {
+              "hscale": 1.0
+            }
+          }
+        },
+        "lockout_never_clears.sv": {
+          "status": "counterexample",
+          "yosys_verdict": "SAT proof finished - model found: FAIL!",
+          "first_different_edge_in_witness": 12,
+          "gold_output": "1000",
+          "dut_output": "0001",
+          "wavejson": {
+            "signal": [
+              {
+                "name": "violation",
+                "wave": "401.01.0.1...0"
+              },
+              {
+                "name": "rst",
+                "wave": "410...10.....1"
+              },
+              {
+                "name": "gold_output",
+                "wave": "4=======..====",
+                "data": [
+                  "",
+                  "0010",
+                  "1000",
+                  "0100",
+                  "0010",
+                  "1000",
+                  "0100",
+                  "1000",
+                  "0100",
+                  "0010",
+                  "0001",
+                  "1000"
+                ]
+              },
+              {
+                "name": "equal_output",
+                "wave": "401..........0"
+              },
+              {
+                "name": "dut_output",
+                "wave": "4=======..===.",
+                "data": [
+                  "",
+                  "0001",
+                  "1000",
+                  "0100",
+                  "0010",
+                  "1000",
+                  "0100",
+                  "1000",
+                  "0100",
+                  "0010",
+                  "0001"
+                ]
+              },
+              {
+                "name": "clk",
+                "wave": "40............"
+              },
+              {
+                "name": "clear",
+                "wave": "401.0.......10"
+              },
+              {
+                "name": "u_gold.state",
+                "wave": "=4444444444444",
+                "data": [
+                  "10",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  ""
+                ]
+              },
+              {
+                "name": "u_dut.state",
+                "wave": "=4444444444444",
+                "data": [
+                  "11",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  ""
+                ]
+              }
+            ],
+            "config": {
+              "hscale": 1.0
+            }
+          }
+        },
+        "third_strike_ignored.sv": {
+          "status": "counterexample",
+          "yosys_verdict": "SAT proof finished - model found: FAIL!",
+          "first_different_edge_in_witness": 9,
+          "gold_output": "0001",
+          "dut_output": "0010",
+          "wavejson": {
+            "signal": [
+              {
+                "name": "violation",
+                "wave": "40.....1.....0"
+              },
+              {
+                "name": "rst",
+                "wave": "410..10......."
+              },
+              {
+                "name": "gold_output",
+                "wave": "4==.....======",
+                "data": [
+                  "",
+                  "0010",
+                  "1000",
+                  "0100",
+                  "0010",
+                  "0001",
+                  "1000",
+                  "0100",
+                  "0010"
+                ]
+              },
+              {
+                "name": "equal_output",
+                "wave": "401.......0..1"
+              },
+              {
+                "name": "dut_output",
+                "wave": "4==.....==....",
+                "data": [
+                  "",
+                  "0100",
+                  "1000",
+                  "0100",
+                  "0010"
+                ]
+              },
+              {
+                "name": "clk",
+                "wave": "40............"
+              },
+              {
+                "name": "clear",
+                "wave": "401.0...1010.."
+              },
+              {
+                "name": "u_gold.state",
+                "wave": "=4444444444444",
+                "data": [
+                  "10",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  ""
+                ]
+              },
+              {
+                "name": "u_dut.state",
+                "wave": "=4444444444444",
+                "data": [
+                  "01",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  ""
+                ]
+              }
+            ],
+            "config": {
+              "hscale": 1.0
+            }
+          }
+        }
+      }
+    },
+    {
+      "family_id": "saturating_arithmetic_0006",
+      "category": "saturating_arithmetic",
+      "reference_sha256": "1d8e75a24cc3d1033188502f0f049296cd211508a001fa6f948747a6132efd44",
+      "output_bit_order_msb_first": [
+        "low",
+        "nominal",
+        "high"
+      ],
+      "references": {
+        "canonical_case.sv": {
+          "status": "proved_bounded",
+          "yosys_verdict": "SAT proof finished - no model found: SUCCESS!"
+        },
+        "onehot_case.sv": {
+          "status": "proved_bounded",
+          "yosys_verdict": "SAT proof finished - no model found: SUCCESS!"
+        },
+        "nested_if.sv": {
+          "status": "proved_bounded",
+          "yosys_verdict": "SAT proof finished - no model found: SUCCESS!"
+        },
+        "factored_flags.sv": {
+          "status": "proved_bounded",
+          "yosys_verdict": "SAT proof finished - no model found: SUCCESS!"
+        }
+      },
+      "mutants": {
+        "high_never_lowers.sv": {
+          "status": "counterexample",
+          "yosys_verdict": "SAT proof finished - model found: FAIL!",
+          "first_different_edge_in_witness": 11,
+          "gold_output": "010",
+          "dut_output": "001",
+          "wavejson": {
+            "signal": [
+              {
+                "name": "rst",
+                "wave": "41.0.....10.10"
+              },
+              {
+                "name": "raise",
+                "wave": "41.0.1..01.01."
+              },
+              {
+                "name": "lower",
+                "wave": "4101010..1010."
+              },
+              {
+                "name": "gold_output",
+                "wave": "4==.=..==.===.",
+                "data": [
+                  "",
+                  "100",
+                  "010",
+                  "100",
+                  "010",
+                  "001",
+                  "010",
+                  "001",
+                  "010"
+                ]
+              },
+              {
+                "name": "equal_output",
+                "wave": "401.........01"
+              },
+              {
+                "name": "dut_output",
+                "wave": "4==.=..==.==.=",
+                "data": [
+                  "",
+                  "000",
+                  "010",
+                  "100",
+                  "010",
+                  "001",
+                  "010",
+                  "001",
+                  "010"
+                ]
+              },
+              {
+                "name": "clk",
+                "wave": "40............"
+              },
+              {
+                "name": "u_gold.state",
+                "wave": "=4444444444444",
+                "data": [
+                  "00",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  ""
+                ]
+              },
+              {
+                "name": "u_dut.state",
+                "wave": "=4444444444444",
+                "data": [
+                  "11",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  ""
+                ]
+              }
+            ],
+            "config": {
+              "hscale": 0.75
+            }
+          }
+        },
+        "low_never_rises.sv": {
+          "status": "counterexample",
+          "yosys_verdict": "SAT proof finished - model found: FAIL!",
+          "first_different_edge_in_witness": 6,
+          "gold_output": "010",
+          "dut_output": "100",
+          "wavejson": {
+            "signal": [
+              {
+                "name": "rst",
+                "wave": "410.10......10"
+              },
+              {
+                "name": "raise",
+                "wave": "41.0101010.10."
+              },
+              {
+                "name": "lower",
+                "wave": "40.1010101.01."
+              },
+              {
+                "name": "gold_output",
+                "wave": "4====.=====.=.",
+                "data": [
+                  "",
+                  "000",
+                  "010",
+                  "001",
+                  "010",
+                  "100",
+                  "010",
+                  "100",
+                  "010",
+                  "100",
+                  "010"
+                ]
+              },
+              {
+                "name": "equal_output",
+                "wave": "401....0101.01"
+              },
+              {
+                "name": "dut_output",
+                "wave": "4====.=......=",
+                "data": [
+                  "",
+                  "100",
+                  "010",
+                  "001",
+                  "010",
+                  "100",
+                  "010"
+                ]
+              },
+              {
+                "name": "clk",
+                "wave": "40............"
+              },
+              {
+                "name": "u_gold.state",
+                "wave": "=4444444444444",
+                "data": [
+                  "11",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  ""
+                ]
+              },
+              {
+                "name": "u_dut.state",
+                "wave": "=4444444444444",
+                "data": [
+                  "00",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  ""
+                ]
+              }
+            ],
+            "config": {
+              "hscale": 0.75
+            }
+          }
+        },
+        "nominal_never_lowers.sv": {
+          "status": "counterexample",
+          "yosys_verdict": "SAT proof finished - model found: FAIL!",
+          "first_different_edge_in_witness": 9,
+          "gold_output": "100",
+          "dut_output": "010",
+          "wavejson": {
+            "signal": [
+              {
+                "name": "rst",
+                "wave": "41.0.........1"
+              },
+              {
+                "name": "raise",
+                "wave": "401..010.....1"
+              },
+              {
+                "name": "lower",
+                "wave": "410.1.0.1....0"
+              },
+              {
+                "name": "gold_output",
+                "wave": "4==.=.==.==...",
+                "data": [
+                  "",
+                  "100",
+                  "010",
+                  "001",
+                  "010",
+                  "001",
+                  "010",
+                  "100"
+                ]
+              },
+              {
+                "name": "equal_output",
+                "wave": "41........0..."
+              },
+              {
+                "name": "dut_output",
+                "wave": "4==.=.==.=....",
+                "data": [
+                  "",
+                  "100",
+                  "010",
+                  "001",
+                  "010",
+                  "001",
+                  "010"
+                ]
+              },
+              {
+                "name": "clk",
+                "wave": "40............"
+              },
+              {
+                "name": "u_gold.state",
+                "wave": "=4444444444444",
+                "data": [
+                  "00",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  ""
+                ]
+              },
+              {
+                "name": "u_dut.state",
+                "wave": "=4444444444444",
+                "data": [
+                  "00",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  ""
+                ]
+              }
+            ],
+            "config": {
+              "hscale": 0.75
+            }
+          }
+        }
+      }
+    },
+    {
+      "family_id": "sequence_detector_0008",
+      "category": "sequence_detector",
+      "reference_sha256": "3b8252103998eb4eb0a90fcfafafb364a65918b238c675b87b1b2966a3a3906d",
+      "output_bit_order_msb_first": [
+        "progress1",
+        "progress2",
+        "progress3",
+        "match"
+      ],
+      "references": {
+        "canonical_case.sv": {
+          "status": "proved_bounded",
+          "yosys_verdict": "SAT proof finished - no model found: SUCCESS!"
+        },
+        "onehot_case.sv": {
+          "status": "proved_bounded",
+          "yosys_verdict": "SAT proof finished - no model found: SUCCESS!"
+        },
+        "nested_if.sv": {
+          "status": "proved_bounded",
+          "yosys_verdict": "SAT proof finished - no model found: SUCCESS!"
+        },
+        "factored_flags.sv": {
+          "status": "proved_bounded",
+          "yosys_verdict": "SAT proof finished - no model found: SUCCESS!"
+        }
+      },
+      "mutants": {
+        "drop_t1.sv": {
+          "status": "counterexample",
+          "yosys_verdict": "SAT proof finished - model found: FAIL!",
+          "first_different_edge_in_witness": 3,
+          "gold_output": "1000",
+          "dut_output": "0000",
+          "wavejson": {
+            "signal": [
+              {
+                "name": "rst",
+                "wave": "410..........1"
+              },
+              {
+                "name": "gold_output",
+                "wave": "4==.==========",
+                "data": [
+                  "",
+                  "0001",
+                  "0000",
+                  "1000",
+                  "0100",
+                  "0010",
+                  "0001",
+                  "0100",
+                  "0010",
+                  "0001",
+                  "0100",
+                  "0010",
+                  "0001"
+                ]
+              },
+              {
+                "name": "equal_output",
+                "wave": "41..0........."
+              },
+              {
+                "name": "dut_output",
+                "wave": "4==...........",
+                "data": [
+                  "",
+                  "0001",
+                  "0000"
+                ]
+              },
+              {
+                "name": "clk",
+                "wave": "40............"
+              },
+              {
+                "name": "bit_in",
+                "wave": "41.01.01.01.01"
+              },
+              {
+                "name": "u_gold.state",
+                "wave": "=4444444444444",
+                "data": [
+                  "100",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  ""
+                ]
+              },
+              {
+                "name": "u_dut.state",
+                "wave": "=4444444444444",
+                "data": [
+                  "100",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  ""
+                ]
+              }
+            ],
+            "config": {
+              "hscale": 1.0
+            }
+          }
+        },
+        "force_exit_t2.sv": {
+          "status": "counterexample",
+          "yosys_verdict": "SAT proof finished - model found: FAIL!",
+          "first_different_edge_in_witness": 4,
+          "gold_output": "0000",
+          "dut_output": "1000",
+          "wavejson": {
+            "signal": [
+              {
+                "name": "rst",
+                "wave": "41010....10..1"
+              },
+              {
+                "name": "gold_output",
+                "wave": "4=.==...===.=.",
+                "data": [
+                  "",
+                  "0000",
+                  "1000",
+                  "0000",
+                  "1000",
+                  "0100",
+                  "0000",
+                  "1000"
+                ]
+              },
+              {
+                "name": "equal_output",
+                "wave": "41...0...1.01."
+              },
+              {
+                "name": "dut_output",
+                "wave": "4=.=========..",
+                "data": [
+                  "",
+                  "0000",
+                  "1000",
+                  "0000",
+                  "1000",
+                  "0100",
+                  "0010",
+                  "0001",
+                  "0100",
+                  "0000",
+                  "1000"
+                ]
+              },
+              {
+                "name": "clk",
+                "wave": "40............"
+              },
+              {
+                "name": "bit_in",
+                "wave": "410.1..01010.1"
+              },
+              {
+                "name": "u_gold.state",
+                "wave": "=4444444444444",
+                "data": [
+                  "101",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  ""
+                ]
+              },
+              {
+                "name": "u_dut.state",
+                "wave": "=4444444444444",
+                "data": [
+                  "110",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  ""
+                ]
+              }
+            ],
+            "config": {
+              "hscale": 1.0
+            }
+          }
+        },
+        "force_exit_t3.sv": {
+          "status": "counterexample",
+          "yosys_verdict": "SAT proof finished - model found: FAIL!",
+          "first_different_edge_in_witness": 6,
+          "gold_output": "1000",
+          "dut_output": "0100",
+          "wavejson": {
+            "signal": [
+              {
+                "name": "rst",
+                "wave": "41.0........1."
+              },
+              {
+                "name": "gold_output",
+                "wave": "4==...=.==...=",
+                "data": [
+                  "",
+                  "0100",
+                  "0000",
+                  "1000",
+                  "0100",
+                  "1000",
+                  "0000"
+                ]
+              },
+              {
+                "name": "equal_output",
+                "wave": "401....0..101."
+              },
+              {
+                "name": "dut_output",
+                "wave": "4=....========",
+                "data": [
+                  "",
+                  "0000",
+                  "1000",
+                  "0100",
+                  "0010",
+                  "0001",
+                  "1000",
+                  "0100",
+                  "1000",
+                  "0000"
+                ]
+              },
+              {
+                "name": "clk",
+                "wave": "40............"
+              },
+              {
+                "name": "bit_in",
+                "wave": "4101.0.10....1"
+              },
+              {
+                "name": "u_gold.state",
+                "wave": "=4444444444444",
+                "data": [
+                  "010",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  ""
+                ]
+              },
+              {
+                "name": "u_dut.state",
+                "wave": "=4444444444444",
+                "data": [
+                  "101",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  ""
+                ]
+              }
+            ],
+            "config": {
+              "hscale": 1.0
+            }
+          }
+        }
+      }
+    },
+    {
+      "family_id": "timer_0007",
+      "category": "timer_watchdog",
+      "reference_sha256": "6aea379eac4810ea9e52dab25f30d2443d61640d9fce2f95609f5a8065e16376",
+      "output_bit_order_msb_first": [
+        "remaining",
+        "expired"
+      ],
+      "references": {
+        "canonical_next.sv": {
+          "status": "proved_bounded",
+          "yosys_verdict": "SAT proof finished - no model found: SUCCESS!"
+        },
+        "sequential_priority.sv": {
+          "status": "proved_bounded",
+          "yosys_verdict": "SAT proof finished - no model found: SUCCESS!"
+        },
+        "ternary_next.sv": {
+          "status": "proved_bounded",
+          "yosys_verdict": "SAT proof finished - no model found: SUCCESS!"
+        },
+        "function_update.sv": {
+          "status": "proved_bounded",
+          "yosys_verdict": "SAT proof finished - no model found: SUCCESS!"
+        }
+      },
+      "mutants": {
+        "count_without_tick.sv": {
+          "status": "counterexample",
+          "yosys_verdict": "SAT proof finished - model found: FAIL!",
+          "first_different_edge_in_witness": 4,
+          "gold_output": "1110",
+          "dut_output": "1100",
+          "wavejson": {
+            "signal": [
+              {
+                "name": "tick",
+                "wave": "40.10.1...0.10"
+              },
+              {
+                "name": "rst",
+                "wave": "410.........1."
+              },
+              {
+                "name": "load",
+                "wave": "40.1010......."
+              },
+              {
+                "name": "gold_output",
+                "wave": "4==.=..====..=",
+                "data": [
+                  "",
+                  "1000",
+                  "0001",
+                  "1110",
+                  "1100",
+                  "1010",
+                  "1000",
+                  "0110",
+                  "0001"
+                ]
+              },
+              {
+                "name": "equal_output",
+                "wave": "401..01....0.1"
+              },
+              {
+                "name": "dut_output",
+                "wave": "4=..==========",
+                "data": [
+                  "",
+                  "0001",
+                  "1110",
+                  "1100",
+                  "1110",
+                  "1100",
+                  "1010",
+                  "1000",
+                  "0110",
+                  "0100",
+                  "0010",
+                  "0001"
+                ]
+              },
+              {
+                "name": "clk",
+                "wave": "40............"
+              },
+              {
+                "name": "u_gold.remaining",
+                "wave": "=4444444444444",
+                "data": [
+                  "100",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  ""
+                ]
+              },
+              {
+                "name": "u_dut.remaining",
+                "wave": "=4444444444444",
+                "data": [
+                  "000",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  ""
+                ]
+              }
+            ],
+            "config": {
+              "hscale": 1.0
+            }
+          }
+        },
+        "ignore_load.sv": {
+          "status": "counterexample",
+          "yosys_verdict": "SAT proof finished - model found: FAIL!",
+          "first_different_edge_in_witness": 2,
+          "gold_output": "1110",
+          "dut_output": "0001",
+          "wavejson": {
+            "signal": [
+              {
+                "name": "tick",
+                "wave": "41010........."
+              },
+              {
+                "name": "rst",
+                "wave": "41010........."
+              },
+              {
+                "name": "load",
+                "wave": "4010.........."
+              },
+              {
+                "name": "gold_output",
+                "wave": "4====.........",
+                "data": [
+                  "",
+                  "0100",
+                  "0001",
+                  "1110",
+                  "0001"
+                ]
+              },
+              {
+                "name": "equal_output",
+                "wave": "40101........."
+              },
+              {
+                "name": "dut_output",
+                "wave": "4==...........",
+                "data": [
+                  "",
+                  "0010",
+                  "0001"
+                ]
+              },
+              {
+                "name": "clk",
+                "wave": "40............"
+              },
+              {
+                "name": "u_gold.remaining",
+                "wave": "=4444444444444",
+                "data": [
+                  "010",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  ""
+                ]
+              },
+              {
+                "name": "u_dut.remaining",
+                "wave": "=4444444444444",
+                "data": [
+                  "001",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  ""
+                ]
+              }
+            ],
+            "config": {
+              "hscale": 1.0
+            }
+          }
+        },
+        "ignore_tick.sv": {
+          "status": "counterexample",
+          "yosys_verdict": "SAT proof finished - model found: FAIL!",
+          "first_different_edge_in_witness": 9,
+          "gold_output": "1100",
+          "dut_output": "1110",
+          "wavejson": {
+            "signal": [
+              {
+                "name": "tick",
+                "wave": "40.10101010101"
+              },
+              {
+                "name": "rst",
+                "wave": "410101010.10.1"
+              },
+              {
+                "name": "load",
+                "wave": "4010101010..10"
+              },
+              {
+                "name": "gold_output",
+                "wave": "4=.=========.=",
+                "data": [
+                  "",
+                  "0001",
+                  "1110",
+                  "0001",
+                  "1110",
+                  "0001",
+                  "1110",
+                  "0001",
+                  "1110",
+                  "1100",
+                  "0001",
+                  "1110"
+                ]
+              },
+              {
+                "name": "equal_output",
+                "wave": "401.......01.."
+              },
+              {
+                "name": "dut_output",
+                "wave": "4=========.=.=",
+                "data": [
+                  "",
+                  "0010",
+                  "0001",
+                  "1110",
+                  "0001",
+                  "1110",
+                  "0001",
+                  "1110",
+                  "0001",
+                  "1110",
+                  "0001",
+                  "1110"
+                ]
+              },
+              {
+                "name": "clk",
+                "wave": "40............"
+              },
+              {
+                "name": "u_gold.remaining",
+                "wave": "=4444444444444",
+                "data": [
+                  "000",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  ""
+                ]
+              },
+              {
+                "name": "u_dut.remaining",
+                "wave": "=4444444444444",
+                "data": [
+                  "001",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  ""
+                ]
+              }
+            ],
+            "config": {
+              "hscale": 1.0
+            }
+          }
+        }
+      }
+    }
+  ],
+  "references_counts": {
+    "proved_bounded": 48
+  },
+  "mutants_counts": {
+    "counterexample": 36
+  }
+}

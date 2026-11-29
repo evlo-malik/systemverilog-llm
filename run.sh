@@ -22,4 +22,8 @@ cp runs/adapter/{adapter_config.json,adapters.safetensors} adapter/
 python evaluate.py controls
 python evaluate.py model --model .models/qwen --label base
 python evaluate.py model --model .models/qwen --adapter adapter --label tuned
+python bounded_check.py controls
+python bounded_check.py results/evaluation-base.json
+python bounded_check.py results/evaluation-tuned.json
 python benchmark.py --adapter adapter
+python working_set.py --model .models/qwen --adapter adapter
